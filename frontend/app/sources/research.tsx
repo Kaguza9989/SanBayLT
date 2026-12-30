@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Original } from "./local-records";
 import e from "@/lib/evidence.json";
 import { useApp } from "@/lib/client";
+import { useReveal } from "@/lib/use-reveal";
 import styles from "./research.module.css";
 const fmt = (n: number) =>
   n.toLocaleString("vi-VN", { maximumFractionDigits: 5 });
@@ -79,10 +80,11 @@ export function Pathway() {
 export function Research() {
   const { t } = useApp();
   const [view, set] = useState("budget");
+  const chart = useReveal<HTMLElement>("." + styles.track, view);
   const [visits, change] = useState("300");
   const cost = 1000000 + 300000 + 40 * 80000 + 12 * 150000;
   return (
-    <section id="research" className="panel stack">
+    <section id="research" className="panel stack" ref={chart}>
       <div className="between">
         <h2>{t("Minh chứng nghiên cứu", "Research evidence")}</h2>
         <span className="tag">V3 · 30/12/2026</span>

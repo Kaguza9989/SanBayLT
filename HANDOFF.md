@@ -86,3 +86,24 @@ Chưa tìm được mẫu hồ sơ và liên kết đăng ký chính thức tron
 
 ### Giai đoạn 1 · Chọn skill
 Đã đối chiếu trạng thái main, giữ các thay đổi và nhật ký đối soát V3. Bản sao trước khi làm giao diện ở `.runtime/motion-check/before.zip`. Đã cài 7 skill giới hạn trong `.agents/skills` kèm giấy phép MIT. Năm skill từ iart-ai/web-animation-skills ở 4aeef54 gồm micro-interaction, svg-animation, page-transition-animation, accessible-animation và 60fps-animation. Hai skill từ C-Jeril/framer-motion-skills ở 837d726 gồm framer-motion-layout và framer-motion-react. Dùng Framer Motion đã có và CSS của Next.js. Chưa thay đổi thư viện, dữ liệu hay bản ZIP V3.
+
+### Giai đoạn 2 · Trang chủ và điều hướng
+Giữ nguyên terminal.webp, bổ sung cung SVG trang trí và điểm sáng dừng sau một lượt. Các phần chữ, thẻ khám phá, nút hành động, thanh điều hướng, trang nội dung và hộp thoại có chuyển động ngắn. Giữ nguyên trạng thái của Next.js và Radix. Kiểu mặc định hiển thị đầy đủ. Dùng truy vấn hệ thống để bỏ chuyển động, kể cả cuộn mượt của dải thẻ. git diff --check trong frontend đạt. Tiếp theo là kịch bản demo, minh chứng và kiểm thử cục bộ.
+
+### Giai đoạn 3 · Demo và minh chứng
+Đã nối hiệu ứng đổi kịch bản A–D, tiến độ và tiêu đề demo. Dùng chung hook useReveal cho thẻ trang chủ và thanh biểu đồ ở /sources. Chỉ chuyển động phần hiển thị, giữ nguyên giá trị và nhãn, không chặn lấy nét hay nhập liệu. Typecheck và lint đạt. Pytest 76/76 trong 14,18 giây, Ruff và pip check đạt. Đang chuyển từ bản chính sang bản QA để kiểm tra production build, Playwright và khung hình.
+
+### Mở rộng bộ skill web · 30/12/2026
+Đã giữ nguyên 7 skill ban đầu và bổ sung 29 skill từ 9 kho GitHub vào .agents/skills. Kiểm tra 156 tệp theo Git blob tại các commit đã chọn, chỉ lấy tài liệu, metadata và giấy phép. Đã sửa dấu nháy trong mô tả YAML của framer-motion-core. Cả 36 skill đọc được. Không đổi phụ thuộc npm. Bản sao trước bước này nằm tại .runtime/web-skills-2305/before.zip. Tiếp theo kiểm tra riêng phản hồi khi chọn điểm việc làm trên bản đồ.
+
+### Chuyển động bản đồ việc làm · 30/12/2026
+Đã thêm vòng sáng quanh điểm chọn và hiệu ứng mở hộp thông tin ở /map. Lớp trang trí không nhận chuột hay bàn phím, không lặp lại khi dựng lại lớp cùng lựa chọn. Đã sửa trường hợp Leaflet giữ hộp cũ thêm 200 ms khi chuyển việc bằng phím Enter. Kiểm thử map-motion.spec.ts đã đạt sau sửa. Danh mục và phiên bản skill tại [.agents/WEB_SKILLS.md](.agents/WEB_SKILLS.md). Đang kiểm tra thêm trên bản sao đồng bộ với các thay đổi trang chủ mới nhất.
+
+### Giai đoạn 4 · Hiệu chỉnh theo ảnh và kiểm thử chuyển động
+
+Đã nâng nét SVG ra trước lớp phủ tối, giữ đủ khoảng trời trên màn hình rộng thấp và chỉnh thời điểm áp dụng giao diện lưu sẵn. Ghi khung hình Chromium trước và sau cho thấy hết hiện tượng nền sáng thoáng qua và thẻ biến mất rồi xuất hiện lại khi React tiếp quản. Đã thêm frontend/tests/motion.spec.ts kiểm tra khung SVG, giảm chuyển động trên điện thoại, bàn phím, demo và độ dài thanh minh chứng. Ảnh và log riêng dưới .runtime/motion-check. Đã kiểm tra 276 ảnh ở hai chế độ và chụp theo thời điểm, giữ nguyên docs/qa/v3.
+
+Trong lúc làm, main và origin/main được cập nhật tới 95c7f36, một phiên khác bổ sung 29 skill và phản hồi ở /map. Đã giữ các thay đổi này. Lần chạy đầu bài bản đồ cũng gặp hai popup Leaflet. Đã dựng lại sau khi có bản sửa fadeAnimation và đang chạy toàn bộ test trên QA 55433. Dùng Windows PowerShell với đường dẫn module của chính nó để chạy START.bat từ pwsh khi tiến trình con chưa tìm được Get-FileHash. Không đổi thiết lập máy.
+
+### Hoàn tất kiểm thử skill và bản đồ · 30/12/2026
+Bản sao Preview đã qua build, lint, typecheck, pytest 76/76, Playwright 34/34 và kiểm tra bổ sung nhóm chuyển động 5/5 gồm một bài mới. Đã xem ảnh hai chế độ màu và video chuyển động. Xem PROGRESS.md và .agents/WEB_SKILLS.md. Video và gói skill riêng ở .runtime/web-skills-2305. Không đổi thư viện, PostgreSQL, khóa, gói V3 hoặc dịch vụ chính. Chưa commit hoặc đẩy các thay đổi giao diện và skill.

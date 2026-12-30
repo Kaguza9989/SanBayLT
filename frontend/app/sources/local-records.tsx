@@ -111,7 +111,9 @@ export default function LocalRecords() {
                   : t("Hiệu lực chưa xác minh", "Availability unknown")}
               </strong>
             </div>
-            <h3>{record.title}</h3>
+            <h3 className="scene" key={record.id}>
+              {record.title}
+            </h3>
             <span>
               <MapPin size={16} className="inline" /> {record.location}
             </span>

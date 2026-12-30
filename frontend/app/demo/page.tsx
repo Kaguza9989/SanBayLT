@@ -135,6 +135,14 @@ export default function Demo() {
             <button key={name} aria-pressed={k === i} onClick={() => go(k)}>
               <b>{"ABCD"[k]}</b>
               {name}
+              {k === i && (
+                <motion.span
+                  aria-hidden="true"
+                  className={s.tabMark}
+                  layoutId="demo-tab"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                />
+              )}
             </button>
           ))}
         </nav>
@@ -152,22 +160,24 @@ export default function Demo() {
               </>
             )}
           </span>
-          <h1 id="story" tabIndex={-1}>
-            {!i && stage === 2
-              ? t(
-                  "Từ kỹ năng đến lộ trình học",
-                  "From skills to a learning plan",
-                )
-              : stories[i][1]}
-          </h1>
-          <p>
-            {!i && stage === 2
-              ? t(
-                  "Đối chiếu điều kiện bắt buộc và học phí, rồi chuyển sang góc nhìn quản lý.",
-                  "Review requirements and tuition before switching to the planner view.",
-                )
-              : stories[i][2]}
-          </p>
+          <div className="scene" key={`${i}-${example}-${stage === 2}`}>
+            <h1 id="story" tabIndex={-1}>
+              {!i && stage === 2
+                ? t(
+                    "Từ kỹ năng đến lộ trình học",
+                    "From skills to a learning plan",
+                  )
+                : stories[i][1]}
+            </h1>
+            <p>
+              {!i && stage === 2
+                ? t(
+                    "Đối chiếu điều kiện bắt buộc và học phí, rồi chuyển sang góc nhìn quản lý.",
+                    "Review requirements and tuition before switching to the planner view.",
+                  )
+                : stories[i][2]}
+            </p>
+          </div>
         </div>
         {i < 2 && (
           <ol
@@ -189,16 +199,13 @@ export default function Demo() {
                 >
                   <b>{n + 1}</b>
                   {name}
+                  {n < 3 && <span className={s.connector} aria-hidden="true" />}
                 </li>
               );
             })}
           </ol>
         )}
-        <motion.div
-          key={version + "-" + i}
-          initial={{ opacity: 0.4, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
+        <div className="scene" key={version + "-" + i}>
           {i === 0 ? (
             <Career
               demo
@@ -211,7 +218,7 @@ export default function Demo() {
           ) : (
             <Simulation demo city={i === 3} />
           )}
-        </motion.div>
+        </div>
         <div className="between mt-6 no-print">
           <small>
             {t(

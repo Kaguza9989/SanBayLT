@@ -19,6 +19,7 @@
   gap: 10px;
 }
 .tabs button {
+  position: relative;
   padding: 7px 14px;
   display: flex;
   align-items: center;
@@ -39,9 +40,17 @@
   border-radius: 8px;
 }
 .tabs button[aria-pressed="true"] {
-  background: #095dde;
+  background: linear-gradient(110deg, #074cc5, #095dde);
   color: white;
   border-color: #095dde;
+}
+.tabMark {
+  position: absolute;
+  inset: auto 24% -1px;
+  height: 3px;
+  border-radius: 4px;
+  background: #65f0da;
+  pointer-events: none;
 }
 .banner {
   margin-bottom: 16px;
@@ -87,11 +96,18 @@
 .steps li:not(:last-child) {
   flex: 1;
 }
-.steps li:not(:last-child)::after {
-  content: "";
+.connector {
   height: 2px;
   flex: 1;
   background: var(--line);
+}
+.connector::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transform-origin: left;
+  transform: scaleX(0);
 }
 .steps b {
   display: grid;
@@ -114,8 +130,21 @@
   color: var(--green);
   background: var(--mint);
 }
-.steps li[data-past="true"]::after {
-  background: var(--green);
+.steps li[data-past="true"] .connector::before {
+  transform: scaleX(1);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .connector::before {
+    transition: transform 0.4s var(--ease-arrive);
+  }
+  .steps [aria-current] b {
+    animation: select-step 0.36s var(--ease-arrive) 0.08s;
+  }
+}
+@keyframes select-step {
+  50% {
+    transform: scale(1.12);
+  }
 }
 @media (max-width: 900px) {
   .guide {
@@ -168,7 +197,7 @@
     flex-direction: column;
     font-size: 0.73rem;
   }
-  .steps li::after {
+  .connector {
     display: none;
   }
   .showcase:global(.work) {

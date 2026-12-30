@@ -322,9 +322,8 @@ footer a:hover {
   color: var(--blue);
   font-weight: 600;
 }
-.wide-nav a.active:after {
-  content: "";
-  background: var(--blue);
+.nav-indicator {
+  background: linear-gradient(90deg, var(--blue) 40%, #08b7ae);
   height: 3px;
   position: absolute;
   bottom: 0;
@@ -346,9 +345,33 @@ footer a:hover {
   display: none;
 }
 .hero {
-  background: #e4f2ff url("/terminal.webp") center / cover no-repeat;
+  background: #e4f2ff;
   position: relative;
   isolation: isolate;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/terminal.webp") center / cover no-repeat;
+  transform-origin: right 15%;
+}
+.sky svg {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky-glint {
+  opacity: 0;
 }
 .hero:before {
   content: "";
@@ -359,7 +382,7 @@ footer a:hover {
 }
 .hero > .wrap {
   position: relative;
-  min-height: clamp(508px, 38.5vw, 730px);
+  min-height: max(33vw, clamp(508px, 38.5vw, 730px));
   display: flex;
   align-items: center;
 }
@@ -411,6 +434,7 @@ footer a:hover {
   color: var(--blue);
 }
 .hero .primary {
+  background-image: linear-gradient(110deg, #0349c540, transparent 50%, #13d1ff33);
   box-shadow: 0 5px 16px #005bdb30;
 }
 .down {
@@ -451,6 +475,7 @@ footer a:hover {
   gap: 20px;
   overflow: auto;
   scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
   scrollbar-width: none;
   padding: 4px 0 12px;
 }
@@ -462,7 +487,7 @@ footer a:hover {
   border-radius: 18px;
   background: var(--card);
   position: relative;
-  transition: 0.24s;
+  transition: border-color 0.2s, transform 0.28s;
 }
 .color0,
 .color2 {
@@ -863,9 +888,11 @@ hr {
   .site .mobile-menu {
     display: inline-flex;
   }
-  .hero {
+  .sky:before {
     background-size: 100% 100%;
-    background-position: center;
+  }
+  .sky svg {
+    height: auto;
   }
   .hero > .wrap {
     min-height: 460px;
@@ -897,10 +924,6 @@ hr {
   display: inline-flex;
 }
 @media (max-width: 920px) {
-  .hero {
-    background-size: 100% 100%;
-    background-position: 65% center;
-  }
   .hero:before {
     background: linear-gradient(
       90deg,
@@ -973,8 +996,23 @@ hr {
     width: 30px;
   }
   .hero {
-    background: #eff8ff url("/terminal.webp") right bottom/auto
-      clamp(225px, 61vw, 320px) no-repeat;
+    background: #eff8ff;
+  }
+  .sky {
+    top: auto;
+    height: clamp(225px, 61vw, 320px);
+  }
+  .sky:before {
+    background-size: auto 100%;
+    background-position: right bottom;
+  }
+  .sky svg {
+    height: 100%;
+    width: auto;
+    max-width: none;
+  }
+  .sky-line {
+    stroke-width: 1.5;
   }
   .hero:before {
     background: linear-gradient(
@@ -1130,7 +1168,10 @@ hr {
   *,
   *:before,
   *:after {
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     animation-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

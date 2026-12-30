@@ -98,10 +98,6 @@
   }
 }
 @media (min-width: 701px) and (max-width: 920px) {
-  .hero {
-    background-size: 100% 100%;
-    background-position: center;
-  }
   .hero p {
     max-width: 25em;
   }
@@ -166,7 +162,7 @@
 }
 @media (min-width: 1200px) and (max-height: 810px) {
   .hero > .wrap {
-    min-height: 460px;
+    min-height: max(460px, 33vw);
   }
   .hero-copy {
     padding-block: 44px 52px;

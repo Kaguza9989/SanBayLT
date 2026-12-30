@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { useRef } from "react";
 import {
   MapPin,
   ArrowRight,
@@ -11,14 +10,53 @@ import {
   ChevronLeft,
   ArrowDown,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { useReveal } from "@/lib/use-reveal";
 import { Button } from "@/components/ui/button";
 import { useApp, useCatalog } from "@/lib/client";
 import { money } from "@/lib/types";
 import { Loading } from "@/components/common";
+
+// Decorative only. The curve follows the crop of the airport photograph.
+function Sky() {
+  const arc = "M381 108 Q467 71 538 62 C657 47 734 73 854 43 Q956 18 1020 -20";
+  return (
+    <div className="sky" aria-hidden="true">
+      <svg viewBox="0 0 1000 385" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky-light">
+            <stop stopColor="white" stopOpacity="0" />
+            <stop offset=".26" stopColor="white" stopOpacity=".9" />
+            <stop offset=".74" stopColor="white" stopOpacity=".75" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <g fill="none" strokeLinecap="round" stroke="url(#sky-light)">
+          <path className="sky-line" d={arc} pathLength="1" strokeWidth="1.1" />
+          <path className="sky-glint" d={arc} pathLength="1" strokeWidth="4" />
+        </g>
+        <g className="waypoint">
+          <circle cx="538" cy="62" r="7" fill="white" fillOpacity=".23" />
+          <circle cx="538" cy="62" r="3" fill="white" />
+        </g>
+        <g className="waypoint">
+          <circle cx="854" cy="43" r="9" fill="white" fillOpacity=".23" />
+          <circle
+            cx="854"
+            cy="43"
+            r="4"
+            fill="#ff962f"
+            stroke="white"
+            strokeWidth="1.6"
+          />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export default function Home() {
   const { t } = useApp(),
-    track = useRef<HTMLDivElement>(null);
+    track = useReveal<HTMLDivElement>(".feature");
   const { data, error } = useCatalog();
   const items = [
     [
@@ -68,19 +106,14 @@ export default function Home() {
             : d > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 1
               ? 0
               : el.scrollLeft + d * (el.children[0].clientWidth + 20),
-        behavior: "smooth",
       });
   }
   return (
     <>
       <section className="hero">
+        <Sky />
         <div className="wrap">
-          <motion.div
-            className="hero-copy"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48 }}
-          >
+          <div className="hero-copy">
             <span className="location">
               <MapPin size={17} />
               {t("Long Thành, Đồng Nai", "Long Thành, Đồng Nai")}
@@ -112,7 +145,7 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
-          </motion.div>
+          </div>
           <a
             href="#explore"
             className="down"

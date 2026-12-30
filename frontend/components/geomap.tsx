@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as LMap, LatLngTuple } from "leaflet";
 import type { Area } from "@/lib/types";
 import { useApp } from "@/lib/client";
+import motion from "./geomap.module.css";
 type Point = Area & {
   value?: number;
   detail?: string;
@@ -47,6 +48,7 @@ export function GeoMap({
   focus?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null),
+    lastFocus = useRef<string | undefined>(undefined),
     [map, set] = useState<LMap>(),
     { t } = useApp();
   const [error, err] = useState(false);
@@ -58,6 +60,8 @@ export function GeoMap({
       if (!active || !ref.current) return;
       const instance = L.map(ref.current, {
         preferCanvas: true,
+        // Remove the old popup immediately. CSS handles the new selection.
+        fadeAnimation: false,
         zoomSnap: 0.15,
         scrollWheelZoom: false,
         minZoom: 10,
@@ -112,6 +116,8 @@ export function GeoMap({
       };
       const max = Math.max(1, ...points.map((p) => p.value || 0));
       const bounds = L.latLngBounds([]);
+      // Filters can rebuild the layer without changing the selected job.
+      const highlight = focus && focus !== lastFocus.current;
       let chosen: ReturnType<typeof L.circleMarker> | undefined;
       for (const p of points) {
         const a: LatLngTuple = [p.lat, p.lng];
@@ -145,7 +151,9 @@ export function GeoMap({
           name = document.createElement("b");
         name.textContent = p.name + (heat ? " · " + p.value : "");
         text.append(name, document.createElement("br"), p.detail || "");
-        dot.bindPopup(text);
+        dot.bindPopup(text, {
+          className: activeMarker && highlight ? motion.arrival : "",
+        });
         if (heat || p.color === "#d86a19") {
           const label = document.createElement("span");
           label.textContent = p.name;
@@ -165,7 +173,15 @@ export function GeoMap({
           maxZoom: 13,
           animate: false,
         });
+      lastFocus.current = chosen ? focus : undefined;
       if (chosen) {
+        if (highlight) {
+          L.marker(chosen.getLatLng(), {
+            icon: L.divIcon({ className: motion.beacon, iconSize: [32, 32] }),
+            interactive: false,
+            keyboard: false,
+          }).addTo(group);
+        }
         chosen.bringToFront();
         map.panTo(chosen.getLatLng(), { animate: false });
         chosen.openPopup();

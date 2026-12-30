@@ -25,7 +25,7 @@ import {
   type User,
   type Profile,
 } from "@/lib/types";
-import { MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 
 export function Logo() {
   return (
@@ -239,6 +239,14 @@ function SessionShell({
                     href={href}
                   >
                     {name}
+                    {path === href && (
+                      <motion.span
+                        aria-hidden="true"
+                        className="nav-indicator"
+                        layoutId="primary-nav"
+                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    )}
                   </Link>
                 ))}
                 <button onClick={() => open("more")}>
