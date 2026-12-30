@@ -1,5 +1,7 @@
 # Biên bản ba thí nghiệm tính toán
 
+[Thiết kế V3](docs/RESEARCH_METHODOLOGY.md) và [kết quả mới nhất](docs/VALIDATION_REPORT.md). Các bảng bên dưới lưu mốc cũ.
+
 Mốc nghiên cứu ban đầu. Để trình bày bản dự thi hiện tại, xem [đối chứng 30 cặp, hai bộ mã hóa và kết quả sau sửa luật](docs/EXPERIMENT_RESULTS.md). Giữ nguyên các bảng cũ để so sánh lịch sử.
 
 Bản ghi được tổng hợp từ tệp kết quả trong `research/` ngày 30/12/2026 tại máy dự án. Mọi hồ sơ, nhu cầu, mức phí và tình huống đánh giá đều phục vụ thử nghiệm. Các bảng dưới đây không phải kết quả khảo sát người dân.

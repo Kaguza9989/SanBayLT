@@ -1,0 +1,6345 @@
+{
+  "synthetic": true,
+  "replay": [
+    {
+      "case": "base",
+      "seed": 2026,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 475,
+          "expected": 404,
+          "skill_fit_pct": 62.04,
+          "spent": 986300000,
+          "avg_cost": 2076421,
+          "utilization_pct": 98.63,
+          "weeks": 2930,
+          "elapsed_ms": 1.087,
+          "gap": 49
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 403,
+          "expected": 343,
+          "skill_fit_pct": 46.65,
+          "spent": 999900000,
+          "avg_cost": 2481141,
+          "utilization_pct": 99.99,
+          "weeks": 3078,
+          "elapsed_ms": 1.858,
+          "gap": 121
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 516,
+          "expected": 439,
+          "skill_fit_pct": 56.4,
+          "spent": 999250000,
+          "avg_cost": 1936531,
+          "utilization_pct": 99.92,
+          "weeks": 3069,
+          "elapsed_ms": 0.543,
+          "gap": 8
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 524,
+          "expected": 445,
+          "skill_fit_pct": 58.21,
+          "spent": 998000000,
+          "avg_cost": 1904580,
+          "utilization_pct": 99.8,
+          "weeks": 3013,
+          "elapsed_ms": 105.892,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2027,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 464,
+          "expected": 394,
+          "skill_fit_pct": 60.63,
+          "spent": 986750000,
+          "avg_cost": 2126616,
+          "utilization_pct": 98.67,
+          "weeks": 2947,
+          "elapsed_ms": 1.031,
+          "gap": 54
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 388,
+          "expected": 330,
+          "skill_fit_pct": 44.24,
+          "spent": 999850000,
+          "avg_cost": 2576933,
+          "utilization_pct": 99.98,
+          "weeks": 3118,
+          "elapsed_ms": 1.809,
+          "gap": 130
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 509,
+          "expected": 433,
+          "skill_fit_pct": 55.73,
+          "spent": 998850000,
+          "avg_cost": 1962377,
+          "utilization_pct": 99.89,
+          "weeks": 3063,
+          "elapsed_ms": 0.374,
+          "gap": 9
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 518,
+          "expected": 440,
+          "skill_fit_pct": 57.66,
+          "spent": 998550000,
+          "avg_cost": 1927703,
+          "utilization_pct": 99.86,
+          "weeks": 3009,
+          "elapsed_ms": 94.17,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2028,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 474,
+          "expected": 403,
+          "skill_fit_pct": 62.59,
+          "spent": 987800000,
+          "avg_cost": 2083966,
+          "utilization_pct": 98.78,
+          "weeks": 2917,
+          "elapsed_ms": 1.028,
+          "gap": 50
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 395,
+          "expected": 336,
+          "skill_fit_pct": 45.06,
+          "spent": 999750000,
+          "avg_cost": 2531013,
+          "utilization_pct": 99.97,
+          "weeks": 3116,
+          "elapsed_ms": 1.916,
+          "gap": 129
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 515,
+          "expected": 438,
+          "skill_fit_pct": 56.57,
+          "spent": 999900000,
+          "avg_cost": 1941553,
+          "utilization_pct": 99.99,
+          "weeks": 3050,
+          "elapsed_ms": 0.366,
+          "gap": 9
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 524,
+          "expected": 445,
+          "skill_fit_pct": 58.72,
+          "spent": 999600000,
+          "avg_cost": 1907634,
+          "utilization_pct": 99.96,
+          "weeks": 2984,
+          "elapsed_ms": 88.85,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2029,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 466,
+          "expected": 396,
+          "skill_fit_pct": 61.44,
+          "spent": 986700000,
+          "avg_cost": 2117382,
+          "utilization_pct": 98.67,
+          "weeks": 2937,
+          "elapsed_ms": 1.07,
+          "gap": 53
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 390,
+          "expected": 332,
+          "skill_fit_pct": 44.53,
+          "spent": 999950000,
+          "avg_cost": 2563974,
+          "utilization_pct": 100.0,
+          "weeks": 3121,
+          "elapsed_ms": 1.963,
+          "gap": 129
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 513,
+          "expected": 436,
+          "skill_fit_pct": 56.53,
+          "spent": 998750000,
+          "avg_cost": 1946881,
+          "utilization_pct": 99.88,
+          "weeks": 3050,
+          "elapsed_ms": 0.404,
+          "gap": 6
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 519,
+          "expected": 441,
+          "skill_fit_pct": 57.55,
+          "spent": 998350000,
+          "avg_cost": 1923603,
+          "utilization_pct": 99.83,
+          "weeks": 2998,
+          "elapsed_ms": 118.365,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2030,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 482,
+          "expected": 410,
+          "skill_fit_pct": 63.21,
+          "spent": 991600000,
+          "avg_cost": 2057261,
+          "utilization_pct": 99.16,
+          "weeks": 2929,
+          "elapsed_ms": 1.08,
+          "gap": 48
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 393,
+          "expected": 334,
+          "skill_fit_pct": 45.63,
+          "spent": 999700000,
+          "avg_cost": 2543766,
+          "utilization_pct": 99.97,
+          "weeks": 3120,
+          "elapsed_ms": 1.835,
+          "gap": 137
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 528,
+          "expected": 449,
+          "skill_fit_pct": 58.59,
+          "spent": 999500000,
+          "avg_cost": 1892992,
+          "utilization_pct": 99.95,
+          "weeks": 3014,
+          "elapsed_ms": 0.46,
+          "gap": 2
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 530,
+          "expected": 451,
+          "skill_fit_pct": 59.25,
+          "spent": 997600000,
+          "avg_cost": 1882264,
+          "utilization_pct": 99.76,
+          "weeks": 2990,
+          "elapsed_ms": 98.137,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2031,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 475,
+          "expected": 404,
+          "skill_fit_pct": 62.67,
+          "spent": 991600000,
+          "avg_cost": 2087579,
+          "utilization_pct": 99.16,
+          "weeks": 2920,
+          "elapsed_ms": 1.05,
+          "gap": 53
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 383,
+          "expected": 326,
+          "skill_fit_pct": 44.21,
+          "spent": 999950000,
+          "avg_cost": 2610836,
+          "utilization_pct": 100.0,
+          "weeks": 3141,
+          "elapsed_ms": 1.822,
+          "gap": 145
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 524,
+          "expected": 445,
+          "skill_fit_pct": 59.86,
+          "spent": 999500000,
+          "avg_cost": 1907443,
+          "utilization_pct": 99.95,
+          "weeks": 2970,
+          "elapsed_ms": 0.511,
+          "gap": 4
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 528,
+          "expected": 449,
+          "skill_fit_pct": 60.54,
+          "spent": 999100000,
+          "avg_cost": 1892235,
+          "utilization_pct": 99.91,
+          "weeks": 2952,
+          "elapsed_ms": 89.503,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2032,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 474,
+          "expected": 403,
+          "skill_fit_pct": 61.95,
+          "spent": 986200000,
+          "avg_cost": 2080591,
+          "utilization_pct": 98.62,
+          "weeks": 2921,
+          "elapsed_ms": 1.065,
+          "gap": 48
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 404,
+          "expected": 343,
+          "skill_fit_pct": 45.87,
+          "spent": 999900000,
+          "avg_cost": 2475000,
+          "utilization_pct": 99.99,
+          "weeks": 3110,
+          "elapsed_ms": 1.719,
+          "gap": 118
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 516,
+          "expected": 439,
+          "skill_fit_pct": 56.46,
+          "spent": 997500000,
+          "avg_cost": 1933140,
+          "utilization_pct": 99.75,
+          "weeks": 3058,
+          "elapsed_ms": 0.429,
+          "gap": 6
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 522,
+          "expected": 444,
+          "skill_fit_pct": 57.41,
+          "spent": 999750000,
+          "avg_cost": 1915230,
+          "utilization_pct": 99.97,
+          "weeks": 3013,
+          "elapsed_ms": 116.024,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2033,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 473,
+          "expected": 402,
+          "skill_fit_pct": 62.86,
+          "spent": 988200000,
+          "avg_cost": 2089218,
+          "utilization_pct": 98.82,
+          "weeks": 2907,
+          "elapsed_ms": 1.051,
+          "gap": 48
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 388,
+          "expected": 330,
+          "skill_fit_pct": 43.9,
+          "spent": 999600000,
+          "avg_cost": 2576289,
+          "utilization_pct": 99.96,
+          "weeks": 3122,
+          "elapsed_ms": 1.783,
+          "gap": 133
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 517,
+          "expected": 439,
+          "skill_fit_pct": 57.83,
+          "spent": 997850000,
+          "avg_cost": 1930077,
+          "utilization_pct": 99.78,
+          "weeks": 3017,
+          "elapsed_ms": 0.365,
+          "gap": 4
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 521,
+          "expected": 443,
+          "skill_fit_pct": 58.22,
+          "spent": 999350000,
+          "avg_cost": 1918138,
+          "utilization_pct": 99.94,
+          "weeks": 3009,
+          "elapsed_ms": 92.094,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2034,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 470,
+          "expected": 400,
+          "skill_fit_pct": 61.28,
+          "spent": 988100000,
+          "avg_cost": 2102340,
+          "utilization_pct": 98.81,
+          "weeks": 2934,
+          "elapsed_ms": 1.072,
+          "gap": 51
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 387,
+          "expected": 329,
+          "skill_fit_pct": 43.15,
+          "spent": 999600000,
+          "avg_cost": 2582946,
+          "utilization_pct": 99.96,
+          "weeks": 3130,
+          "elapsed_ms": 1.779,
+          "gap": 134
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 515,
+          "expected": 438,
+          "skill_fit_pct": 57.09,
+          "spent": 998300000,
+          "avg_cost": 1938447,
+          "utilization_pct": 99.83,
+          "weeks": 3032,
+          "elapsed_ms": 0.432,
+          "gap": 6
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 521,
+          "expected": 443,
+          "skill_fit_pct": 58.29,
+          "spent": 999950000,
+          "avg_cost": 1919290,
+          "utilization_pct": 100.0,
+          "weeks": 3006,
+          "elapsed_ms": 89.071,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2035,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 472,
+          "expected": 401,
+          "skill_fit_pct": 61.65,
+          "spent": 990750000,
+          "avg_cost": 2099047,
+          "utilization_pct": 99.08,
+          "weeks": 2950,
+          "elapsed_ms": 1.057,
+          "gap": 53
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 396,
+          "expected": 337,
+          "skill_fit_pct": 46.46,
+          "spent": 999750000,
+          "avg_cost": 2524621,
+          "utilization_pct": 99.97,
+          "weeks": 3092,
+          "elapsed_ms": 1.764,
+          "gap": 129
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 519,
+          "expected": 441,
+          "skill_fit_pct": 57.16,
+          "spent": 998100000,
+          "avg_cost": 1923121,
+          "utilization_pct": 99.81,
+          "weeks": 3033,
+          "elapsed_ms": 0.377,
+          "gap": 6
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 525,
+          "expected": 446,
+          "skill_fit_pct": 58.29,
+          "spent": 999650000,
+          "avg_cost": 1904095,
+          "utilization_pct": 99.97,
+          "weeks": 3018,
+          "elapsed_ms": 95.908,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2036,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 470,
+          "expected": 400,
+          "skill_fit_pct": 61.99,
+          "spent": 988300000,
+          "avg_cost": 2102766,
+          "utilization_pct": 98.83,
+          "weeks": 2927,
+          "elapsed_ms": 1.081,
+          "gap": 57
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 391,
+          "expected": 332,
+          "skill_fit_pct": 44.84,
+          "spent": 999950000,
+          "avg_cost": 2557417,
+          "utilization_pct": 100.0,
+          "weeks": 3090,
+          "elapsed_ms": 1.851,
+          "gap": 136
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 519,
+          "expected": 441,
+          "skill_fit_pct": 58.25,
+          "spent": 999500000,
+          "avg_cost": 1925819,
+          "utilization_pct": 99.95,
+          "weeks": 3016,
+          "elapsed_ms": 0.381,
+          "gap": 8
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 527,
+          "expected": 448,
+          "skill_fit_pct": 60.15,
+          "spent": 997800000,
+          "avg_cost": 1893359,
+          "utilization_pct": 99.78,
+          "weeks": 2948,
+          "elapsed_ms": 94.493,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2037,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 469,
+          "expected": 399,
+          "skill_fit_pct": 61.55,
+          "spent": 987800000,
+          "avg_cost": 2106183,
+          "utilization_pct": 98.78,
+          "weeks": 2932,
+          "elapsed_ms": 1.066,
+          "gap": 52
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 394,
+          "expected": 335,
+          "skill_fit_pct": 44.59,
+          "spent": 999900000,
+          "avg_cost": 2537817,
+          "utilization_pct": 99.99,
+          "weeks": 3124,
+          "elapsed_ms": 1.846,
+          "gap": 127
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 514,
+          "expected": 437,
+          "skill_fit_pct": 56.23,
+          "spent": 999400000,
+          "avg_cost": 1944358,
+          "utilization_pct": 99.94,
+          "weeks": 3014,
+          "elapsed_ms": 0.413,
+          "gap": 7
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 521,
+          "expected": 443,
+          "skill_fit_pct": 57.65,
+          "spent": 1000000000,
+          "avg_cost": 1919386,
+          "utilization_pct": 100.0,
+          "weeks": 2984,
+          "elapsed_ms": 99.327,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2038,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 477,
+          "expected": 405,
+          "skill_fit_pct": 63.03,
+          "spent": 985200000,
+          "avg_cost": 2065409,
+          "utilization_pct": 98.52,
+          "weeks": 2910,
+          "elapsed_ms": 1.023,
+          "gap": 53
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 401,
+          "expected": 341,
+          "skill_fit_pct": 47.05,
+          "spent": 999650000,
+          "avg_cost": 2492893,
+          "utilization_pct": 99.97,
+          "weeks": 3106,
+          "elapsed_ms": 1.771,
+          "gap": 129
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 527,
+          "expected": 448,
+          "skill_fit_pct": 58.63,
+          "spent": 998950000,
+          "avg_cost": 1895541,
+          "utilization_pct": 99.89,
+          "weeks": 3012,
+          "elapsed_ms": 0.353,
+          "gap": 3
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 530,
+          "expected": 451,
+          "skill_fit_pct": 59.37,
+          "spent": 998750000,
+          "avg_cost": 1884434,
+          "utilization_pct": 99.88,
+          "weeks": 3001,
+          "elapsed_ms": 89.811,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2039,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 473,
+          "expected": 402,
+          "skill_fit_pct": 62.72,
+          "spent": 991000000,
+          "avg_cost": 2095137,
+          "utilization_pct": 99.1,
+          "weeks": 2914,
+          "elapsed_ms": 1.046,
+          "gap": 50
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 405,
+          "expected": 344,
+          "skill_fit_pct": 46.09,
+          "spent": 1000000000,
+          "avg_cost": 2469136,
+          "utilization_pct": 100.0,
+          "weeks": 3080,
+          "elapsed_ms": 0.959,
+          "gap": 118
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 516,
+          "expected": 439,
+          "skill_fit_pct": 57.75,
+          "spent": 997950000,
+          "avg_cost": 1934012,
+          "utilization_pct": 99.8,
+          "weeks": 3006,
+          "elapsed_ms": 0.373,
+          "gap": 7
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 523,
+          "expected": 445,
+          "skill_fit_pct": 59.21,
+          "spent": 999000000,
+          "avg_cost": 1910134,
+          "utilization_pct": 99.9,
+          "weeks": 2978,
+          "elapsed_ms": 100.783,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2040,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 470,
+          "expected": 400,
+          "skill_fit_pct": 62.34,
+          "spent": 987700000,
+          "avg_cost": 2101489,
+          "utilization_pct": 98.77,
+          "weeks": 2911,
+          "elapsed_ms": 1.085,
+          "gap": 53
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 391,
+          "expected": 332,
+          "skill_fit_pct": 44.5,
+          "spent": 999650000,
+          "avg_cost": 2556650,
+          "utilization_pct": 99.97,
+          "weeks": 3124,
+          "elapsed_ms": 1.957,
+          "gap": 132
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 517,
+          "expected": 439,
+          "skill_fit_pct": 58.09,
+          "spent": 998300000,
+          "avg_cost": 1930948,
+          "utilization_pct": 99.83,
+          "weeks": 3016,
+          "elapsed_ms": 0.389,
+          "gap": 6
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 523,
+          "expected": 445,
+          "skill_fit_pct": 59.21,
+          "spent": 998250000,
+          "avg_cost": 1908700,
+          "utilization_pct": 99.83,
+          "weeks": 2956,
+          "elapsed_ms": 96.205,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2041,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 472,
+          "expected": 401,
+          "skill_fit_pct": 62.43,
+          "spent": 984650000,
+          "avg_cost": 2086123,
+          "utilization_pct": 98.47,
+          "weeks": 2903,
+          "elapsed_ms": 1.086,
+          "gap": 51
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 395,
+          "expected": 336,
+          "skill_fit_pct": 44.56,
+          "spent": 999650000,
+          "avg_cost": 2530759,
+          "utilization_pct": 99.97,
+          "weeks": 3107,
+          "elapsed_ms": 1.845,
+          "gap": 128
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 519,
+          "expected": 441,
+          "skill_fit_pct": 57.74,
+          "spent": 999950000,
+          "avg_cost": 1926686,
+          "utilization_pct": 100.0,
+          "weeks": 2999,
+          "elapsed_ms": 0.456,
+          "gap": 4
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 523,
+          "expected": 445,
+          "skill_fit_pct": 58.76,
+          "spent": 999750000,
+          "avg_cost": 1911568,
+          "utilization_pct": 99.97,
+          "weeks": 2988,
+          "elapsed_ms": 83.757,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2042,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 473,
+          "expected": 402,
+          "skill_fit_pct": 62.37,
+          "spent": 992050000,
+          "avg_cost": 2097357,
+          "utilization_pct": 99.2,
+          "weeks": 2919,
+          "elapsed_ms": 1.083,
+          "gap": 47
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 385,
+          "expected": 327,
+          "skill_fit_pct": 42.42,
+          "spent": 1000000000,
+          "avg_cost": 2597403,
+          "utilization_pct": 100.0,
+          "weeks": 3130,
+          "elapsed_ms": 0.964,
+          "gap": 135
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 512,
+          "expected": 435,
+          "skill_fit_pct": 56.45,
+          "spent": 999200000,
+          "avg_cost": 1951562,
+          "utilization_pct": 99.92,
+          "weeks": 3033,
+          "elapsed_ms": 0.391,
+          "gap": 8
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 520,
+          "expected": 442,
+          "skill_fit_pct": 57.63,
+          "spent": 999600000,
+          "avg_cost": 1922308,
+          "utilization_pct": 99.96,
+          "weeks": 3011,
+          "elapsed_ms": 104.066,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2043,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 471,
+          "expected": 400,
+          "skill_fit_pct": 61.64,
+          "spent": 990200000,
+          "avg_cost": 2102335,
+          "utilization_pct": 99.02,
+          "weeks": 2932,
+          "elapsed_ms": 1.045,
+          "gap": 53
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 402,
+          "expected": 342,
+          "skill_fit_pct": 45.11,
+          "spent": 1000000000,
+          "avg_cost": 2487562,
+          "utilization_pct": 100.0,
+          "weeks": 3109,
+          "elapsed_ms": 1.091,
+          "gap": 122
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 520,
+          "expected": 442,
+          "skill_fit_pct": 57.76,
+          "spent": 998450000,
+          "avg_cost": 1920096,
+          "utilization_pct": 99.84,
+          "weeks": 3037,
+          "elapsed_ms": 0.37,
+          "gap": 4
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 524,
+          "expected": 445,
+          "skill_fit_pct": 58.52,
+          "spent": 998200000,
+          "avg_cost": 1904962,
+          "utilization_pct": 99.82,
+          "weeks": 2992,
+          "elapsed_ms": 86.603,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2044,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 477,
+          "expected": 405,
+          "skill_fit_pct": 62.68,
+          "spent": 987550000,
+          "avg_cost": 2070335,
+          "utilization_pct": 98.75,
+          "weeks": 2923,
+          "elapsed_ms": 1.084,
+          "gap": 47
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 401,
+          "expected": 341,
+          "skill_fit_pct": 45.97,
+          "spent": 999800000,
+          "avg_cost": 2493267,
+          "utilization_pct": 99.98,
+          "weeks": 3104,
+          "elapsed_ms": 1.759,
+          "gap": 123
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 520,
+          "expected": 442,
+          "skill_fit_pct": 56.99,
+          "spent": 998900000,
+          "avg_cost": 1920962,
+          "utilization_pct": 99.89,
+          "weeks": 3040,
+          "elapsed_ms": 0.463,
+          "gap": 4
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 524,
+          "expected": 445,
+          "skill_fit_pct": 57.82,
+          "spent": 998800000,
+          "avg_cost": 1906107,
+          "utilization_pct": 99.88,
+          "weeks": 3004,
+          "elapsed_ms": 135.939,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2045,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 478,
+          "expected": 406,
+          "skill_fit_pct": 62.06,
+          "spent": 990250000,
+          "avg_cost": 2071653,
+          "utilization_pct": 99.03,
+          "weeks": 2959,
+          "elapsed_ms": 1.091,
+          "gap": 47
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 391,
+          "expected": 332,
+          "skill_fit_pct": 45.27,
+          "spent": 999550000,
+          "avg_cost": 2556394,
+          "utilization_pct": 99.95,
+          "weeks": 3090,
+          "elapsed_ms": 1.913,
+          "gap": 134
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 520,
+          "expected": 442,
+          "skill_fit_pct": 57.63,
+          "spent": 999750000,
+          "avg_cost": 1922596,
+          "utilization_pct": 99.97,
+          "weeks": 3079,
+          "elapsed_ms": 0.444,
+          "gap": 5
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 525,
+          "expected": 446,
+          "skill_fit_pct": 58.79,
+          "spent": 998300000,
+          "avg_cost": 1901524,
+          "utilization_pct": 99.83,
+          "weeks": 3052,
+          "elapsed_ms": 98.396,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2046,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 481,
+          "expected": 409,
+          "skill_fit_pct": 62.09,
+          "spent": 992800000,
+          "avg_cost": 2064033,
+          "utilization_pct": 99.28,
+          "weeks": 2945,
+          "elapsed_ms": 1.327,
+          "gap": 49
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 405,
+          "expected": 344,
+          "skill_fit_pct": 45.43,
+          "spent": 999950000,
+          "avg_cost": 2469012,
+          "utilization_pct": 100.0,
+          "weeks": 3116,
+          "elapsed_ms": 1.737,
+          "gap": 125
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 525,
+          "expected": 446,
+          "skill_fit_pct": 57.33,
+          "spent": 999800000,
+          "avg_cost": 1904381,
+          "utilization_pct": 99.98,
+          "weeks": 3063,
+          "elapsed_ms": 0.553,
+          "gap": 5
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 530,
+          "expected": 451,
+          "skill_fit_pct": 58.3,
+          "spent": 998700000,
+          "avg_cost": 1884340,
+          "utilization_pct": 99.87,
+          "weeks": 3001,
+          "elapsed_ms": 103.558,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2047,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 470,
+          "expected": 400,
+          "skill_fit_pct": 62.06,
+          "spent": 986500000,
+          "avg_cost": 2098936,
+          "utilization_pct": 98.65,
+          "weeks": 2919,
+          "elapsed_ms": 1.137,
+          "gap": 45
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 387,
+          "expected": 329,
+          "skill_fit_pct": 43.93,
+          "spent": 999550000,
+          "avg_cost": 2582817,
+          "utilization_pct": 99.95,
+          "weeks": 3107,
+          "elapsed_ms": 1.88,
+          "gap": 128
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 508,
+          "expected": 432,
+          "skill_fit_pct": 56.43,
+          "spent": 998050000,
+          "avg_cost": 1964665,
+          "utilization_pct": 99.81,
+          "weeks": 3057,
+          "elapsed_ms": 0.442,
+          "gap": 7
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 515,
+          "expected": 438,
+          "skill_fit_pct": 57.86,
+          "spent": 999750000,
+          "avg_cost": 1941262,
+          "utilization_pct": 99.97,
+          "weeks": 3037,
+          "elapsed_ms": 93.945,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2048,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 479,
+          "expected": 407,
+          "skill_fit_pct": 63.26,
+          "spent": 985900000,
+          "avg_cost": 2058246,
+          "utilization_pct": 98.59,
+          "weeks": 2905,
+          "elapsed_ms": 1.149,
+          "gap": 54
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 398,
+          "expected": 338,
+          "skill_fit_pct": 45.06,
+          "spent": 999800000,
+          "avg_cost": 2512060,
+          "utilization_pct": 99.98,
+          "weeks": 3099,
+          "elapsed_ms": 1.94,
+          "gap": 135
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 527,
+          "expected": 448,
+          "skill_fit_pct": 58.63,
+          "spent": 998000000,
+          "avg_cost": 1893738,
+          "utilization_pct": 99.8,
+          "weeks": 2992,
+          "elapsed_ms": 0.444,
+          "gap": 6
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 533,
+          "expected": 453,
+          "skill_fit_pct": 59.97,
+          "spent": 998650000,
+          "avg_cost": 1873640,
+          "utilization_pct": 99.86,
+          "weeks": 2963,
+          "elapsed_ms": 95.566,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2049,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 477,
+          "expected": 405,
+          "skill_fit_pct": 61.98,
+          "spent": 989200000,
+          "avg_cost": 2073795,
+          "utilization_pct": 98.92,
+          "weeks": 2942,
+          "elapsed_ms": 1.056,
+          "gap": 49
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 398,
+          "expected": 338,
+          "skill_fit_pct": 44.81,
+          "spent": 999800000,
+          "avg_cost": 2512060,
+          "utilization_pct": 99.98,
+          "weeks": 3125,
+          "elapsed_ms": 1.758,
+          "gap": 128
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 522,
+          "expected": 444,
+          "skill_fit_pct": 57.85,
+          "spent": 998400000,
+          "avg_cost": 1912644,
+          "utilization_pct": 99.84,
+          "weeks": 3046,
+          "elapsed_ms": 0.407,
+          "gap": 4
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 526,
+          "expected": 447,
+          "skill_fit_pct": 58.17,
+          "spent": 999700000,
+          "avg_cost": 1900570,
+          "utilization_pct": 99.97,
+          "weeks": 3040,
+          "elapsed_ms": 92.434,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2050,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 474,
+          "expected": 403,
+          "skill_fit_pct": 62.1,
+          "spent": 993400000,
+          "avg_cost": 2095781,
+          "utilization_pct": 99.34,
+          "weeks": 2937,
+          "elapsed_ms": 1.069,
+          "gap": 50
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 395,
+          "expected": 336,
+          "skill_fit_pct": 45.91,
+          "spent": 999900000,
+          "avg_cost": 2531392,
+          "utilization_pct": 99.99,
+          "weeks": 3124,
+          "elapsed_ms": 1.854,
+          "gap": 129
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 517,
+          "expected": 439,
+          "skill_fit_pct": 57.0,
+          "spent": 999300000,
+          "avg_cost": 1932882,
+          "utilization_pct": 99.93,
+          "weeks": 3041,
+          "elapsed_ms": 0.397,
+          "gap": 7
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 524,
+          "expected": 445,
+          "skill_fit_pct": 58.59,
+          "spent": 999250000,
+          "avg_cost": 1906966,
+          "utilization_pct": 99.92,
+          "weeks": 2996,
+          "elapsed_ms": 95.008,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2051,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 470,
+          "expected": 400,
+          "skill_fit_pct": 62.34,
+          "spent": 989950000,
+          "avg_cost": 2106277,
+          "utilization_pct": 99.0,
+          "weeks": 2913,
+          "elapsed_ms": 1.041,
+          "gap": 50
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 387,
+          "expected": 329,
+          "skill_fit_pct": 44.96,
+          "spent": 999900000,
+          "avg_cost": 2583721,
+          "utilization_pct": 99.99,
+          "weeks": 3108,
+          "elapsed_ms": 1.734,
+          "gap": 133
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 517,
+          "expected": 439,
+          "skill_fit_pct": 58.16,
+          "spent": 998300000,
+          "avg_cost": 1930948,
+          "utilization_pct": 99.83,
+          "weeks": 2986,
+          "elapsed_ms": 0.377,
+          "gap": 3
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 520,
+          "expected": 442,
+          "skill_fit_pct": 58.91,
+          "spent": 998250000,
+          "avg_cost": 1919712,
+          "utilization_pct": 99.83,
+          "weeks": 2980,
+          "elapsed_ms": 92.636,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2052,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 473,
+          "expected": 402,
+          "skill_fit_pct": 62.65,
+          "spent": 985300000,
+          "avg_cost": 2083087,
+          "utilization_pct": 98.53,
+          "weeks": 2910,
+          "elapsed_ms": 1.063,
+          "gap": 50
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 394,
+          "expected": 335,
+          "skill_fit_pct": 45.18,
+          "spent": 999800000,
+          "avg_cost": 2537563,
+          "utilization_pct": 99.98,
+          "weeks": 3093,
+          "elapsed_ms": 1.913,
+          "gap": 129
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 516,
+          "expected": 439,
+          "skill_fit_pct": 57.11,
+          "spent": 997750000,
+          "avg_cost": 1933624,
+          "utilization_pct": 99.78,
+          "weeks": 3037,
+          "elapsed_ms": 0.417,
+          "gap": 7
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 523,
+          "expected": 445,
+          "skill_fit_pct": 58.19,
+          "spent": 999050000,
+          "avg_cost": 1910229,
+          "utilization_pct": 99.91,
+          "weeks": 3022,
+          "elapsed_ms": 114.019,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2053,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 481,
+          "expected": 409,
+          "skill_fit_pct": 62.92,
+          "spent": 985300000,
+          "avg_cost": 2048441,
+          "utilization_pct": 98.53,
+          "weeks": 2915,
+          "elapsed_ms": 1.113,
+          "gap": 49
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 399,
+          "expected": 339,
+          "skill_fit_pct": 45.7,
+          "spent": 999650000,
+          "avg_cost": 2505388,
+          "utilization_pct": 99.97,
+          "weeks": 3112,
+          "elapsed_ms": 1.822,
+          "gap": 131
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 526,
+          "expected": 447,
+          "skill_fit_pct": 58.62,
+          "spent": 999350000,
+          "avg_cost": 1899905,
+          "utilization_pct": 99.94,
+          "weeks": 3022,
+          "elapsed_ms": 0.437,
+          "gap": 4
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 530,
+          "expected": 451,
+          "skill_fit_pct": 59.37,
+          "spent": 999100000,
+          "avg_cost": 1885094,
+          "utilization_pct": 99.91,
+          "weeks": 3013,
+          "elapsed_ms": 110.68,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2054,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 475,
+          "expected": 404,
+          "skill_fit_pct": 62.39,
+          "spent": 989350000,
+          "avg_cost": 2082842,
+          "utilization_pct": 98.94,
+          "weeks": 2929,
+          "elapsed_ms": 1.198,
+          "gap": 49
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 398,
+          "expected": 338,
+          "skill_fit_pct": 45.73,
+          "spent": 999900000,
+          "avg_cost": 2512312,
+          "utilization_pct": 99.99,
+          "weeks": 3100,
+          "elapsed_ms": 1.795,
+          "gap": 126
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 519,
+          "expected": 441,
+          "skill_fit_pct": 57.61,
+          "spent": 999150000,
+          "avg_cost": 1925145,
+          "utilization_pct": 99.92,
+          "weeks": 3034,
+          "elapsed_ms": 0.414,
+          "gap": 5
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 524,
+          "expected": 445,
+          "skill_fit_pct": 58.72,
+          "spent": 1000000000,
+          "avg_cost": 1908397,
+          "utilization_pct": 100.0,
+          "weeks": 3014,
+          "elapsed_ms": 90.829,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "base",
+      "seed": 2055,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 473,
+          "expected": 402,
+          "skill_fit_pct": 62.44,
+          "spent": 985250000,
+          "avg_cost": 2082981,
+          "utilization_pct": 98.53,
+          "weeks": 2914,
+          "elapsed_ms": 1.221,
+          "gap": 49
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 393,
+          "expected": 334,
+          "skill_fit_pct": 45.63,
+          "spent": 999700000,
+          "avg_cost": 2543766,
+          "utilization_pct": 99.97,
+          "weeks": 3118,
+          "elapsed_ms": 1.713,
+          "gap": 129
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 513,
+          "expected": 436,
+          "skill_fit_pct": 56.08,
+          "spent": 999150000,
+          "avg_cost": 1947661,
+          "utilization_pct": 99.92,
+          "weeks": 3038,
+          "elapsed_ms": 0.381,
+          "gap": 9
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 522,
+          "expected": 444,
+          "skill_fit_pct": 57.92,
+          "spent": 999200000,
+          "avg_cost": 1914176,
+          "utilization_pct": 99.92,
+          "weeks": 3000,
+          "elapsed_ms": 104.276,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "limited",
+      "seed": 2026,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 252,
+          "expected": 214,
+          "skill_fit_pct": 65.08,
+          "spent": 487400000,
+          "avg_cost": 1934127,
+          "utilization_pct": 97.48,
+          "weeks": 1457,
+          "elapsed_ms": 0.787,
+          "gap": 50
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 202,
+          "expected": 172,
+          "skill_fit_pct": 45.21,
+          "spent": 499750000,
+          "avg_cost": 2474010,
+          "utilization_pct": 99.95,
+          "weeks": 1541,
+          "elapsed_ms": 1.774,
+          "gap": 100
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 300,
+          "expected": 255,
+          "skill_fit_pct": 65.78,
+          "spent": 498300000,
+          "avg_cost": 1661000,
+          "utilization_pct": 99.66,
+          "weeks": 1464,
+          "elapsed_ms": 0.357,
+          "gap": 2
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 302,
+          "expected": 257,
+          "skill_fit_pct": 65.78,
+          "spent": 499000000,
+          "avg_cost": 1652318,
+          "utilization_pct": 99.8,
+          "weeks": 1462,
+          "elapsed_ms": 90.733,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "demo",
+      "seed": 2026,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 554,
+          "expected": 471,
+          "skill_fit_pct": 60.23,
+          "spent": 1186850000,
+          "avg_cost": 2142329,
+          "utilization_pct": 98.9,
+          "weeks": 3562,
+          "elapsed_ms": 1.2,
+          "gap": 52
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 479,
+          "expected": 407,
+          "skill_fit_pct": 45.79,
+          "spent": 1200000000,
+          "avg_cost": 2505219,
+          "utilization_pct": 100.0,
+          "weeks": 3706,
+          "elapsed_ms": 1.193,
+          "gap": 127
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 599,
+          "expected": 509,
+          "skill_fit_pct": 57.32,
+          "spent": 1199900000,
+          "avg_cost": 2003172,
+          "utilization_pct": 99.99,
+          "weeks": 3617,
+          "elapsed_ms": 0.407,
+          "gap": 7
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 606,
+          "expected": 515,
+          "skill_fit_pct": 57.7,
+          "spent": 1197800000,
+          "avg_cost": 1976568,
+          "utilization_pct": 99.82,
+          "weeks": 3583,
+          "elapsed_ms": 104.473,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "no_completion",
+      "seed": 2026,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 475,
+          "expected": 0,
+          "skill_fit_pct": 62.04,
+          "spent": 986300000,
+          "avg_cost": 2076421,
+          "utilization_pct": 98.63,
+          "weeks": 2930,
+          "elapsed_ms": 1.073,
+          "gap": 49
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 403,
+          "expected": 0,
+          "skill_fit_pct": 46.65,
+          "spent": 999900000,
+          "avg_cost": 2481141,
+          "utilization_pct": 99.99,
+          "weeks": 3078,
+          "elapsed_ms": 1.877,
+          "gap": 121
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 516,
+          "expected": 0,
+          "skill_fit_pct": 56.4,
+          "spent": 999250000,
+          "avg_cost": 1936531,
+          "utilization_pct": 99.92,
+          "weeks": 3069,
+          "elapsed_ms": 0.413,
+          "gap": 8
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 524,
+          "expected": 0,
+          "skill_fit_pct": 58.21,
+          "spent": 998000000,
+          "avg_cost": 1904580,
+          "utilization_pct": 99.8,
+          "weeks": 3013,
+          "elapsed_ms": 98.245,
+          "gap": 0
+        }
+      ]
+    },
+    {
+      "case": "no_demand",
+      "seed": 2026,
+      "changed": [],
+      "delta_match": true,
+      "methods": [
+        {
+          "id": "equal",
+          "name": "Đồng đều",
+          "status": "HEURISTIC",
+          "trained": 0,
+          "expected": 0,
+          "skill_fit_pct": null,
+          "spent": 0,
+          "avg_cost": 0,
+          "utilization_pct": 0.0,
+          "weeks": 0,
+          "elapsed_ms": 0.014,
+          "gap": 0
+        },
+        {
+          "id": "random",
+          "name": "Ngẫu nhiên",
+          "status": "HEURISTIC",
+          "trained": 0,
+          "expected": 0,
+          "skill_fit_pct": null,
+          "spent": 0,
+          "avg_cost": 0,
+          "utilization_pct": 0.0,
+          "weeks": 0,
+          "elapsed_ms": 0.012,
+          "gap": 0
+        },
+        {
+          "id": "greedy",
+          "name": "Tham lam",
+          "status": "HEURISTIC",
+          "trained": 0,
+          "expected": 0,
+          "skill_fit_pct": null,
+          "spent": 0,
+          "avg_cost": 0,
+          "utilization_pct": 0.0,
+          "weeks": 0,
+          "elapsed_ms": 0.005,
+          "gap": 0
+        },
+        {
+          "id": "cp_sat",
+          "name": "OR-Tools CP-SAT",
+          "status": "OPTIMAL",
+          "trained": 0,
+          "expected": 0,
+          "skill_fit_pct": null,
+          "spent": 0,
+          "avg_cost": 0,
+          "utilization_pct": 0.0,
+          "weeks": 0,
+          "elapsed_ms": 0.221,
+          "gap": 0
+        }
+      ]
+    }
+  ],
+  "grid": [
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.925
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 123.46
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 129.324
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 100,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.948
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 100,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.741
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 100,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.142
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 100,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.783
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 100,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.403
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 100,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.562
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.832
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.782
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.333
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.917
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.718
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.256
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 13.068
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.466
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.567
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.854
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.646
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.748
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.82
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.84
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.141
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.747
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.448
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 12.48
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 8.224
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 6.908
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 7.463
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 8.922
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 11.423
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 100,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 9.481
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 18,
+        "expected": 16,
+        "spent": 44100000,
+        "avg_cost": 7516,
+        "skill_fit_pct": -0.76
+      },
+      "count_proven": true,
+      "elapsed_ms": 99.47
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 21,
+        "expected": 18,
+        "spent": 44150000,
+        "avg_cost": -9552,
+        "skill_fit_pct": -1.03
+      },
+      "count_proven": true,
+      "elapsed_ms": 102.775
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 15,
+        "expected": 13,
+        "spent": 34900000,
+        "avg_cost": 102,
+        "skill_fit_pct": -1.37
+      },
+      "count_proven": true,
+      "elapsed_ms": 87.851
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 500,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 1,
+        "spent": -100000,
+        "avg_cost": -6610,
+        "skill_fit_pct": -1.59
+      },
+      "count_proven": true,
+      "elapsed_ms": 67.936
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 500,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 2,
+        "expected": 1,
+        "spent": 400000,
+        "avg_cost": -11724,
+        "skill_fit_pct": -1.26
+      },
+      "count_proven": true,
+      "elapsed_ms": 67.322
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 500,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 1,
+        "spent": -900000,
+        "avg_cost": -9573,
+        "skill_fit_pct": -2.07
+      },
+      "count_proven": true,
+      "elapsed_ms": 55.425
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 500,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 18,
+        "expected": 16,
+        "spent": 44100000,
+        "avg_cost": 7516,
+        "skill_fit_pct": -0.76
+      },
+      "count_proven": true,
+      "elapsed_ms": 68.23
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 500,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 25,
+        "expected": 21,
+        "spent": 61400000,
+        "avg_cost": 8870,
+        "skill_fit_pct": -1.34
+      },
+      "count_proven": true,
+      "elapsed_ms": 84.434
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 500,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 15,
+        "expected": 13,
+        "spent": 34900000,
+        "avg_cost": 102,
+        "skill_fit_pct": -1.37
+      },
+      "count_proven": true,
+      "elapsed_ms": 106.747
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 26,
+        "expected": 22,
+        "spent": 59800000,
+        "avg_cost": -983,
+        "skill_fit_pct": -0.88
+      },
+      "count_proven": true,
+      "elapsed_ms": 754.833
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 23,
+        "expected": 19,
+        "spent": 54350000,
+        "avg_cost": 748,
+        "skill_fit_pct": 0.65
+      },
+      "count_proven": true,
+      "elapsed_ms": 101.232
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 19,
+        "expected": 16,
+        "spent": 36600000,
+        "avg_cost": -19653,
+        "skill_fit_pct": -1.29
+      },
+      "count_proven": true,
+      "elapsed_ms": 68.57
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 10,
+        "expected": 9,
+        "spent": 25400000,
+        "avg_cost": 6681,
+        "skill_fit_pct": -1.26
+      },
+      "count_proven": true,
+      "elapsed_ms": 99.546
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 3,
+        "expected": 2,
+        "spent": 4150000,
+        "avg_cost": -6142,
+        "skill_fit_pct": -1.26
+      },
+      "count_proven": true,
+      "elapsed_ms": 83.315
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 1,
+        "spent": 2750000,
+        "avg_cost": 1014,
+        "skill_fit_pct": -0.2
+      },
+      "count_proven": true,
+      "elapsed_ms": 40.871
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 18,
+        "expected": 16,
+        "spent": 33010000,
+        "avg_cost": 5444,
+        "skill_fit_pct": -0.76
+      },
+      "count_proven": true,
+      "elapsed_ms": 77.884
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 25,
+        "expected": 21,
+        "spent": 45950000,
+        "avg_cost": 6369,
+        "skill_fit_pct": -1.34
+      },
+      "count_proven": true,
+      "elapsed_ms": 114.848
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 10,
+        "expected": 9,
+        "spent": 19070000,
+        "avg_cost": 3885,
+        "skill_fit_pct": -1.22
+      },
+      "count_proven": true,
+      "elapsed_ms": 172.789
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 1,
+        "spent": -1010000,
+        "avg_cost": -11991,
+        "skill_fit_pct": -0.57
+      },
+      "count_proven": true,
+      "elapsed_ms": 69.507
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 2,
+        "expected": 2,
+        "spent": 140000,
+        "avg_cost": -18113,
+        "skill_fit_pct": 0.06
+      },
+      "count_proven": true,
+      "elapsed_ms": 72.255
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 1,
+        "spent": -2810000,
+        "avg_cost": -17965,
+        "skill_fit_pct": -1.4
+      },
+      "count_proven": true,
+      "elapsed_ms": 67.988
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 19,
+        "expected": 17,
+        "spent": 51600000,
+        "avg_cost": 19305,
+        "skill_fit_pct": -1.04
+      },
+      "count_proven": true,
+      "elapsed_ms": 709.286
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 22,
+        "expected": 19,
+        "spent": 48450000,
+        "avg_cost": -6543,
+        "skill_fit_pct": -1.29
+      },
+      "count_proven": true,
+      "elapsed_ms": 299.067
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 10,
+        "expected": 9,
+        "spent": 18400000,
+        "avg_cost": -11650,
+        "skill_fit_pct": -0.68
+      },
+      "count_proven": true,
+      "elapsed_ms": 162.086
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 18,
+        "expected": 16,
+        "spent": 44100000,
+        "avg_cost": 7516,
+        "skill_fit_pct": -0.76
+      },
+      "count_proven": true,
+      "elapsed_ms": 94.63
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 21,
+        "expected": 18,
+        "spent": 44150000,
+        "avg_cost": -9552,
+        "skill_fit_pct": -1.03
+      },
+      "count_proven": true,
+      "elapsed_ms": 84.361
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 15,
+        "expected": 13,
+        "spent": 34900000,
+        "avg_cost": 102,
+        "skill_fit_pct": -1.37
+      },
+      "count_proven": true,
+      "elapsed_ms": 78.852
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 2,
+        "expected": 1,
+        "spent": 4800000,
+        "avg_cost": 2186,
+        "skill_fit_pct": -0.38
+      },
+      "count_proven": true,
+      "elapsed_ms": 27.241
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 1,
+        "spent": 1600000,
+        "avg_cost": -1705,
+        "skill_fit_pct": -1.12
+      },
+      "count_proven": true,
+      "elapsed_ms": 26.925
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": -200000,
+        "avg_cost": -692,
+        "skill_fit_pct": -0.23
+      },
+      "count_proven": true,
+      "elapsed_ms": 25.823
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 17,
+        "expected": 15,
+        "spent": 44450000,
+        "avg_cost": 15864,
+        "skill_fit_pct": -1.19
+      },
+      "count_proven": true,
+      "elapsed_ms": 42.606
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 21,
+        "expected": 18,
+        "spent": 50450000,
+        "avg_cost": 6028,
+        "skill_fit_pct": -1.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 40.506
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 500,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 10,
+        "expected": 8,
+        "spent": 23900000,
+        "avg_cost": 2143,
+        "skill_fit_pct": -1.8
+      },
+      "count_proven": true,
+      "elapsed_ms": 36.375
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 8,
+        "expected": 6,
+        "spent": -1250000,
+        "avg_cost": -31951,
+        "skill_fit_pct": 1.81
+      },
+      "count_proven": true,
+      "elapsed_ms": 138.802
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 7,
+        "spent": -300000,
+        "avg_cost": -34674,
+        "skill_fit_pct": 1.93
+      },
+      "count_proven": true,
+      "elapsed_ms": 118.877
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 7,
+        "spent": -300000,
+        "avg_cost": -33919,
+        "skill_fit_pct": 2.15
+      },
+      "count_proven": true,
+      "elapsed_ms": 108.086
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 1000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 6,
+        "expected": 5,
+        "spent": 1150000,
+        "avg_cost": -26223,
+        "skill_fit_pct": 1.28
+      },
+      "count_proven": true,
+      "elapsed_ms": 110.276
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 1000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 8,
+        "expected": 7,
+        "spent": 400000,
+        "avg_cost": -39567,
+        "skill_fit_pct": 0.04
+      },
+      "count_proven": true,
+      "elapsed_ms": 107.07
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 1000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 8,
+        "expected": 7,
+        "spent": 1300000,
+        "avg_cost": -35802,
+        "skill_fit_pct": 0.69
+      },
+      "count_proven": true,
+      "elapsed_ms": 99.78
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 1000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 29,
+        "expected": 25,
+        "spent": 48650000,
+        "avg_cost": -23049,
+        "skill_fit_pct": -0.06
+      },
+      "count_proven": true,
+      "elapsed_ms": 285.657
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 1000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 16,
+        "expected": 14,
+        "spent": 7150000,
+        "avg_cost": -38622,
+        "skill_fit_pct": 0.65
+      },
+      "count_proven": true,
+      "elapsed_ms": 130.647
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 1000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 14,
+        "expected": 12,
+        "spent": -1600000,
+        "avg_cost": -43334,
+        "skill_fit_pct": 1.07
+      },
+      "count_proven": true,
+      "elapsed_ms": 188.285
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 5,
+        "expected": 4,
+        "spent": 1850000,
+        "avg_cost": -16098,
+        "skill_fit_pct": -0.2
+      },
+      "count_proven": true,
+      "elapsed_ms": 111.006
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 5,
+        "expected": 4,
+        "spent": -1150000,
+        "avg_cost": -22646,
+        "skill_fit_pct": 0.27
+      },
+      "count_proven": true,
+      "elapsed_ms": 112.345
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 3,
+        "expected": 3,
+        "spent": -650000,
+        "avg_cost": -13200,
+        "skill_fit_pct": -0.5
+      },
+      "count_proven": true,
+      "elapsed_ms": 110.444
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 7,
+        "expected": 6,
+        "spent": -900000,
+        "avg_cost": -26729,
+        "skill_fit_pct": 1.62
+      },
+      "count_proven": true,
+      "elapsed_ms": 115.762
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 11,
+        "expected": 10,
+        "spent": 1850000,
+        "avg_cost": -36565,
+        "skill_fit_pct": 2.72
+      },
+      "count_proven": true,
+      "elapsed_ms": 111.479
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 5,
+        "expected": 5,
+        "spent": 200000,
+        "avg_cost": -17617,
+        "skill_fit_pct": 1.08
+      },
+      "count_proven": true,
+      "elapsed_ms": 122.055
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 8,
+        "spent": -550000,
+        "avg_cost": -22438,
+        "skill_fit_pct": 2.01
+      },
+      "count_proven": true,
+      "elapsed_ms": 119.573
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 8,
+        "spent": 740000,
+        "avg_cost": -20883,
+        "skill_fit_pct": 1.51
+      },
+      "count_proven": true,
+      "elapsed_ms": 121.301
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 10,
+        "expected": 9,
+        "spent": 1230000,
+        "avg_cost": -22116,
+        "skill_fit_pct": 1.88
+      },
+      "count_proven": true,
+      "elapsed_ms": 130.27
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 6,
+        "expected": 5,
+        "spent": 780000,
+        "avg_cost": -39831,
+        "skill_fit_pct": 0.04
+      },
+      "count_proven": true,
+      "elapsed_ms": 117.344
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 8,
+        "expected": 7,
+        "spent": -620000,
+        "avg_cost": -59391,
+        "skill_fit_pct": 1.66
+      },
+      "count_proven": true,
+      "elapsed_ms": 108.271
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 8,
+        "expected": 7,
+        "spent": 750000,
+        "avg_cost": -54133,
+        "skill_fit_pct": 0.92
+      },
+      "count_proven": true,
+      "elapsed_ms": 99.658
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 5,
+        "expected": 4,
+        "spent": 500000,
+        "avg_cost": -18619,
+        "skill_fit_pct": 1.36
+      },
+      "count_proven": true,
+      "elapsed_ms": 121.676
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 7,
+        "expected": 6,
+        "spent": 450000,
+        "avg_cost": -27343,
+        "skill_fit_pct": 0.47
+      },
+      "count_proven": true,
+      "elapsed_ms": 122.752
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 7,
+        "expected": 6,
+        "spent": -600000,
+        "avg_cost": -28903,
+        "skill_fit_pct": 1.51
+      },
+      "count_proven": true,
+      "elapsed_ms": 130.24
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 7,
+        "spent": 200000,
+        "avg_cost": -32817,
+        "skill_fit_pct": 1.76
+      },
+      "count_proven": true,
+      "elapsed_ms": 105.474
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 10,
+        "expected": 8,
+        "spent": 1300000,
+        "avg_cost": -35290,
+        "skill_fit_pct": 2.01
+      },
+      "count_proven": true,
+      "elapsed_ms": 100.795
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 7,
+        "spent": -1350000,
+        "avg_cost": -35923,
+        "skill_fit_pct": 2.15
+      },
+      "count_proven": true,
+      "elapsed_ms": 107.566
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 6,
+        "expected": 5,
+        "spent": 1400000,
+        "avg_cost": -20804,
+        "skill_fit_pct": 0.31
+      },
+      "count_proven": true,
+      "elapsed_ms": 43.668
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 8,
+        "spent": 800000,
+        "avg_cost": -34556,
+        "skill_fit_pct": 1.56
+      },
+      "count_proven": true,
+      "elapsed_ms": 45.823
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 9,
+        "expected": 8,
+        "spent": 250000,
+        "avg_cost": -34953,
+        "skill_fit_pct": 2.34
+      },
+      "count_proven": true,
+      "elapsed_ms": 46.365
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 10,
+        "expected": 8,
+        "spent": 450000,
+        "avg_cost": -36968,
+        "skill_fit_pct": 1.7
+      },
+      "count_proven": true,
+      "elapsed_ms": 62.476
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 12,
+        "expected": 10,
+        "spent": 900000,
+        "avg_cost": -44854,
+        "skill_fit_pct": 2.43
+      },
+      "count_proven": true,
+      "elapsed_ms": 66.429
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 1000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 6,
+        "expected": 5,
+        "spent": 1100000,
+        "avg_cost": -20363,
+        "skill_fit_pct": 2.18
+      },
+      "count_proven": true,
+      "elapsed_ms": 51.773
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 135.716
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 110.968
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 143.145
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 5000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 90.964
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 5000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 88.977
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 5000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 87.276
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 5000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 91.252
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 5000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 100.178
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 5000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 1,
+        "spent": -100000,
+        "avg_cost": -2052,
+        "skill_fit_pct": 0.21
+      },
+      "count_proven": true,
+      "elapsed_ms": 100.025
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 85.246
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 91.792
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 87.288
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 93.243
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 97.074
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 120.089
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 98.362
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 95.584
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 100.197
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 94.205
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 98.084
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 83.237
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 76.969
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 78.169
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 78.936
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 105.376
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 104.707
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 108.488
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 60.34
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 75.413
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 60.041
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 64.242
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 64.929
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 5000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 62.693
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 176.346
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 176.765
+    },
+    {
+      "scenario": "reference",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 148.427
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 10000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 101.691
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 10000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 87.888
+    },
+    {
+      "scenario": "budget60",
+      "input": {
+        "population": 10000,
+        "budget": 600000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 104.877
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 10000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 134.709
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 10000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 106.919
+    },
+    {
+      "scenario": "budget180",
+      "input": {
+        "population": 10000,
+        "budget": 1800000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 112.37
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 103.178
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 105.189
+    },
+    {
+      "scenario": "demand60",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 60,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 104.213
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 90.095
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 109.349
+    },
+    {
+      "scenario": "demand150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 150,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 107.418
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 112.704
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 105.363
+    },
+    {
+      "scenario": "fees75",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 75,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 115.751
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 101.412
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 102.662
+    },
+    {
+      "scenario": "fees150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 150,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 104.149
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 3,
+        "expected": 3,
+        "spent": 1150000,
+        "avg_cost": -4910,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 105.484
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 1,
+        "expected": 0,
+        "spent": -150000,
+        "avg_cost": -2405,
+        "skill_fit_pct": -0.14
+      },
+      "count_proven": true,
+      "elapsed_ms": 103.083
+    },
+    {
+      "scenario": "capacity50",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 50,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 7,
+        "expected": 6,
+        "spent": 850000,
+        "avg_cost": -14586,
+        "skill_fit_pct": -0.14
+      },
+      "count_proven": true,
+      "elapsed_ms": 109.843
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 106.154
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 103.562
+    },
+    {
+      "scenario": "capacity150",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 150,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 135.703
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 62.937
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 69.89
+    },
+    {
+      "scenario": "longer",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 150,
+        "completion_pct": 85,
+        "course_count": 20,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 74.932
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2026
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 84.89
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2027
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 83.526
+    },
+    {
+      "scenario": "without_last_four_evening",
+      "input": {
+        "population": 10000,
+        "budget": 1000000000,
+        "tuition_pct": 100,
+        "demand_pct": 100,
+        "capacity_pct": 100,
+        "duration_pct": 100,
+        "completion_pct": 85,
+        "course_count": 16,
+        "sector_demand": {},
+        "scenario": "base",
+        "seed": 2028
+      },
+      "vs_greedy": {
+        "trained": 0,
+        "expected": 0,
+        "spent": 0,
+        "avg_cost": 0,
+        "skill_fit_pct": 0.0
+      },
+      "count_proven": true,
+      "elapsed_ms": 81.112
+    }
+  ],
+  "stats": [
+    {
+      "population": 100,
+      "wins": 0,
+      "ties": 33,
+      "losses": 0,
+      "median_ms": 7.661
+    },
+    {
+      "population": 500,
+      "wins": 32,
+      "ties": 1,
+      "losses": 0,
+      "median_ms": 66.491
+    },
+    {
+      "population": 1000,
+      "wins": 33,
+      "ties": 0,
+      "losses": 0,
+      "median_ms": 93.664
+    },
+    {
+      "population": 5000,
+      "wins": 1,
+      "ties": 32,
+      "losses": 0,
+      "median_ms": 47.045
+    },
+    {
+      "population": 10000,
+      "wins": 3,
+      "ties": 30,
+      "losses": 0,
+      "median_ms": 35.883
+    }
+  ]
+}

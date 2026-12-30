@@ -254,10 +254,13 @@ test("Search and validation states on jobs, courses and sources", async ({
   await page.getByText("Điều kiện và chứng chỉ").first().click();
   await expect(page.getByText(/Sức chứa/).first()).toBeVisible();
   await page.goto("/sources");
-  await page.getByLabel("Tìm nguồn").fill("qa-khongco-54412");
+  await expect(page.getByText("Nghề mô phỏng", { exact: true })).toBeVisible();
+  await page
+    .getByRole("searchbox", { name: "Tìm nguồn" })
+    .fill("qa-khongco-54412");
   await expect(page.getByText("Không tìm thấy nguồn.")).toBeVisible();
-  await page.getByText("Vì sao chọn Long Thành?").click();
-  await expect(page.getByText(/4.800 người/)).toBeVisible();
+  await page.getByRole("main").getByText("Vì sao chọn Long Thành?").click();
+  await expect(page.getByRole("main").getByText(/4.800 người/)).toBeVisible();
 });
 
 test("Home navigation, sign-in failure, demo entry and exit", async ({

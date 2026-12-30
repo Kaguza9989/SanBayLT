@@ -4,9 +4,16 @@
 
 Tài liệu được viết cho phần trình diễn và chuẩn bị đề xuất thí điểm. Số thực nghiệm chỉ có giá trị trên bộ dữ liệu đã công bố.
 
-## Bộ kiểm định dự thi
+## Bàn giao V3 · 30/12/2026
 
-Bắt đầu bằng [bản thuyết minh nháp 5 trang](HO_SO_NHAP.pdf) và [kịch bản 90 giây](DEMO_SCRIPT.md). Chuyển nội dung sang mẫu Ban Tổ chức và xác nhận thông tin đội trước khi nộp.
+- [Trạng thái và lệnh tiếp quản](../HANDOFF.md) · [Tự chấm V3](COMPETITION_REVIEW_V3.md) · [Thuyết minh](HO_SO_NHAP.pdf) · [Biên bản QA](qa/v3/README.md)
+- [Sổ nguồn Đồng Nai](REAL_DATA_SOURCES.md) · [Thiết kế thực nghiệm](RESEARCH_METHODOLOGY.md) · [Kết quả V3](VALIDATION_REPORT.md) · [Tính mới](INNOVATION_ANALYSIS.md) · [Giới hạn](LIMITATIONS.md)
+- [Thí điểm](PILOT_PLAN.md) · [Đo tác động](SOCIAL_IMPACT.md) · [Cách khảo sát](SURVEY_GUIDE.md) · [Phiếu trắng](PHIEU_KHAO_SAT.pdf) · [CSV trống](KHAO_SAT.csv)
+- [Xem hồ sơ nguồn](http://localhost:3000/sources#local) · [Đối chiếu nghề](http://localhost:3000/sources#pathway) · [Biểu đồ và dự toán](http://localhost:3000/sources#research)
+
+## Bộ kiểm định dự thi trước V3
+
+Bắt đầu bằng [bản thuyết minh nháp 7 trang](HO_SO_NHAP.pdf) và [kịch bản 90 giây](DEMO_SCRIPT.md). Chuyển nội dung sang mẫu Ban Tổ chức và xác nhận thông tin đội trước khi nộp.
 
 | Việc cần làm | Tài liệu |
 |---|---|

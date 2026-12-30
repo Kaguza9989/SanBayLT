@@ -127,6 +127,7 @@ function Advisor({
   const { t, user, notice, setUser, login } = useApp();
   const [p, set] = useState(initial),
     [hints, suggest] = useState<Hint[]>(),
+    [rejected, reject] = useState<string[]>([]),
     [cv, read] = useState(""),
     [result, show] = useState<Result>(),
     [busy, wait] = useState(false),
@@ -142,15 +143,20 @@ function Advisor({
   useEffect(() => () => pending.current?.abort(), []);
   const update = (v: Partial<Profile>) => {
     fail("");
-    if ("occupation" in v || "experience" in v) onStage?.(0);
+    if ("occupation" in v || "experience" in v) {
+      reject([]);
+      onStage?.(0);
+    }
     set((prev) => ({ ...prev, ...v }));
   };
-  const toggle = (skill: string) =>
+  const toggle = (skill: string) => {
+    reject((prev) => prev.filter((x) => x !== skill));
     update({
       skills: p.skills.includes(skill)
         ? p.skills.filter((s) => s !== skill)
         : [...p.skills, skill],
     });
+  };
   const criteria: Record<string, string> = {
     required: t("Kỹ năng bắt buộc", "Required skills"),
     preferred: t("Kỹ năng ưu tiên", "Preferred skills"),
@@ -168,6 +174,7 @@ function Advisor({
     reuse: t("Tận dụng kỹ năng", "Reuse skills"),
   };
   const pick = (i: number) => {
+    reject([]);
     setExample(i);
     onExample?.(i);
     set(demo ? { ...examples[i], target: "" } : examples[i]);
@@ -247,6 +254,7 @@ function Advisor({
           profile,
           target: profile.target || result?.target || "",
           mode: m,
+          rejected,
           demo,
         },
         "POST",
@@ -407,6 +415,19 @@ function Advisor({
               </span>
             </div>
             <h1>{active.title}</h1>
+            {["J01", "J06", "J20"].includes(active.id) && (
+              <a
+                className="link"
+                target="_blank"
+                rel="noreferrer"
+                href="/sources#pathway"
+              >
+                {t(
+                  "Đối chiếu tin kho vận cũ và chương trình LILAMA 2 ↗",
+                  "View historical postings and LILAMA 2 ↗",
+                )}
+              </a>
+            )}
             <div className={styles.why}>
               <h3>{t("Vì sao gợi ý nghề này?", "Why this role?")}</h3>
               <p>
@@ -1065,8 +1086,8 @@ function Advisor({
             </div>
             <p>
               {t(
-                "Chỉ chọn những việc bạn đã thực sự làm. Các kỹ năng suy luận cần bạn xác nhận.",
-                "Select only skills you have practiced. Inferences need your confirmation.",
+                "Chọn việc bạn từng làm. Gợi ý để trống vẫn có thể ảnh hưởng điểm chuyển đổi. Từ chối để loại khỏi lần xếp hạng này. Khi đổi mô tả, hãy kiểm tra lại.",
+                "Check skills you have used. Unchecked hints may affect ranking. Reject to exclude until you change the description.",
               )}
             </p>
             {!hints && demo && (
@@ -1083,22 +1104,43 @@ function Advisor({
             {hints && (
               <div className={styles.hints}>
                 {hints.map((h) => (
-                  <label key={h.skill} className={styles.hint}>
-                    <input
-                      type="checkbox"
-                      checked={p.skills.includes(h.skill)}
-                      onChange={() => toggle(h.skill)}
-                    />
-                    <span>
-                      <strong>{h.skill}</strong>
-                      <small>
-                        {t(
-                          h.reason,
-                          "Suggested from your description. Confirm only if you have practiced this skill.",
-                        )}
-                      </small>
-                    </span>
-                  </label>
+                  <div key={h.skill} className={styles.hint}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={p.skills.includes(h.skill)}
+                        onChange={() => toggle(h.skill)}
+                      />
+                      <span>
+                        <strong>{h.skill}</strong>
+                        <small>
+                          {t(
+                            h.reason,
+                            "Suggested from your description. Confirm only if you have practiced this skill.",
+                          )}
+                        </small>
+                      </span>
+                    </label>
+                    {!p.skills.includes(h.skill) && (
+                      <button
+                        type="button"
+                        className="link text-sm mt-2"
+                        aria-pressed={rejected.includes(h.skill)}
+                        aria-label={t("Từ chối ", "Reject ") + h.skill}
+                        onClick={() =>
+                          reject((prev) =>
+                            prev.includes(h.skill)
+                              ? prev.filter((x) => x !== h.skill)
+                              : [...prev, h.skill],
+                          )
+                        }
+                      >
+                        {rejected.includes(h.skill)
+                          ? t("Đã loại · Hoàn tác", "Excluded · Undo")
+                          : t("Từ chối", "Reject")}
+                      </button>
+                    )}
+                  </div>
                 ))}
               </div>
             )}

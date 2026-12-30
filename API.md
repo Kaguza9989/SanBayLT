@@ -1,5 +1,7 @@
 # API cục bộ AeroLink
 
+V3 cho phép gửi rejected là mảng tên kỹ năng ở cấp ngoài profile cho POST /api/match và /api/demo/match. Trường này lọc gợi ý chưa xác nhận trong một lần gọi, không lưu vào hồ sơ và không xóa kỹ năng đã xác nhận.
+
 Ứng dụng gọi cùng nguồn tại [http://localhost:3000/api/health](http://localhost:3000/api/health). Next.js chuyển tiếp đến FastAPI trên cổng 8100. Sơ đồ và ràng buộc đầu vào được sinh trực tiếp tại [OpenAPI JSON](http://localhost:3000/api/openapi.json). Bảng dưới bỏ tiền tố `/api`. Các lệnh dùng JSON UTF-8, ngoại trừ tải tệp và tải báo cáo. Số tiền luôn tính bằng đồng, ngày theo dạng `YYYY-MM-DD`.
 
 ### Tài khoản và hồ sơ

@@ -1,12 +1,12 @@
 # Bản thuyết minh ý tưởng
 
-[Bản thuyết minh nháp 5 trang](HO_SO_NHAP.pdf) · [Số liệu kiểm định](EXPERIMENT_RESULTS.md) · [Thể lệ và các việc đội cần xác nhận](COMPETITION_REVIEW.md). Cơ cấu nhóm bên dưới là phương án dự kiến. Dùng danh sách và đóng góp thực tế khi nộp.
+[Bản thuyết minh nháp 7 trang](HO_SO_NHAP.pdf) · [Số liệu kiểm định](VALIDATION_REPORT.md) · [Thể lệ và các việc đội cần xác nhận](COMPETITION_REVIEW_V3.md). Cơ cấu nhóm bên dưới là phương án dự kiến. Dùng danh sách và đóng góp thực tế khi nộp.
 
 ## Tên nghiên cứu
 
 Nghiên cứu và phát triển nền tảng ứng dụng trí tuệ nhân tạo và thuật toán tối ưu hóa trong chuyển đổi nghề nghiệp, phát triển nguồn nhân lực và sinh kế bền vững cho người dân vùng đô thị sân bay Long Thành.
 
-AeroLink Đồng Nai là đề tài độc lập của nhóm dự thi Student Initiatives for Dong Nai – Sáng kiến sinh viên vì Đồng Nai. Nhóm dự kiến gồm bốn sinh viên năm hai DNTU, một sinh viên AI và ba sinh viên CNTT, trong đó một thành viên phụ trách an ninh mạng. Đây là bản thử nghiệm, chưa xác nhận hợp tác với đơn vị nào.
+AeroLink Đồng Nai là đề tài độc lập của nhóm dự thi Student Initiatives for Dong Nai – Sáng kiến sinh viên vì Đồng Nai. DNTU AIRSHIFT (tên dự kiến) gồm bốn sinh viên năm hai DNTU, một sinh viên AI và ba sinh viên CNTT, trong đó một thành viên phụ trách an ninh mạng. Đây là bản thử nghiệm, chưa xác nhận hợp tác với đơn vị nào.
 
 ## Từ nhường đất đến cơ hội việc làm
 

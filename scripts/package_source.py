@@ -11,9 +11,14 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--competition", action="store_true", help="Create a separate competition handoff"
 )
+parser.add_argument(
+    "--v3", action="store_true", help="Create the V3 package independently"
+)
 args = parser.parse_args()
 out = root / (
-    "AeroLink-Competition.zip" if args.competition else "AeroLink-Dong-Nai.zip"
+    "AeroLink-V3.zip"
+    if args.v3
+    else ("AeroLink-Competition.zip" if args.competition else "AeroLink-Dong-Nai.zip")
 )
 allowed = {"backend", "frontend", "research", "tests", "docs", "scripts"}
 skip = {
@@ -36,7 +41,7 @@ top = [
     if p.is_file()
     and (
         p.suffix in {".md", ".bat", ".yaml"}
-        or p.name in {".dockerignore", ".gitignore"}
+        or p.name in {".dockerignore", ".gitignore", ".gitattributes"}
     )
 ]
 

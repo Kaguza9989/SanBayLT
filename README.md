@@ -4,7 +4,13 @@
 
 [Trang chủ](http://localhost:3000) · [Trình diễn](http://localhost:3000/demo) · [Tra cứu nguồn](http://localhost:3000/sources) · [Hướng dẫn demo](DEMO_GUIDE.md) · [Tiến độ và kiểm thử](PROGRESS.md) · [Tài liệu đề tài](docs/README.md)
 
-## Bản kiểm định dự thi
+## Bản V3
+
+Mở [/sources](http://localhost:3000/sources) để tra tin lịch sử, mô tả khóa học, [đường chuyển nghề](http://localhost:3000/sources#pathway) và [thực nghiệm](http://localhost:3000/sources#research). Tin tham khảo tách khỏi danh mục và bộ giải. Ở bước xác nhận, có thể từ chối một gợi ý để loại khỏi lần tính này. Đổi mô tả sẽ đặt lại các từ chối.
+
+[Bàn giao](HANDOFF.md) · [Hồ sơ V3](docs/README.md) · [Kết quả](docs/VALIDATION_REPORT.md) · [Bộ khảo sát](docs/SURVEY_GUIDE.md) · [Kiểm thử](docs/qa/v3/README.md) · [Tự chấm V3](docs/COMPETITION_REVIEW_V3.md)
+
+## Bản kiểm định dự thi trước V3
 
 [Hồ sơ bàn giao](docs/README.md) · [Kịch bản 90 giây](docs/DEMO_SCRIPT.md) · [Kết quả và giới hạn](docs/EXPERIMENT_RESULTS.md) · [Bản nháp PDF](docs/HO_SO_NHAP.pdf) · [Đối chiếu thể lệ và bài giới thiệu nháp](docs/COMPETITION_REVIEW.md) · [Biên bản kiểm thử](docs/qa/competition/README.md)
 

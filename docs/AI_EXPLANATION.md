@@ -1,5 +1,7 @@
 # AI gợi ý nghề bằng cách nào?
 
+V3 thêm nút từ chối cho gợi ý chưa chọn. Quyết định chặn tín hiệu chuyển đổi và phần văn bản kỹ năng tương ứng trong truy vấn lần này. Đổi mô tả sẽ xóa các từ chối. Xem [ca khó và đối chứng](VALIDATION_REPORT.md).
+
 Một câu nên nhớ khi thuyết trình là “Máy gợi ý điều cần hỏi lại, người dùng xác nhận kỹ năng, rồi phần mềm giải thích thứ tự nghề.” Hãy mở [kết quả mẫu đã chạy](../research/competition_matching.json) song song với [mã tính điểm](../backend/intelligence.py).
 
 ## Từ câu kể tới danh sách kỹ năng

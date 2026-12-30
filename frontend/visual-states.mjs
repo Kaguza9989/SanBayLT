@@ -12,7 +12,7 @@ const sizes = [
   [360, 800],
 ];
 const out =
-  process.env.AEROLINK_QA === "1" ? "../docs/qa/competition" : "../docs/qa";
+  process.env.AEROLINK_QA === "1" ? (process.env.AEROLINK_V3 === "1" ? "../docs/qa/v3" : "../docs/qa/competition") : "../docs/qa";
 const dir =
     process.env.AEROLINK_QA === "1"
       ? "../.runtime/competition-qa/screens"

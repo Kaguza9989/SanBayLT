@@ -113,7 +113,7 @@ def build():
             9,
             MUTED,
         )
-        label(RIGHT, H - 29, f"0{i}   /   05", 9, BLUE, "B", True)
+        label(RIGHT, H - 29, f"0{i}   /   07", 9, BLUE, "B", True)
 
     def section(y, title):
         label(X, y, title, 15, INK, "B")
@@ -152,7 +152,7 @@ def build():
     label(
         X,
         292,
-        "Nhà ga là hình minh họa bằng AI. Hồ sơ người học và nhu cầu tuyển dụng đều là giả lập.",
+        "DNTU AIRSHIFT (dự kiến)  •  Đại học Công nghệ Đồng Nai  •  Nhà ga minh họa bằng AI",
         9.4,
         MUTED,
     )
@@ -373,12 +373,128 @@ def build():
     )
     pdf.showPage()
 
-    header(5, "Minh chứng  /  Trách nhiệm của đội")
+    local = ROOT / "frontend" / "lib"
+    refs = {
+        item["id"]: item
+        for item in json.loads((local / "dongnai.json").read_text("utf8"))
+    }
+    evidence = json.loads((local / "evidence.json").read_text("utf8"))
+    header(5, "Đối chiếu nguồn  /  Đồng Nai")
+    label(X, 88, "Một nghề, những điều kiện khác nhau", 23, INK, "B")
+    para(
+        122,
+        "Người trong ví dụ đã quản lý vật tư và vận hành máy nông nghiệp. Trước khi chi tiền học, họ cần đối chiếu ba câu hỏi. Các liên kết màu xanh dẫn tới trang gốc đã đọc ngày 30/12/2026.",
+    )
+    section(205, "01   Ở gần có từng tuyển công việc này không?")
+    para(
+        232,
+        "Bản tin cập nhật ngày 26/11 ghi nhận vị trí kho – xe nâng của Optima Power Tools Vietnam tại KCN Lộc An – Bình Sơn, Long Thành. Tin nêu một người, tuổi 18–40. Không thấy hạn nộp, mức lương hoặc quy định về chứng chỉ. Cần hỏi lại trước khi ứng tuyển.",
+    )
+    link(
+        320,
+        "DN01   /   Trung tâm Dịch vụ việc làm Đồng Nai · tìm Optima",
+        refs["DN01"]["url"],
+    )
+    section(369, "02   Cần hỏi gì khi chọn lớp?")
+    para(
+        397,
+        "D-TEC tại LILAMA 2 giới thiệu nội dung kiểm tra xe, lái an toàn, lấy và xếp hàng. Cần hỏi lịch thực hành, phí trọn gói, đầu vào, bài thi và giấy tờ được cấp. Chưa xác nhận lớp đang mở. Học phí minh họa trong demo không phải báo giá của trường.",
+    )
+    link(482, "DT01   /   LILAMA 2 · Vận hành xe nâng", refs["DT01"]["url"])
+    section(529, "03   Học xong đã đủ điều kiện chưa?")
+    para(
+        555,
+        "Một tin khác của Yong Miao có địa chỉ liên hệ ở Nhơn Trạch yêu cầu chứng chỉ lái xe nâng, ít nhất một năm kinh nghiệm và tiếng Trung cơ bản. Tin hết hạn ngày 25/07/2026. Không chuyển những điều kiện này sang tin Optima.",
+    )
+    link(
+        636,
+        "DN05   /   Trung tâm Dịch vụ việc làm Đồng Nai · NTD16417",
+        refs["DN05"]["url"],
+    )
+    note(
+        674,
+        100,
+        "Phạm vi kiểm chứng",
+        "Sáu tin lịch sử và hai chương trình có nguồn được lưu riêng. Một thông báo ACV chưa kiểm tra được toàn văn. Các nguồn này không tham gia xếp hạng hay mô phỏng và không xác lập quan hệ hợp tác.",
+    )
+    pdf.showPage()
+
+    header(6, "Nghiên cứu  /  Kiểm định mở rộng")
+    label(X, 88, "Khi nào công cụ chưa tốt hơn?", 23, INK, "B")
+    section(133, "Đối chứng trên hồ sơ giả lập giữ riêng")
+    para(
+        159,
+        f"Với {evidence['profiles']} lời kể kèm kỹ năng giả định đã xác nhận, mỗi cách trả ba nghề. P đo phần gợi ý đúng, R đo phần nhãn tìm lại, NDCG ưu tiên đúng ở đầu danh sách. Nhãn nội bộ có thể thiếu. Không có người chấm độc lập.",
+    )
+    for i, values in enumerate(
+        [["Phương pháp", "P@3", "R@3", "NDCG@3"]]
+        + [
+            [name] + [decimal(row[k]) for k in ("precision@3", "recall@3", "ndcg@3")]
+            for name, row in zip(
+                ["Từ khóa", "TF-IDF", "MiniLM", "Kết hợp"],
+                evidence["ranking"],
+                strict=True,
+            )
+        ]
+    ):
+        y = 213 + i * 26
+        box(X, y, WIDTH, 25, INK if not i else PAPER if i % 2 else MINT)
+        for j, (x, txt) in enumerate(
+            zip([X + 12, 303, 424, RIGHT - 12], values, strict=True)
+        ):
+            label(
+                x,
+                y + 17,
+                txt,
+                10.8,
+                WHITE if not i else INK,
+                "B" if not i or i == 4 else "R",
+                j > 0,
+            )
+    para(
+        370,
+        "Kết hợp và TF-IDF tìm lại cùng tỷ lệ nhãn. Ca bốc vác ở bến bỏ sót kho vận khi dùng kết hợp. Thử riêng nhận diện cách nói cho thấy số câu đạt điều kiện tăng từ "
+        + str(evidence["before"])
+        + " lên "
+        + str(evidence["after"])
+        + " trên "
+        + str(evidence["probes"])
+        + ". Vẫn bỏ sót cách nói đếm số thùng và lỗi gõ ecxel.",
+    )
+    section(456, "So sánh suất học với tham lam")
+    wins = sum(r["wins"] for r in evidence["grid"])
+    ties = sum(r["ties"] for r in evidence["grid"])
+    para(
+        481,
+        f"Ba hạt giống, năm quy mô từ 100 đến 10.000 người, 11 cấu hình mỗi quy mô. Thay đổi lần lượt ngân sách, học phí, nhu cầu, thời lượng, số lớp tối và sức chứa. CP-SAT tăng suất ở {wins} lượt, hòa {ties} lượt. Tổng chi tăng ở {evidence['cost_higher']} lượt.",
+    )
+    for i, r in enumerate(evidence["grid"]):
+        y = 552 + i * 18
+        label(X, y, number(r["population"]) + " người", 10, INK)
+        box(145, y - 9, 285, 10, LINE)
+        count = r["wins"] + r["ties"] + r["losses"]
+        box(145, y - 9, 285 * r["wins"] / count, 10, GREEN)
+        label(RIGHT, y, f"{r['wins']}/{count} lượt tăng", 10, INK, "B", True)
+    label(
+        X,
+        655,
+        "Nguồn nội bộ  •  research/validation_v3.json, policy_v3.csv và policy_v3.json",
+        9.8,
+        MUTED,
+    )
+    note(
+        677,
+        96,
+        "Giới hạn và bước xác minh",
+        "Chưa có người dân tham gia. Đề xuất đối chiếu tin gốc và AeroLink, đổi thứ tự thử, đo tỷ lệ đúng, thời gian và nhu cầu trợ giúp. Báo cả lượt bỏ dở. Việc làm cần theo dõi riêng.",
+    )
+    pdf.showPage()
+    header(7, "Minh chứng  /  Trách nhiệm của đội")
     label(X, 88, "Điều đã và chưa kiểm chứng", 24, INK, "B")
     section(131, "Bằng chứng kỹ thuật")
     para(
         155,
-        "Ứng dụng chạy cục bộ, đã kiểm tra năm vai trò. Bản trình diễn dùng danh mục riêng và bỏ cookie khi gọi API. Bộ kiểm định có 66 ca Python và 26 bài Playwright, cùng 276 ảnh giao diện sáng và tối [5]. Đây là thử nghiệm phần mềm trên một máy, chưa có đánh giá của người sử dụng thực địa.",
+        "Ứng dụng chạy cục bộ, đã kiểm tra năm vai trò. Bản trình diễn dùng danh mục riêng và bỏ cookie khi gọi API. Bộ kiểm định V3 có 76 ca Python và 30 bài Playwright, cùng 276 ảnh giao diện sáng và tối [5]. Đây là thử nghiệm phần mềm trên một máy, chưa có đánh giá của người sử dụng thực địa.",
     )
     para(
         238,
@@ -413,7 +529,7 @@ def build():
     label(
         X,
         565,
-        "[5]  docs/qa/competition/verification.txt, results.json và states.json",
+        "[5]  docs/qa/v3/README.md, results.json và states.json",
         10.5,
     )
     link(
@@ -426,7 +542,7 @@ def build():
         654,
         116,
         "Cần hoàn thiện trước khi nộp",
-        "Đội chuyển nội dung sang mẫu của Ban Tổ chức, bổ sung tên, trường, đội trưởng và đóng góp có minh chứng của từng thành viên. Xác nhận lịch sử nguyên mẫu, quyền sử dụng tài liệu và các lần dự thi trước nếu có. Đối chiếu số liệu và đính kèm minh chứng được phép công bố. Bản này chưa được nộp.",
+        "DNTU AIRSHIFT dự kiến gồm bốn sinh viên năm hai, một học AI và ba học CNTT, trong đó một bạn theo an ninh mạng. Cần xác nhận tên, đội trưởng, đóng góp, lịch sử nguyên mẫu và quyền công bố. Chuyển sang mẫu Ban Tổ chức, kiểm tra số liệu và minh chứng. Bản này chưa được nộp.",
     )
     pdf.showPage()
     pdf.save()

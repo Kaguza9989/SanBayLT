@@ -1,0 +1,392 @@
+{
+  "synthetic": true,
+  "ranking": [
+    {
+      "id": "H1",
+      "profile": {
+        "occupation": "Ghi số bao phân nhập và xuất ở vườn",
+        "skills": [
+          "Quản lý vật tư",
+          "Kiểm kê hàng hóa"
+        ]
+      },
+      "expected": [
+        "J01",
+        "J20"
+      ]
+    },
+    {
+      "id": "H2",
+      "profile": {
+        "occupation": "Trông coi máy bơm tưới cây",
+        "skills": [
+          "Vận hành thiết bị",
+          "Kiểm tra thiết bị"
+        ]
+      },
+      "expected": [
+        "J02"
+      ]
+    },
+    {
+      "id": "H3",
+      "profile": {
+        "occupation": "Tỉa hàng rào và chăm cây trong xóm",
+        "skills": [
+          "Cắt tỉa cảnh quan",
+          "Chăm sóc cây xanh"
+        ]
+      },
+      "expected": [
+        "J03"
+      ]
+    },
+    {
+      "id": "H4",
+      "profile": {
+        "occupation": "da xep do, boc vac o ben",
+        "skills": [
+          "Bốc xếp",
+          "Phân loại hàng hóa"
+        ]
+      },
+      "expected": [
+        "J14",
+        "J01"
+      ]
+    },
+    {
+      "id": "H5",
+      "profile": {
+        "occupation": "Tung chay xe nang o xuong nhua",
+        "skills": [
+          "Vận hành xe nâng",
+          "An toàn lao động"
+        ]
+      },
+      "expected": [
+        "J06"
+      ]
+    },
+    {
+      "id": "H6",
+      "profile": {
+        "occupation": "coi nhiet do phong tru do dong lanh",
+        "skills": [
+          "Kiểm soát nhiệt độ",
+          "Quản lý chuỗi lạnh"
+        ]
+      },
+      "expected": [
+        "J07"
+      ]
+    },
+    {
+      "id": "H7",
+      "profile": {
+        "occupation": "Đóng thùng dán nhãn ca đêm",
+        "skills": [
+          "Đóng gói",
+          "Quét mã vạch"
+        ]
+      },
+      "expected": [
+        "J08"
+      ]
+    },
+    {
+      "id": "H8",
+      "profile": {
+        "occupation": "Canh giờ xe đi, báo cho bên nhận",
+        "skills": [
+          "Điều phối giao hàng",
+          "Lập kế hoạch vận tải"
+        ]
+      },
+      "expected": [
+        "J09",
+        "J23"
+      ]
+    },
+    {
+      "id": "H9",
+      "profile": {
+        "occupation": "Soát tờ khai và giấy gửi hàng",
+        "skills": [
+          "Nghiệp vụ hải quan",
+          "Chứng từ xuất nhập khẩu"
+        ]
+      },
+      "expected": [
+        "J11",
+        "J10"
+      ]
+    },
+    {
+      "id": "H10",
+      "profile": {
+        "occupation": "Theo doi don va goi dien bao khach",
+        "skills": [
+          "Theo dõi đơn hàng",
+          "Giao tiếp"
+        ]
+      },
+      "expected": [
+        "J12"
+      ]
+    },
+    {
+      "id": "H11",
+      "profile": {
+        "occupation": "Làm check in cho khách đi máy bay",
+        "skills": [
+          "Làm thủ tục bay",
+          "Tiếng Anh hàng không"
+        ]
+      },
+      "expected": [
+        "J13"
+      ]
+    },
+    {
+      "id": "H12",
+      "profile": {
+        "occupation": "Dọn sảnh và khử khuẩn ghế chờ",
+        "skills": [
+          "Vệ sinh công nghiệp",
+          "Khử khuẩn"
+        ]
+      },
+      "expected": [
+        "J15"
+      ]
+    },
+    {
+      "id": "H13",
+      "profile": {
+        "occupation": "Đọc sơ đồ rồi sửa tủ điện",
+        "skills": [
+          "Bảo trì điện",
+          "Đọc bản vẽ kỹ thuật"
+        ]
+      },
+      "expected": [
+        "J17"
+      ]
+    },
+    {
+      "id": "H14",
+      "profile": {
+        "occupation": "sua may va do duong kinh truc",
+        "skills": [
+          "Cơ khí cơ bản",
+          "Sử dụng dụng cụ đo"
+        ]
+      },
+      "expected": [
+        "J18"
+      ]
+    },
+    {
+      "id": "H15",
+      "profile": {
+        "occupation": "Chạy xe chở công nhân đi ca",
+        "skills": [
+          "Lái xe",
+          "An toàn giao thông"
+        ]
+      },
+      "expected": [
+        "J21"
+      ]
+    },
+    {
+      "id": "H16",
+      "profile": {
+        "occupation": "ship do an, xem duong qua gps",
+        "skills": [
+          "Giao nhận hàng",
+          "Sử dụng GPS"
+        ]
+      },
+      "expected": [
+        "J22"
+      ]
+    },
+    {
+      "id": "H17",
+      "profile": {
+        "occupation": "Làm trà trái cây và cà phê",
+        "skills": [
+          "Pha chế",
+          "Vệ sinh an toàn thực phẩm"
+        ]
+      },
+      "expected": [
+        "J25"
+      ]
+    },
+    {
+      "id": "H18",
+      "profile": {
+        "occupation": "Làm quầy đón khách, xếp phòng trống",
+        "skills": [
+          "Nghiệp vụ lễ tân",
+          "Quản lý đặt phòng"
+        ]
+      },
+      "expected": [
+        "J27"
+      ]
+    },
+    {
+      "id": "H19",
+      "profile": {
+        "occupation": "chang biet ban hang, chi nhan tien tai quay",
+        "skills": [
+          "Thu ngân",
+          "Sử dụng máy POS"
+        ]
+      },
+      "expected": [
+        "J31"
+      ]
+    },
+    {
+      "id": "H20",
+      "profile": {
+        "occupation": "CSKH va giai quyet khieu nai",
+        "skills": [
+          "Chăm sóc khách hàng",
+          "Xử lý khiếu nại"
+        ]
+      },
+      "expected": [
+        "J33"
+      ]
+    },
+    {
+      "id": "H21",
+      "profile": {
+        "occupation": "sua laptop giup may ban o truong",
+        "skills": [
+          "Sửa chữa máy tính",
+          "Hỗ trợ kỹ thuật"
+        ]
+      },
+      "expected": [
+        "J34"
+      ]
+    },
+    {
+      "id": "H22",
+      "profile": {
+        "occupation": "Làm biểu đồ doanh số bằng exel",
+        "skills": [
+          "Excel",
+          "Trực quan hóa dữ liệu"
+        ]
+      },
+      "expected": [
+        "J35"
+      ]
+    },
+    {
+      "id": "H23",
+      "profile": {
+        "occupation": "lam web bang js, biet git",
+        "skills": [
+          "JavaScript",
+          "Git"
+        ]
+      },
+      "expected": [
+        "J36"
+      ]
+    },
+    {
+      "id": "H24",
+      "profile": {
+        "occupation": "Xem log cảnh báo mạng ca tối",
+        "skills": [
+          "Phân tích nhật ký",
+          "Giám sát an ninh mạng"
+        ]
+      },
+      "expected": [
+        "J38",
+        "J40"
+      ]
+    }
+  ],
+  "extraction": [
+    [
+      "Mình phụ quán cà phê, biết pha chế",
+      "Pha chế"
+    ],
+    [
+      "xe nang toi chua tung lai",
+      "!Vận hành xe nâng"
+    ],
+    [
+      "em ko ranh sql",
+      "!SQL"
+    ],
+    [
+      "chua dung WMS nhung biet excel",
+      "Excel",
+      "!Hệ thống WMS"
+    ],
+    [
+      "Từng đếm số thùng cuối buổi",
+      "Kiểm kê hàng hóa"
+    ],
+    [
+      "dung may quet ma o sieu thi",
+      "Quét mã vạch"
+    ],
+    [
+      "k biết giao tiếp tiếng Anh",
+      "!Tiếng Anh giao tiếp"
+    ],
+    [
+      "phu trach ql vat tu nong nghiep",
+      "Quản lý vật tư"
+    ],
+    [
+      "biet dung ecxel",
+      "Excel"
+    ],
+    [
+      "đã từng làm thu ngân, muốn học lái xe nâng",
+      "Thu ngân",
+      "!Vận hành xe nâng"
+    ],
+    [
+      "toi phu boc xep hang vao container",
+      "Bốc xếp"
+    ],
+    [
+      "Dùng exel để soạn bảng lương",
+      "Excel"
+    ],
+    [
+      "tôi không rành Python, vẫn biết SQL",
+      "!Python",
+      "SQL"
+    ],
+    [
+      "em chay xe nang o kho dong lanh",
+      "Vận hành xe nâng"
+    ],
+    [
+      "không biết Excel nhưng từng dùng máy POS",
+      "!Excel",
+      "Sử dụng máy POS"
+    ],
+    [
+      "làm tạp hóa, chưa bao giờ thu ngân",
+      "!Thu ngân"
+    ]
+  ]
+}

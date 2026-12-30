@@ -1,5 +1,7 @@
 # Tự chấm sơ khảo · Student Initiatives for Dong Nai
 
+Biên bản mốc trước V3. Xem [đánh giá cập nhật](COMPETITION_REVIEW_V3.md). Giữ danh sách công việc và bài đăng nháp bên dưới để đội duyệt.
+
 **48/70 điểm chuyên môn theo đánh giá nội bộ. Chưa đủ cơ sở tự nhận đã đạt ngưỡng 50/70.** Đây là nhận định khắt khe trên nguyên mẫu, kết quả và nội dung có thể đưa vào hồ sơ ở thời điểm 30/12/2026. Không phải điểm Ban Giám khảo hay xác suất đạt giải. Ban Giám khảo xét hồ sơ thuyết minh và nội dung bài giới thiệu. Một tính năng chỉ có trong mã có thể không được ghi nhận nếu đội không trình bày.
 
 Căn cứ [thể lệ kèm Kế hoạch 774-KH/HSV-ĐTN ngày 23/12/2026](https://drive.google.com/file/d/1fCugWOi2jqw5GgoNaG4IJDy_9pGXrUBA/view), trang 1–4 về sơ khảo, 4–7 về chung kết, 7–9 về trách nhiệm của đội.

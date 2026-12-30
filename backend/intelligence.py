@@ -69,8 +69,20 @@ ALIASES = {
     for skill, variants in CATALOG["aliases"].items()
     for term in [skill, *variants]
 }
+# Curated full phrases only. Broad fuzzy matching can imply unrelated skills.
+ALIASES.update(
+    {
+        "ql vat tu": "Quản lý vật tư",
+        "chay xe nang": "Vận hành xe nâng",
+        "exel": "Excel",
+        "may quet ma": "Quét mã vạch",
+        "chay may cay": "Vận hành thiết bị",
+    }
+)
 TERMS = re.compile(r"\b(?:" + "|".join(sorted(ALIASES, key=len, reverse=True)) + r")\b")
-NEGATIVE = re.compile(r"\b(?:(?<!hang )khong|chua|no|never|not)(?: \w+){0,4} $")
+NEGATIVE = re.compile(
+    r"\b(?:(?<!hang )khong|ko|khong biet|k biet|chua|muon hoc|dinh hoc|no|never|not)(?: \w+){0,4} $"
+)
 # These occupation associations are hypotheses. They never grant a credential or skill.
 BRIDGES = {
     "Nông nghiệp": (
@@ -137,11 +149,19 @@ def canonical(items: list[str]) -> list[str]:
     )
 
 
+def _clauses(text: str) -> list[str]:
+    return [
+        part
+        for chunk in re.split(r"[,.!?;\n:]", text)
+        for part in re.split(r"\b(?:nhung|tuy nhien|bu lai)\b", fold(chunk))
+        if part.strip()
+    ]
+
+
 def _mentions(text: str) -> tuple[list[str], set[str]]:
     found: dict[str, None] = {}
     denied: set[str] = set()
-    for chunk in re.split(r"[,.!?;\n:]", text):
-        clean = fold(chunk)
+    for clean in _clauses(text):
         for term in TERMS.finditer(clean):
             if NEGATIVE.search(clean[max(0, term.start() - 50) : term.start()]):
                 denied.add(ALIASES[term.group()])
@@ -160,7 +180,7 @@ def infer(text: str, *, semantic_hints: bool = True) -> list[Record]:
         skill: "Có từ khóa tương ứng trong mô tả. Hãy xác nhận nếu bạn đã thực hành."
         for skill in explicit
     }
-    chunks = [fold(chunk) for chunk in re.split(r"[,.!?;\n:]", text) if chunk.strip()]
+    chunks = _clauses(text)
     for field, (terms, skills) in BRIDGES.items():
         pattern = r"\b(?:" + "|".join(map(fold, terms)) + r")\b"
         if any(
@@ -302,7 +322,7 @@ def semantic_candidates(text: str) -> dict[str, str]:
         if TERMS.search(clean) or re.search(r"[@\d]", fragment):
             continue
         if re.search(
-            r"\b(khong|chua|no|not|never|dia chi|gioi tinh|gia dinh|nam|nu|tai dinh cu|"
+            r"\b(khong|ko|k biet|chua|dinh hoc|no|not|never|dia chi|gioi tinh|gia dinh|nam|nu|tai dinh cu|"
             r"khuyet tat|dan toc|ton giao|tuoi|mong muon|muon hoc|tim viec)\b",
             clean,
         ):
@@ -669,6 +689,7 @@ def match(
     courses: list[Record] | None = None,
     target: str | None = None,
     mode: str = "cost",
+    rejected: list[str] | None = None,
 ) -> Record:
     jobs = CATALOG["jobs"] if jobs is None else jobs
     courses = CATALOG["courses"] if courses is None else courses
@@ -677,7 +698,12 @@ def match(
         profile.get("occupation", "") + ". " + profile.get("experience", ""),
         semantic_hints=False,
     )
-    inferred = [hint for hint in hints if hint["skill"] not in skills]
+    excluded = set(canonical(rejected or []))
+    inferred = [
+        hint
+        for hint in hints
+        if hint["skill"] not in skills and hint["skill"] not in excluded
+    ]
     transfer = {hint["skill"] for hint in inferred}
     interests = interests_for(profile.get("interests", ""), jobs)
     # Do not feed free-form personal text to the encoder or save the user's query.

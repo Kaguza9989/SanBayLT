@@ -1,0 +1,328 @@
+{
+  "development": {
+    "passed": 4,
+    "total": 12,
+    "cases": [
+      {
+        "text": "toi ql vat tu cho vu lua",
+        "labels": [
+          "Quản lý vật tư"
+        ],
+        "hints": [],
+        "errors": [
+          "Quản lý vật tư"
+        ]
+      },
+      {
+        "text": "Mỗi tối đếm hàng trong kho",
+        "labels": [
+          "Kiểm kê hàng hóa"
+        ],
+        "hints": [
+          "Kiểm kê hàng hóa"
+        ],
+        "errors": []
+      },
+      {
+        "text": "hay chay xe nang",
+        "labels": [
+          "Vận hành xe nâng"
+        ],
+        "hints": [],
+        "errors": [
+          "Vận hành xe nâng"
+        ]
+      },
+      {
+        "text": "xài exel mỗi ngày",
+        "labels": [
+          "Excel"
+        ],
+        "hints": [],
+        "errors": [
+          "Excel"
+        ]
+      },
+      {
+        "text": "tung lam cskh",
+        "labels": [
+          "Chăm sóc khách hàng"
+        ],
+        "hints": [
+          "Chăm sóc khách hàng"
+        ],
+        "errors": []
+      },
+      {
+        "text": "tôi biết dùng máy quét mã",
+        "labels": [
+          "Quét mã vạch"
+        ],
+        "hints": [],
+        "errors": [
+          "Quét mã vạch"
+        ]
+      },
+      {
+        "text": "phu dong goi hang",
+        "labels": [
+          "Đóng gói"
+        ],
+        "hints": [
+          "Đóng gói"
+        ],
+        "errors": []
+      },
+      {
+        "text": "em ko biet excel",
+        "labels": [
+          "!Excel"
+        ],
+        "hints": [
+          "Excel"
+        ],
+        "errors": [
+          "!Excel"
+        ]
+      },
+      {
+        "text": "chưa biết lái xe nâng nhưng làm kiểm kê",
+        "labels": [
+          "Kiểm kê hàng hóa",
+          "!Vận hành xe nâng"
+        ],
+        "hints": [
+          "Kiểm kê hàng hóa"
+        ],
+        "errors": []
+      },
+      {
+        "text": "tôi muốn học Python",
+        "labels": [
+          "!Python"
+        ],
+        "hints": [
+          "Python"
+        ],
+        "errors": [
+          "!Python"
+        ]
+      },
+      {
+        "text": "làm nông, k biết quản lý vật tư",
+        "labels": [
+          "!Quản lý vật tư"
+        ],
+        "hints": [
+          "Quản lý vật tư",
+          "Vận hành thiết bị",
+          "Kiểm soát chất lượng",
+          "Làm việc theo quy trình",
+          "Bảo quản hàng hóa",
+          "Chăm sóc cây xanh"
+        ],
+        "errors": [
+          "!Quản lý vật tư"
+        ]
+      },
+      {
+        "text": "từng chạy máy cày",
+        "labels": [
+          "Vận hành thiết bị"
+        ],
+        "hints": [],
+        "errors": [
+          "Vận hành thiết bị"
+        ]
+      }
+    ]
+  },
+  "holdout": {
+    "passed": 7,
+    "total": 16,
+    "cases": [
+      {
+        "text": "Mình phụ quán cà phê, biết pha chế",
+        "labels": [
+          "Pha chế"
+        ],
+        "hints": [
+          "Pha chế"
+        ],
+        "errors": []
+      },
+      {
+        "text": "xe nang toi chua tung lai",
+        "labels": [
+          "!Vận hành xe nâng"
+        ],
+        "hints": [],
+        "errors": []
+      },
+      {
+        "text": "em ko ranh sql",
+        "labels": [
+          "!SQL"
+        ],
+        "hints": [
+          "SQL"
+        ],
+        "errors": [
+          "!SQL"
+        ]
+      },
+      {
+        "text": "chua dung WMS nhung biet excel",
+        "labels": [
+          "Excel",
+          "!Hệ thống WMS"
+        ],
+        "hints": [],
+        "errors": [
+          "Excel"
+        ]
+      },
+      {
+        "text": "Từng đếm số thùng cuối buổi",
+        "labels": [
+          "Kiểm kê hàng hóa"
+        ],
+        "hints": [],
+        "errors": [
+          "Kiểm kê hàng hóa"
+        ]
+      },
+      {
+        "text": "dung may quet ma o sieu thi",
+        "labels": [
+          "Quét mã vạch"
+        ],
+        "hints": [],
+        "errors": [
+          "Quét mã vạch"
+        ]
+      },
+      {
+        "text": "k biết giao tiếp tiếng Anh",
+        "labels": [
+          "!Tiếng Anh giao tiếp"
+        ],
+        "hints": [
+          "Giao tiếp",
+          "Tiếng Anh giao tiếp"
+        ],
+        "errors": [
+          "!Tiếng Anh giao tiếp"
+        ]
+      },
+      {
+        "text": "phu trach ql vat tu nong nghiep",
+        "labels": [
+          "Quản lý vật tư"
+        ],
+        "hints": [
+          "Vận hành thiết bị",
+          "Quản lý vật tư",
+          "Kiểm soát chất lượng",
+          "Làm việc theo quy trình",
+          "Bảo quản hàng hóa",
+          "Chăm sóc cây xanh"
+        ],
+        "errors": []
+      },
+      {
+        "text": "biet dung ecxel",
+        "labels": [
+          "Excel"
+        ],
+        "hints": [],
+        "errors": [
+          "Excel"
+        ]
+      },
+      {
+        "text": "đã từng làm thu ngân, muốn học lái xe nâng",
+        "labels": [
+          "Thu ngân",
+          "!Vận hành xe nâng"
+        ],
+        "hints": [
+          "Thu ngân",
+          "Vận hành xe nâng",
+          "Sử dụng GPS",
+          "Lập tuyến đường",
+          "Giao tiếp",
+          "Quản lý thời gian"
+        ],
+        "errors": [
+          "!Vận hành xe nâng"
+        ]
+      },
+      {
+        "text": "toi phu boc xep hang vao container",
+        "labels": [
+          "Bốc xếp"
+        ],
+        "hints": [
+          "Bốc xếp"
+        ],
+        "errors": []
+      },
+      {
+        "text": "Dùng exel để soạn bảng lương",
+        "labels": [
+          "Excel"
+        ],
+        "hints": [],
+        "errors": [
+          "Excel"
+        ]
+      },
+      {
+        "text": "tôi không rành Python, vẫn biết SQL",
+        "labels": [
+          "!Python",
+          "SQL"
+        ],
+        "hints": [
+          "SQL"
+        ],
+        "errors": []
+      },
+      {
+        "text": "em chay xe nang o kho dong lanh",
+        "labels": [
+          "Vận hành xe nâng"
+        ],
+        "hints": [],
+        "errors": [
+          "Vận hành xe nâng"
+        ]
+      },
+      {
+        "text": "không biết Excel nhưng từng dùng máy POS",
+        "labels": [
+          "!Excel",
+          "Sử dụng máy POS"
+        ],
+        "hints": [
+          "Sử dụng máy POS"
+        ],
+        "errors": []
+      },
+      {
+        "text": "làm tạp hóa, chưa bao giờ thu ngân",
+        "labels": [
+          "!Thu ngân"
+        ],
+        "hints": [
+          "Giao tiếp",
+          "Chăm sóc khách hàng",
+          "Kiểm kê hàng hóa",
+          "Quản lý tồn kho"
+        ],
+        "errors": []
+      }
+    ]
+  }
+}

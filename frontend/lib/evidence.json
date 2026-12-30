@@ -1,0 +1,111 @@
+{
+  "ranking": [
+    {
+      "method": "keyword",
+      "precision@3": 0.375,
+      "recall@3": 0.95833,
+      "ndcg@3": 0.90885
+    },
+    {
+      "method": "tfidf",
+      "precision@3": 0.38889,
+      "recall@3": 0.97917,
+      "ndcg@3": 0.97111
+    },
+    {
+      "method": "semantic",
+      "precision@3": 0.36111,
+      "recall@3": 0.91667,
+      "ndcg@3": 0.84164
+    },
+    {
+      "method": "hybrid",
+      "precision@3": 0.38889,
+      "recall@3": 0.97917,
+      "ndcg@3": 0.97445
+    }
+  ],
+  "profiles": 24,
+  "before": 7,
+  "after": 14,
+  "probes": 16,
+  "grid": [
+    {
+      "population": 100,
+      "wins": 0,
+      "ties": 33,
+      "losses": 0,
+      "median_ms": 7.661
+    },
+    {
+      "population": 500,
+      "wins": 32,
+      "ties": 1,
+      "losses": 0,
+      "median_ms": 66.491
+    },
+    {
+      "population": 1000,
+      "wins": 33,
+      "ties": 0,
+      "losses": 0,
+      "median_ms": 93.664
+    },
+    {
+      "population": 5000,
+      "wins": 1,
+      "ties": 32,
+      "losses": 0,
+      "median_ms": 47.045
+    },
+    {
+      "population": 10000,
+      "wins": 3,
+      "ties": 30,
+      "losses": 0,
+      "median_ms": 35.883
+    }
+  ],
+  "replay": 34,
+  "history": 34,
+  "statuses": {
+    "OPTIMAL": 163,
+    "FEASIBLE": 2
+  },
+  "base": [
+    {
+      "method": "equal",
+      "seats": 475,
+      "cost": 986300000,
+      "average": 2076421,
+      "fit": 62.04,
+      "ms": 1.079
+    },
+    {
+      "method": "random",
+      "seats": 403,
+      "cost": 999900000,
+      "average": 2481141,
+      "fit": 46.65,
+      "ms": 1.963
+    },
+    {
+      "method": "greedy",
+      "seats": 516,
+      "cost": 999250000,
+      "average": 1936531,
+      "fit": 56.4,
+      "ms": 0.435
+    },
+    {
+      "method": "cp_sat",
+      "seats": 524,
+      "cost": 998000000,
+      "average": 1904580,
+      "fit": 58.21,
+      "ms": 101.436
+    }
+  ],
+  "fit_lower": 36,
+  "cost_higher": 52
+}

@@ -180,6 +180,7 @@ def rank(form: MatchInput, data: dict) -> dict:
             data["courses"],
             form.target,
             form.mode,
+            rejected=form.rejected,
         )
     finally:
         MATCHERS.release()

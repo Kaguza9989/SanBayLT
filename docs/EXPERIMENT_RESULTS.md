@@ -1,5 +1,7 @@
 # Kết quả thực nghiệm · 30/12/2026
 
+Bảng gốc phục vụ tái lập. Xem [kiểm định V3](VALIDATION_REPORT.md) cho loạt mở rộng và bộ giữ riêng.
+
 **Trong 30 bộ giả lập cùng quy mô, CP-SAT bố trí trung bình thêm 5,767 suất học so với tham lam.** Chưa có phép đo tác động việc làm. Kết luận chỉ đúng với bộ sinh và cấu hình này. Số liệu dưới đây được tính lại từ mã hiện tại. Các kết quả ở [báo cáo cũ](../EXPERIMENTS.md) là mốc phát triển trước.
 
 ## So sánh có ghép cặp

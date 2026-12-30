@@ -1,5 +1,7 @@
 # Khai báo sử dụng AI và đóng góp của đội
 
+V3 bổ sung hỗ trợ của Codex trong đọc nguồn công khai, chuẩn hóa bản ghi, thiết kế tình huống và nhãn nội bộ, sửa API và giao diện, viết phiếu, công cụ tổng hợp, báo cáo, kiểm thử và tự chấm. Không có khảo sát hay đánh giá chuyên gia do AI thay mặt. Đội phải kiểm tra nguồn, công thức, quyền sử dụng, ghi rõ đóng góp thật và chịu trách nhiệm nội dung.
+
 **Bản nháp cần từng thành viên xác nhận trước khi nộp.** Căn cứ [thể lệ cuộc thi](https://drive.google.com/file/d/1fCugWOi2jqw5GgoNaG4IJDy_9pGXrUBA/view), trang 7–8. Đội phải trực tiếp nghiên cứu, xây dựng hoặc phát triển sáng kiến và chịu trách nhiệm về tính chính xác, quyền sử dụng tài liệu và khả năng làm chủ giải pháp. Không ký thay thành viên.
 
 ## Nội dung có căn cứ để đưa vào hồ sơ

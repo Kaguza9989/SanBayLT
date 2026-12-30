@@ -3,6 +3,8 @@ import { useState } from "react";
 import { ArrowUpRight, Database, BookOpenCheck } from "lucide-react";
 import { useApp, useCatalog } from "@/lib/client";
 import { Heading, Metric, Loading } from "@/components/common";
+import { Pathway, Research } from "./research";
+import LocalRecords from "./local-records";
 import sources from "@/lib/sources.json";
 export default function Sources() {
   const { t } = useApp();
@@ -23,6 +25,20 @@ export default function Sources() {
         )}
       />
       <div className="stack">
+        <nav className="row" aria-label="Đi đến minh chứng">
+          <a className="link" href="#local">
+            Hồ sơ nguồn ↓
+          </a>
+          <a className="link" href="#pathway">
+            Chuyển nghề ↓
+          </a>
+          <a className="link" href="#research">
+            Thực nghiệm và thí điểm ↓
+          </a>
+        </nav>
+        <LocalRecords />
+        <Pathway />
+        <Research />
         <section className="panel stack">
           <div className="row">
             <Database color="var(--blue)" />

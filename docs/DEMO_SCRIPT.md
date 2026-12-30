@@ -1,5 +1,7 @@
 # Kịch bản trình diễn 90 giây
 
+Khi được hỏi về nguồn, mở [/sources#pathway](http://localhost:3000/sources#pathway) sau 90 giây. Chỉ DN01 và DT01, so với DN05 đã hết hạn. Không gán yêu cầu của DN05 cho DN01. Mở phần nghiên cứu để xem 96 ca hòa.
+
 Chuẩn bị trước giờ thi bằng [hướng dẫn chạy](DEPLOYMENT_GUIDE.md). Mở [trang trình diễn](http://localhost:3000/demo) trong cửa sổ riêng tư, dùng tiếng Việt, chọn **Đặt lại demo**. Chạy thử một lượt để nạp mô hình. Hồ sơ đã điền sẵn có thể sửa. Phần nói dưới đây là kịch bản tập luyện, chưa đo thời gian nói của đội.
 
 | Thời điểm | Thao tác | Lời gợi ý |

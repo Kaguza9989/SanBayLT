@@ -1,5 +1,7 @@
 # Nguồn dữ liệu và phạm vi sử dụng
 
+[Sổ nguồn chi tiết V3](docs/REAL_DATA_SOURCES.md) và [JSON tách biệt](frontend/lib/dongnai.json) được đọc trực tiếp ở /sources, không qua scripts/sources.py.
+
 Bộ trình diễn tách **danh mục giả lập** khỏi **tài liệu công khai**. Không có thỏa thuận, sự bảo trợ hay quan hệ đối tác nào được xác nhận qua việc dẫn nguồn. Không có thông báo tuyển dụng trong bảng dưới đây được chuyển thành tin đang nhận hồ sơ.
 
 ## Dữ liệu mô phỏng

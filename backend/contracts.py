@@ -76,6 +76,7 @@ class Profile(Form):
 
 
 class MatchInput(Form):
+    rejected: Labels = []
     profile: Profile
     target: Text | None = None
     mode: Literal["cost", "time", "reuse"] = "cost"

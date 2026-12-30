@@ -1,0 +1,85 @@
+--- lint ---
+> frontend@1.0.0 lint
+> eslint .
+--- ts ---
+> frontend@1.0.0 typecheck
+> tsc --noEmit
+--- build ---
+> frontend@1.0.0 build
+> next build
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 41ms
+✓ Compiled successfully in 1588ms
+✓ Generating static pages using 15 workers (14/14) in 540ms
+--- smoke ---
+200 /
+200 /demo
+200 /sources
+200 /map
+200 /career
+200 /api/health
+200 /api/catalog?demo=true
+200 /api/demo/match
+200 /api/simulate
+AeroLink smoke OK
+--- pytest ---
+76 passed in 21.50s
+--- e2e ---
+> frontend@1.0.0 test
+> playwright test
+  ok  1 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 390 (2.4s)
+  ok  2 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 768 (2.4s)
+  ok  3 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 1366 (5.2s)
+  ok  4 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 1920 (2.5s)
+  ok  5 tests\competition.spec.ts:163:1 › Connection loss during inference preserves draft and permits retry (681ms)
+  ok  6 tests\competition.spec.ts:183:1 › Invalid HTTP response and bad model result can both be retried (1.5s)
+  ok  7 tests\competition.spec.ts:207:1 › Zero demand, invalid sector inputs, reset and breakdown tabs (2.3s)
+  ok  8 tests\competition.spec.ts:236:1 › Search and validation states on jobs, courses and sources (759ms)
+  ok  9 tests\competition.spec.ts:266:1 › Home navigation, sign-in failure, demo entry and exit (3.1s)
+  ok 10 tests\competition.spec.ts:303:1 › Incomplete catalog, reload, empty dataset and unknown job (379ms)
+  ok 11 tests\competition.spec.ts:330:1 › Advanced simulation inputs, no completions and map layers (1.2s)
+  ok 12 tests\competition.spec.ts:362:1 › Admin dates reject inverted ranges, empty period hides graphs (1.0s)
+  ok 13 tests\controls.spec.ts:6:1 › Alternate examples, manual skills, route evidence and graph keyboard controls (1.6s)
+  ok 14 tests\controls.spec.ts:71:1 › Map layers and job, area, skill, education and course filters (1.5s)
+  ok 15 tests\controls.spec.ts:106:1 › Authorized aggregate import and sign out remove dashboard access (2.3s)
+  ok 16 tests\controls.spec.ts:140:1 › Document preview cleanup and desktop preferences, menu and fullscreen (2.2s)
+  ok 17 tests\evidence.spec.ts:4:1 › Reject and undo a bridge without granting evidence (879ms)
+  ok 18 tests\evidence.spec.ts:32:3 › Local references and research offline at 360 (664ms)
+  ok 19 tests\evidence.spec.ts:32:3 › Local references and research offline at 768 (657ms)
+  ok 20 tests\evidence.spec.ts:32:3 › Local references and research offline at 1366 (691ms)
+  ok 21 tests\files.spec.ts:2:1 › CV PDF, skill confirmation, OCR warning and source (1.3s)
+  ok 22 tests\files.spec.ts:47:1 › No internet required for map and demo, PWA offline fallback excludes API (1.8s)
+  ok 23 tests\platform.spec.ts:13:1 › Profile without CV, explicit skills, roadmap, PDF print and persistence (3.2s)
+  ok 24 tests\platform.spec.ts:68:1 › Map, sector filter, zero results, job-specific transition and training (1.8s)
+  ok 25 tests\platform.spec.ts:85:1 › AeroShield compares notices and never visits the posted URL (551ms)
+  ok 26 tests\platform.spec.ts:111:1 › Four isolated presentation scenarios, live calculation and reset (3.4s)
+  ok 27 tests\platform.spec.ts:144:1 › Admin dashboard, filters, map layers and reports (1.9s)
+  ok 28 tests\platform.spec.ts:162:1 › Student account, mobile language, font size, theme persistence (1.6s)
+  ok 29 tests\platform.spec.ts:181:1 › Automated WCAG checks on core public screens (10.7s)
+  ok 30 tests\workspace.spec.ts:19:1 › Xác minh tổ chức, tin thực tập, đặt lớp và xác nhận đầu ra (3.4s)
+  30 passed (1.1m)
+--- visual ---
+jobs []
+sources []
+home []
+career []
+courses []
+map []
+shield []
+simulation []
+demo []
+employer []
+school []
+dashboard []
+admin []
+--- states ---
+login []
+register []
+confirm []
+fit []
+graph []
+roadmap []
+impact []
+budget []
+risk []
+city []

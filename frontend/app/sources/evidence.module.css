@@ -1,0 +1,96 @@
+.search {
+  max-width: 23rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filters button,
+.list button {
+  font-size: 0.9rem;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.filters button:hover,
+.list button:hover,
+.filters button[aria-pressed="true"],
+.list button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 465px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.list svg {
+  flex: none;
+}
+.list small {
+  display: block;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.card {
+  border: 1px solid var(--line);
+  padding: clamp(14px, 2vw, 25px);
+  border-radius: 16px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.card h3 {
+  font-size: 1.35rem;
+}
+.card b,
+.card dt {
+  color: var(--green);
+}
+.card dl div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.card dt {
+  font-weight: 600;
+}
+@media (max-width: 800px) {
+  .grid,
+  .card dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .list {
+    max-height: 195px;
+  }
+  .filters button {
+    padding: 8px 10px;
+    font-size: 0.83rem;
+  }
+  .search {
+    max-width: 100%;
+  }
+}

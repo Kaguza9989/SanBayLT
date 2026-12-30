@@ -49,6 +49,7 @@ body {
 body:has(.hero) {
   background: var(--paper);
 }
+#pathway, #local, #research { scroll-margin-top: 100px; }
 .skip-link {
   position: fixed;
   left: 1rem;

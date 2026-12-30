@@ -1,0 +1,1442 @@
+{
+  "sha256": "5a368919e02f2156c1f6d1031b69750507ff7eb960a407166fa0f22450978773",
+  "development": {
+    "passed": 12,
+    "total": 12,
+    "cases": [
+      {
+        "text": "toi ql vat tu cho vu lua",
+        "labels": [
+          "Quản lý vật tư"
+        ],
+        "hints": [
+          "Quản lý vật tư"
+        ],
+        "errors": []
+      },
+      {
+        "text": "Mỗi tối đếm hàng trong kho",
+        "labels": [
+          "Kiểm kê hàng hóa"
+        ],
+        "hints": [
+          "Kiểm kê hàng hóa"
+        ],
+        "errors": []
+      },
+      {
+        "text": "hay chay xe nang",
+        "labels": [
+          "Vận hành xe nâng"
+        ],
+        "hints": [
+          "Vận hành xe nâng"
+        ],
+        "errors": []
+      },
+      {
+        "text": "xài exel mỗi ngày",
+        "labels": [
+          "Excel"
+        ],
+        "hints": [
+          "Excel"
+        ],
+        "errors": []
+      },
+      {
+        "text": "tung lam cskh",
+        "labels": [
+          "Chăm sóc khách hàng"
+        ],
+        "hints": [
+          "Chăm sóc khách hàng"
+        ],
+        "errors": []
+      },
+      {
+        "text": "tôi biết dùng máy quét mã",
+        "labels": [
+          "Quét mã vạch"
+        ],
+        "hints": [
+          "Quét mã vạch"
+        ],
+        "errors": []
+      },
+      {
+        "text": "phu dong goi hang",
+        "labels": [
+          "Đóng gói"
+        ],
+        "hints": [
+          "Đóng gói"
+        ],
+        "errors": []
+      },
+      {
+        "text": "em ko biet excel",
+        "labels": [
+          "!Excel"
+        ],
+        "hints": [],
+        "errors": []
+      },
+      {
+        "text": "chưa biết lái xe nâng nhưng làm kiểm kê",
+        "labels": [
+          "Kiểm kê hàng hóa",
+          "!Vận hành xe nâng"
+        ],
+        "hints": [
+          "Kiểm kê hàng hóa"
+        ],
+        "errors": []
+      },
+      {
+        "text": "tôi muốn học Python",
+        "labels": [
+          "!Python"
+        ],
+        "hints": [],
+        "errors": []
+      },
+      {
+        "text": "làm nông, k biết quản lý vật tư",
+        "labels": [
+          "!Quản lý vật tư"
+        ],
+        "hints": [
+          "Vận hành thiết bị",
+          "Kiểm soát chất lượng",
+          "Làm việc theo quy trình",
+          "Bảo quản hàng hóa",
+          "Chăm sóc cây xanh"
+        ],
+        "errors": []
+      },
+      {
+        "text": "từng chạy máy cày",
+        "labels": [
+          "Vận hành thiết bị"
+        ],
+        "hints": [
+          "Vận hành thiết bị"
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "holdout": {
+    "passed": 14,
+    "total": 16,
+    "cases": [
+      {
+        "text": "Mình phụ quán cà phê, biết pha chế",
+        "labels": [
+          "Pha chế"
+        ],
+        "hints": [
+          "Pha chế"
+        ],
+        "errors": []
+      },
+      {
+        "text": "xe nang toi chua tung lai",
+        "labels": [
+          "!Vận hành xe nâng"
+        ],
+        "hints": [],
+        "errors": []
+      },
+      {
+        "text": "em ko ranh sql",
+        "labels": [
+          "!SQL"
+        ],
+        "hints": [],
+        "errors": []
+      },
+      {
+        "text": "chua dung WMS nhung biet excel",
+        "labels": [
+          "Excel",
+          "!Hệ thống WMS"
+        ],
+        "hints": [
+          "Excel"
+        ],
+        "errors": []
+      },
+      {
+        "text": "Từng đếm số thùng cuối buổi",
+        "labels": [
+          "Kiểm kê hàng hóa"
+        ],
+        "hints": [],
+        "errors": [
+          "Kiểm kê hàng hóa"
+        ]
+      },
+      {
+        "text": "dung may quet ma o sieu thi",
+        "labels": [
+          "Quét mã vạch"
+        ],
+        "hints": [
+          "Quét mã vạch"
+        ],
+        "errors": []
+      },
+      {
+        "text": "k biết giao tiếp tiếng Anh",
+        "labels": [
+          "!Tiếng Anh giao tiếp"
+        ],
+        "hints": [],
+        "errors": []
+      },
+      {
+        "text": "phu trach ql vat tu nong nghiep",
+        "labels": [
+          "Quản lý vật tư"
+        ],
+        "hints": [
+          "Quản lý vật tư",
+          "Vận hành thiết bị",
+          "Kiểm soát chất lượng",
+          "Làm việc theo quy trình",
+          "Bảo quản hàng hóa",
+          "Chăm sóc cây xanh"
+        ],
+        "errors": []
+      },
+      {
+        "text": "biet dung ecxel",
+        "labels": [
+          "Excel"
+        ],
+        "hints": [],
+        "errors": [
+          "Excel"
+        ]
+      },
+      {
+        "text": "đã từng làm thu ngân, muốn học lái xe nâng",
+        "labels": [
+          "Thu ngân",
+          "!Vận hành xe nâng"
+        ],
+        "hints": [
+          "Thu ngân"
+        ],
+        "errors": []
+      },
+      {
+        "text": "toi phu boc xep hang vao container",
+        "labels": [
+          "Bốc xếp"
+        ],
+        "hints": [
+          "Bốc xếp"
+        ],
+        "errors": []
+      },
+      {
+        "text": "Dùng exel để soạn bảng lương",
+        "labels": [
+          "Excel"
+        ],
+        "hints": [
+          "Excel"
+        ],
+        "errors": []
+      },
+      {
+        "text": "tôi không rành Python, vẫn biết SQL",
+        "labels": [
+          "!Python",
+          "SQL"
+        ],
+        "hints": [
+          "SQL"
+        ],
+        "errors": []
+      },
+      {
+        "text": "em chay xe nang o kho dong lanh",
+        "labels": [
+          "Vận hành xe nâng"
+        ],
+        "hints": [
+          "Vận hành xe nâng"
+        ],
+        "errors": []
+      },
+      {
+        "text": "không biết Excel nhưng từng dùng máy POS",
+        "labels": [
+          "!Excel",
+          "Sử dụng máy POS"
+        ],
+        "hints": [
+          "Sử dụng máy POS"
+        ],
+        "errors": []
+      },
+      {
+        "text": "làm tạp hóa, chưa bao giờ thu ngân",
+        "labels": [
+          "!Thu ngân"
+        ],
+        "hints": [
+          "Giao tiếp",
+          "Chăm sóc khách hàng",
+          "Kiểm kê hàng hóa",
+          "Quản lý tồn kho"
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "ranking": {
+    "scope": "Tình huống giả lập, nhãn kỳ vọng do người xây dựng mã đặt trước. Chỉ kiểm tra chức năng.",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "seed": 2026,
+    "cases": 24,
+    "labeled": 24,
+    "repetitions": 1,
+    "k": 3,
+    "summary": {
+      "keyword": {
+        "ms": 0.05464,
+        "precision@3": 0.375,
+        "recall@3": 0.95833,
+        "ndcg@3": 0.90885,
+        "misses": [
+          "H4"
+        ]
+      },
+      "tfidf": {
+        "ms": 0.57343,
+        "precision@3": 0.38889,
+        "recall@3": 0.97917,
+        "ndcg@3": 0.97111,
+        "misses": []
+      },
+      "semantic": {
+        "ms": 6.0645,
+        "precision@3": 0.36111,
+        "recall@3": 0.91667,
+        "ndcg@3": 0.84164,
+        "misses": [
+          "H20"
+        ]
+      },
+      "hybrid": {
+        "ms": 39.16609,
+        "precision@3": 0.38889,
+        "recall@3": 0.97917,
+        "ndcg@3": 0.97445,
+        "misses": []
+      }
+    }
+  },
+  "rows": [
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H1",
+      "ms": 0.7355,
+      "top": "J20|J01|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H7",
+      "ms": 0.052,
+      "top": "J08|J01|J16",
+      "expected": "J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H3",
+      "ms": 42.1858,
+      "top": "J03|J14|J16",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H19",
+      "ms": 0.7383,
+      "top": "J31|J32|J22",
+      "expected": "J31",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H3",
+      "ms": 0.0747,
+      "top": "J03|J27|J24",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H18",
+      "ms": 0.0432,
+      "top": "J27|J26|J05",
+      "expected": "J27",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H7",
+      "ms": 6.1386,
+      "top": "J08|J01|J14",
+      "expected": "J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H2",
+      "ms": 5.846,
+      "top": "J19|J02|J06",
+      "expected": "J02",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H9",
+      "ms": 0.074,
+      "top": "J11|J10|J27",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H12",
+      "ms": 0.0355,
+      "top": "J15|J26|J24",
+      "expected": "J15",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H17",
+      "ms": 39.572,
+      "top": "J25|J24|J08",
+      "expected": "J25",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H6",
+      "ms": 42.6943,
+      "top": "J07|J04|J08",
+      "expected": "J07",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H21",
+      "ms": 0.0522,
+      "top": "J34|J17|J18",
+      "expected": "J34",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H24",
+      "ms": 0.7541,
+      "top": "J38|J37|J40",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 0.9197207891481876
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H23",
+      "ms": 0.036,
+      "top": "J36|J14|J01",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H14",
+      "ms": 6.4871,
+      "top": "J18|J19|J17",
+      "expected": "J18",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H18",
+      "ms": 39.7674,
+      "top": "J27|J32|J05",
+      "expected": "J27",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H19",
+      "ms": 44.0585,
+      "top": "J31|J32|J12",
+      "expected": "J31",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H4",
+      "ms": 0.0498,
+      "top": "J08|J04|J07",
+      "expected": "J01|J14",
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "ndcg@3": 0.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H11",
+      "ms": 5.4461,
+      "top": "J13|J30|J11",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H22",
+      "ms": 42.4139,
+      "top": "J35|J10|J23",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H5",
+      "ms": 0.0528,
+      "top": "J06|J02|J03",
+      "expected": "J06",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H12",
+      "ms": 54.6269,
+      "top": "J15|J26|J01",
+      "expected": "J15",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H16",
+      "ms": 40.5827,
+      "top": "J22|J23|J21",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H7",
+      "ms": 39.6444,
+      "top": "J08|J01|J14",
+      "expected": "J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H10",
+      "ms": 0.8021,
+      "top": "J12|J05|J22",
+      "expected": "J12",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H21",
+      "ms": 6.0903,
+      "top": "J34|J40|J19",
+      "expected": "J34",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H16",
+      "ms": 0.5471,
+      "top": "J22|J21|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H24",
+      "ms": 40.1239,
+      "top": "J38|J40|J37",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H19",
+      "ms": 6.9287,
+      "top": "J31|J19|J08",
+      "expected": "J31",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H9",
+      "ms": 41.1581,
+      "top": "J11|J10|J09",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H22",
+      "ms": 6.8005,
+      "top": "J35|J23|J31",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H17",
+      "ms": 0.0621,
+      "top": "J25|J24|J03",
+      "expected": "J25",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H14",
+      "ms": 41.9346,
+      "top": "J18|J17|J19",
+      "expected": "J18",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H15",
+      "ms": 0.7357,
+      "top": "J21|J06|J22",
+      "expected": "J21",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H20",
+      "ms": 6.6425,
+      "top": "J31|J12|J39",
+      "expected": "J33",
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "ndcg@3": 0.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H20",
+      "ms": 0.5296,
+      "top": "J33|J27|J13",
+      "expected": "J33",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H8",
+      "ms": 0.0688,
+      "top": "J09|J23|J12",
+      "expected": "J09|J23",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H8",
+      "ms": 0.3976,
+      "top": "J09|J23|J12",
+      "expected": "J09|J23",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H12",
+      "ms": 5.495,
+      "top": "J26|J15|J01",
+      "expected": "J15",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H14",
+      "ms": 0.4382,
+      "top": "J18|J17|J32",
+      "expected": "J18",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H2",
+      "ms": 0.363,
+      "top": "J02|J19|J03",
+      "expected": "J02",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H13",
+      "ms": 5.2436,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H4",
+      "ms": 0.4643,
+      "top": "J08|J14|J06",
+      "expected": "J01|J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.38685280723454163
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H8",
+      "ms": 5.3302,
+      "top": "J22|J23|J09",
+      "expected": "J09|J23",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6934264036172708
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H15",
+      "ms": 44.5627,
+      "top": "J21|J22|J03",
+      "expected": "J21",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H24",
+      "ms": 0.0706,
+      "top": "J38|J40|J37",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H4",
+      "ms": 5.9257,
+      "top": "J08|J05|J14",
+      "expected": "J01|J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.3065735963827292
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H1",
+      "ms": 16.6374,
+      "top": "J01|J20|J05",
+      "expected": "J01|J20",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H20",
+      "ms": 0.0562,
+      "top": "J27|J33|J13",
+      "expected": "J33",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H10",
+      "ms": 39.5518,
+      "top": "J12|J31|J32",
+      "expected": "J12",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H5",
+      "ms": 6.158,
+      "top": "J06|J19|J14",
+      "expected": "J06",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H21",
+      "ms": 39.7424,
+      "top": "J34|J40|J19",
+      "expected": "J34",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H18",
+      "ms": 0.8696,
+      "top": "J27|J26|J14",
+      "expected": "J27",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H16",
+      "ms": 5.9616,
+      "top": "J22|J23|J21",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H6",
+      "ms": 0.5166,
+      "top": "J07|J04|J16",
+      "expected": "J07",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H13",
+      "ms": 39.758,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H19",
+      "ms": 0.0727,
+      "top": "J31|J32|J22",
+      "expected": "J31",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H11",
+      "ms": 0.7466,
+      "top": "J13|J16|J30",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H12",
+      "ms": 0.3994,
+      "top": "J15|J26|J24",
+      "expected": "J15",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H6",
+      "ms": 0.0541,
+      "top": "J04|J07|J20",
+      "expected": "J07",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H22",
+      "ms": 0.0339,
+      "top": "J35|J04|J01",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H23",
+      "ms": 0.3614,
+      "top": "J36|J14|J19",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H10",
+      "ms": 0.0438,
+      "top": "J09|J12|J26",
+      "expected": "J12",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H1",
+      "ms": 6.1545,
+      "top": "J08|J01|J05",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.38685280723454163
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H22",
+      "ms": 0.4611,
+      "top": "J35|J39|J04",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H21",
+      "ms": 0.3801,
+      "top": "J34|J17|J18",
+      "expected": "J34",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H9",
+      "ms": 0.3687,
+      "top": "J11|J10|J04",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H3",
+      "ms": 7.2202,
+      "top": "J03|J14|J16",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H3",
+      "ms": 0.4661,
+      "top": "J03|J33|J24",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H23",
+      "ms": 38.428,
+      "top": "J36|J34|J19",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H20",
+      "ms": 40.6257,
+      "top": "J33|J27|J12",
+      "expected": "J33",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H2",
+      "ms": 0.0613,
+      "top": "J02|J19|J01",
+      "expected": "J02",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H10",
+      "ms": 6.2691,
+      "top": "J08|J12|J28",
+      "expected": "J12",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H13",
+      "ms": 0.0595,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H13",
+      "ms": 0.5893,
+      "top": "J17|J18|J34",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H15",
+      "ms": 0.0505,
+      "top": "J21|J22|J06",
+      "expected": "J21",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H11",
+      "ms": 0.0417,
+      "top": "J13|J16|J24",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H1",
+      "ms": 0.0419,
+      "top": "J01|J04|J20",
+      "expected": "J01|J20",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 0.9197207891481876
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H7",
+      "ms": 0.6056,
+      "top": "J08|J01|J16",
+      "expected": "J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H9",
+      "ms": 5.3981,
+      "top": "J10|J11|J09",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H4",
+      "ms": 38.4617,
+      "top": "J08|J14|J06",
+      "expected": "J01|J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.38685280723454163
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H15",
+      "ms": 6.8833,
+      "top": "J21|J22|J06",
+      "expected": "J21",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H23",
+      "ms": 5.9298,
+      "top": "J36|J34|J01",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H2",
+      "ms": 22.636,
+      "top": "J02|J19|J03",
+      "expected": "J02",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H6",
+      "ms": 6.226,
+      "top": "J07|J04|J08",
+      "expected": "J07",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H24",
+      "ms": 5.133,
+      "top": "J38|J39|J40",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 0.9197207891481876
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H8",
+      "ms": 41.2712,
+      "top": "J09|J23|J12",
+      "expected": "J09|J23",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H5",
+      "ms": 28.1577,
+      "top": "J06|J16|J02",
+      "expected": "J06",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H5",
+      "ms": 0.7376,
+      "top": "J06|J21|J02",
+      "expected": "J06",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H14",
+      "ms": 0.0632,
+      "top": "J18|J17|J32",
+      "expected": "J18",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "H11",
+      "ms": 41.3911,
+      "top": "J13|J16|J30",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H18",
+      "ms": 6.2725,
+      "top": "J27|J26|J25",
+      "expected": "J27",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "H17",
+      "ms": 5.5677,
+      "top": "J25|J04|J26",
+      "expected": "J25",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "H17",
+      "ms": 0.7547,
+      "top": "J25|J24|J15",
+      "expected": "J25",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "H16",
+      "ms": 0.0609,
+      "top": "J22|J21|J17",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    }
+  ],
+  "regression": {
+    "scope": "Tình huống giả lập, nhãn kỳ vọng do người xây dựng mã đặt trước. Chỉ kiểm tra chức năng.",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "seed": 2026,
+    "cases": 16,
+    "labeled": 16,
+    "repetitions": 1,
+    "k": 3,
+    "summary": {
+      "keyword": {
+        "ms": 0.05928,
+        "precision@3": 0.4375,
+        "recall@3": 0.9375,
+        "ndcg@3": 0.95164,
+        "misses": []
+      },
+      "tfidf": {
+        "ms": 0.60674,
+        "precision@3": 0.4375,
+        "recall@3": 0.9375,
+        "ndcg@3": 0.95164,
+        "misses": []
+      },
+      "semantic": {
+        "ms": 6.20167,
+        "precision@3": 0.4375,
+        "recall@3": 0.9375,
+        "ndcg@3": 0.90049,
+        "misses": []
+      },
+      "hybrid": {
+        "ms": 39.57966,
+        "precision@3": 0.45833,
+        "recall@3": 0.96875,
+        "ndcg@3": 0.97582,
+        "misses": []
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Nguồn dữ liệu và giới hạn được phép kết luận
 
+Xem [dữ liệu công khai V3](REAL_DATA_SOURCES.md) và giới hạn xác minh theo bản ghi.
+
 Hỏi “con số này đến từ đâu?” trước khi đưa lên slide. Một đề án của địa phương chứng minh bối cảnh chính sách. Một tệp chạy thử cho biết phần mềm đã làm gì trên dữ liệu mẫu. Muốn khẳng định tác động tới người dân cần đo ngoài thực địa.
 
 ## Nguồn bên ngoài

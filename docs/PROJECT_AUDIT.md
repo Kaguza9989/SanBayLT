@@ -1,5 +1,7 @@
 # Biên bản kiểm định AeroLink Đồng Nai
 
+Biên bản mốc trước V3. Xem [kiểm tra V3](qa/v3/README.md) và [bàn giao](../HANDOFF.md).
+
 **30/12/2026 · Sẵn sàng trình diễn cục bộ trên máy đã chuẩn bị.** Chưa sẵn sàng vận hành với hồ sơ thật hoặc tuyên bố hiệu quả việc làm. [Bộ kiểm thử](qa/competition/verification.txt) · [Ảnh và phép đo](qa/competition/README.md) · [Kịch bản 90 giây](DEMO_SCRIPT.md) · [Hồ sơ và thể lệ](COMPETITION_REVIEW.md).
 
 ## Mốc và phương pháp
