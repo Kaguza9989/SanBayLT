@@ -1,0 +1,87 @@
+{
+  "seed": 2026,
+  "count": 20,
+  "dataset": "shield_variants.json",
+  "positive": [
+    "mismatch",
+    "risk"
+  ],
+  "review": "unknown",
+  "trials": [
+    {
+      "run": 1,
+      "tp": 10,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "human_review_rate": 0.5,
+      "exact_four_way": 1.0,
+      "total_ms": 0.709,
+      "failures": []
+    },
+    {
+      "run": 2,
+      "tp": 10,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "human_review_rate": 0.5,
+      "exact_four_way": 1.0,
+      "total_ms": 0.4476,
+      "failures": []
+    },
+    {
+      "run": 3,
+      "tp": 10,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "human_review_rate": 0.5,
+      "exact_four_way": 1.0,
+      "total_ms": 0.42560000000000003,
+      "failures": []
+    },
+    {
+      "run": 4,
+      "tp": 10,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "human_review_rate": 0.5,
+      "exact_four_way": 1.0,
+      "total_ms": 0.44889999999999997,
+      "failures": []
+    },
+    {
+      "run": 5,
+      "tp": 10,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "human_review_rate": 0.5,
+      "exact_four_way": 1.0,
+      "total_ms": 0.49689999999999995,
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+const VERSION = "aerolink-2";
+self.addEventListener("install", (event) =>
+  event.waitUntil(
+    caches
+      .open(VERSION)
+      .then((cache) => cache.addAll(["/offline.html", "/192.png"]))
+      .then(() => self.skipWaiting()),
+  ),
+);
+self.addEventListener("activate", (event) =>
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith("aerolink-") && k !== VERSION)
+            .map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  ),
+);
+self.addEventListener("fetch", (event) => {
+  const r = event.request,
+    u = new URL(r.url);
+  if (
+    u.origin !== location.origin ||
+    r.method !== "GET" ||
+    u.pathname.startsWith("/api/")
+  )
+    return;
+  if (r.mode === "navigate")
+    event.respondWith(fetch(r).catch(() => caches.match("/offline.html")));
+  else if (u.pathname.startsWith("/_next/static/"))
+    event.respondWith(
+      caches.match(r).then(
+        (v) =>
+          v ||
+          fetch(r).then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches
+                .open(VERSION)
+                .then((c) => c.put(r, copy))
+                .catch(() => {});
+            }
+            return response;
+          }),
+      ),
+    );
+});

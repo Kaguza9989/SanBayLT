@@ -1,0 +1,111 @@
+.impact {
+  display: grid;
+  min-width: 0;
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+  scroll-margin-block: 24px;
+}
+.impact:focus {
+  outline: none;
+}
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.heading h3 {
+  font-size: 1rem;
+}
+.heading span,
+.impact details {
+  color: var(--muted);
+  font-size: 0.81rem;
+}
+.impact summary {
+  color: var(--blue);
+}
+.conclusion {
+  border-left: 3px solid var(--green);
+  padding: 10px 14px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.pair {
+  width: 100%;
+  font-size: 0.86rem;
+  border-collapse: collapse;
+}
+.pair th,
+.pair td {
+  padding: 8px 7px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: inherit;
+  background: transparent;
+}
+.pair th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+.pair thead th {
+  color: var(--muted);
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+.pair :is(td, th):nth-child(3) {
+  color: var(--blue);
+  font-weight: 700;
+  background: var(--soft);
+}
+.pair td:last-child {
+  font-weight: 600;
+}
+@container (max-width: 640px) {
+  .pair,
+  .pair thead,
+  .pair tbody {
+    display: block;
+    min-width: 0;
+  }
+  .pair tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pair thead th:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pair tbody th {
+    grid-column: 1/-1;
+    border: 0;
+    padding: 8px 0 3px;
+    color: var(--muted);
+  }
+  .pair th,
+  .pair td {
+    font-size: clamp(0.72rem, 3.45cqw, 0.84rem);
+    text-align: center;
+    white-space: normal;
+    padding: 6px 2px;
+    overflow-wrap: anywhere;
+  }
+  .pair thead th {
+    font-size: 0.76rem;
+  }
+  .pair td:first-of-type {
+    text-align: left;
+  }
+  .pair td:last-child {
+    text-align: right;
+  }
+}

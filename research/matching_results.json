@@ -1,0 +1,39 @@
+{
+  "scope": "Tình huống giả lập, nhãn kỳ vọng do người xây dựng mã đặt trước. Chỉ kiểm tra chức năng.",
+  "model": "MiniLM đa ngôn ngữ · ONNX",
+  "seed": 2026,
+  "cases": 16,
+  "labeled": 16,
+  "repetitions": 3,
+  "k": 3,
+  "summary": {
+    "keyword": {
+      "ms": 0.09423,
+      "precision@3": 0.4375,
+      "recall@3": 0.9375,
+      "ndcg@3": 0.95164,
+      "misses": []
+    },
+    "tfidf": {
+      "ms": 0.88754,
+      "precision@3": 0.4375,
+      "recall@3": 0.9375,
+      "ndcg@3": 0.95164,
+      "misses": []
+    },
+    "semantic": {
+      "ms": 8.22237,
+      "precision@3": 0.4375,
+      "recall@3": 0.9375,
+      "ndcg@3": 0.90049,
+      "misses": []
+    },
+    "hybrid": {
+      "ms": 45.39434,
+      "precision@3": 0.45833,
+      "recall@3": 0.96875,
+      "ndcg@3": 0.97582,
+      "misses": []
+    }
+  }
+}

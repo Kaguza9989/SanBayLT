@@ -1,0 +1,64 @@
+{
+  "scope": "localhost, production, synthetic, one warmup, one tab, no service worker, Playwright interactions included",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "chromium": "161.0.8219.4",
+  "medianMs": {
+    "readyMs": 78,
+    "analysisMs": 471,
+    "comparisonMs": 865
+  },
+  "trials": [
+    {
+      "readyMs": 77,
+      "analysisMs": 466,
+      "comparisonMs": 860,
+      "engine": "MiniLM đa ngôn ngữ · ONNX",
+      "first": "J06"
+    },
+    {
+      "readyMs": 79,
+      "analysisMs": 481,
+      "comparisonMs": 852,
+      "engine": "MiniLM đa ngôn ngữ · ONNX",
+      "first": "J06"
+    },
+    {
+      "readyMs": 63,
+      "analysisMs": 481,
+      "comparisonMs": 877,
+      "engine": "MiniLM đa ngôn ngữ · ONNX",
+      "first": "J06"
+    },
+    {
+      "readyMs": 78,
+      "analysisMs": 467,
+      "comparisonMs": 865,
+      "engine": "MiniLM đa ngôn ngữ · ONNX",
+      "first": "J06"
+    },
+    {
+      "readyMs": 78,
+      "analysisMs": 471,
+      "comparisonMs": 862,
+      "engine": "MiniLM đa ngôn ngữ · ONNX",
+      "first": "J06"
+    },
+    {
+      "readyMs": 79,
+      "analysisMs": 470,
+      "comparisonMs": 872,
+      "engine": "MiniLM đa ngôn ngữ · ONNX",
+      "first": "J06"
+    },
+    {
+      "readyMs": 77,
+      "analysisMs": 481,
+      "comparisonMs": 867,
+      "engine": "MiniLM đa ngôn ngữ · ONNX",
+      "first": "J06"
+    }
+  ]
+}

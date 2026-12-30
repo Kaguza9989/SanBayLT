@@ -1,0 +1,2553 @@
+{
+  "areas": [
+    {
+      "name": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.024
+    },
+    {
+      "name": "Long Thành",
+      "lat": 10.789,
+      "lng": 106.944
+    },
+    {
+      "name": "Long Phước",
+      "lat": 10.753,
+      "lng": 106.967
+    },
+    {
+      "name": "Nhơn Trạch",
+      "lat": 10.722,
+      "lng": 106.903
+    },
+    {
+      "name": "An Phước",
+      "lat": 10.826,
+      "lng": 106.975
+    },
+    {
+      "name": "Phước Thái",
+      "lat": 10.695,
+      "lng": 107.008
+    },
+    {
+      "name": "Biên Hòa",
+      "lat": 10.95,
+      "lng": 106.861
+    }
+  ],
+  "sectors": [
+    "Công nghệ thông tin",
+    "An toàn thông tin",
+    "Logistics",
+    "Kỹ thuật hàng không",
+    "Dịch vụ mặt đất",
+    "Kho vận",
+    "Vận tải",
+    "Nhà hàng và khách sạn",
+    "Du lịch",
+    "Thương mại và dịch vụ"
+  ],
+  "places": [
+    {
+      "name": "Sân bay Long Thành",
+      "type": "Sân bay",
+      "lat": 10.769,
+      "lng": 107.05,
+      "simulated": true
+    },
+    {
+      "name": "Khu công nghiệp Long Thành",
+      "type": "Khu công nghiệp",
+      "lat": 10.829,
+      "lng": 106.93,
+      "simulated": true
+    },
+    {
+      "name": "Khu công nghiệp Nhơn Trạch",
+      "type": "Khu công nghiệp",
+      "lat": 10.732,
+      "lng": 106.897,
+      "simulated": true
+    },
+    {
+      "name": "Trung tâm logistics Cánh Đông",
+      "type": "Logistics",
+      "lat": 10.781,
+      "lng": 107.005,
+      "simulated": true
+    },
+    {
+      "name": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "type": "Đại học",
+      "lat": 10.966,
+      "lng": 106.878,
+      "simulated": true
+    },
+    {
+      "name": "Cao đẳng Hàng hóa",
+      "type": "Cao đẳng",
+      "lat": 10.792,
+      "lng": 106.951,
+      "simulated": true
+    },
+    {
+      "name": "Trung tâm Việt Kỹ",
+      "type": "Đào tạo nghề",
+      "lat": 10.81,
+      "lng": 107,
+      "simulated": true
+    },
+    {
+      "name": "Học viện Chân Mây",
+      "type": "Đào tạo nghề",
+      "lat": 10.745,
+      "lng": 106.965,
+      "simulated": true
+    },
+    {
+      "name": "Trường nghề Nam Hà",
+      "type": "Đào tạo nghề",
+      "lat": 10.711,
+      "lng": 106.89,
+      "simulated": true
+    },
+    {
+      "name": "Trung tâm Lộc An",
+      "type": "Đào tạo nghề",
+      "lat": 10.799,
+      "lng": 107.023,
+      "simulated": true
+    },
+    {
+      "name": "Kho vận Cánh Đông",
+      "lat": 10.799,
+      "lng": 107.04,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Cơ điện Tầng Mây",
+      "lat": 10.80711,
+      "lng": 107.02465,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Mảng Xanh Việt",
+      "lat": 10.78705,
+      "lng": 107.00805,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Giao nhận Hừng Đông",
+      "lat": 10.79691,
+      "lng": 107.03979,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Khai thác Ánh Dương",
+      "lat": 10.79298,
+      "lng": 107.03812,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Vận tải Vành Khuyên",
+      "lat": 10.77978,
+      "lng": 106.95496,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Lưu trú Nắng Nam",
+      "lat": 10.77729,
+      "lng": 106.93109,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Lữ hành Bình Minh",
+      "lat": 10.80007,
+      "lng": 106.92973,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Thương mại An Nhiên",
+      "lat": 10.79205,
+      "lng": 106.93856,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "Hệ thống Dữ liệu Sao Mai",
+      "lat": 10.94264,
+      "lng": 106.8766,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    },
+    {
+      "name": "An ninh số Lạc Việt",
+      "lat": 10.9589,
+      "lng": 106.87697,
+      "type": "Doanh nghiệp",
+      "simulated": true
+    }
+  ],
+  "courses": [
+    {
+      "id": "C01",
+      "title": "An toàn và quy trình lao động",
+      "provider": "Trung tâm Lộc An",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.023,
+      "skills": [
+        "Làm việc theo quy trình",
+        "An toàn lao động",
+        "Sơ cứu",
+        "Phòng cháy chữa cháy"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 650000,
+      "weeks": 3,
+      "capacity": 40,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C02",
+      "title": "Nghiệp vụ kho cơ bản",
+      "provider": "Cao đẳng Hàng hóa",
+      "area": "Long Thành",
+      "lat": 10.792,
+      "lng": 106.951,
+      "skills": [
+        "Quản lý vật tư",
+        "Kiểm kê hàng hóa",
+        "Quét mã vạch",
+        "Phân loại hàng hóa",
+        "Bốc xếp"
+      ],
+      "prerequisites": [
+        "Làm việc theo quy trình"
+      ],
+      "certificates": [],
+      "cost": 750000,
+      "weeks": 4,
+      "capacity": 35,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C03",
+      "title": "Quản lý hàng hóa",
+      "provider": "Cao đẳng Hàng hóa",
+      "area": "Long Thành",
+      "lat": 10.792,
+      "lng": 106.951,
+      "skills": [
+        "Bảo quản hàng hóa",
+        "Quản lý tồn kho",
+        "Hệ thống WMS",
+        "Đóng gói"
+      ],
+      "prerequisites": [
+        "Quản lý vật tư",
+        "Kiểm kê hàng hóa"
+      ],
+      "certificates": [
+        "Nghiệp vụ kho"
+      ],
+      "cost": 1100000,
+      "weeks": 5,
+      "capacity": 28,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C04",
+      "title": "Quản trị kho cấp tốc",
+      "provider": "Trung tâm Việt Kỹ",
+      "area": "An Phước",
+      "lat": 10.81,
+      "lng": 107,
+      "skills": [
+        "Làm việc theo quy trình",
+        "Quản lý vật tư",
+        "Bảo quản hàng hóa",
+        "Kiểm kê hàng hóa",
+        "Quản lý tồn kho",
+        "Quét mã vạch",
+        "Hệ thống WMS",
+        "An toàn lao động",
+        "Phân loại hàng hóa"
+      ],
+      "prerequisites": [],
+      "certificates": [
+        "Nghiệp vụ kho"
+      ],
+      "cost": 3600000,
+      "weeks": 5,
+      "capacity": 20,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C05",
+      "title": "Chuyển đổi từ quản lý vật tư",
+      "provider": "Trung tâm Lộc An",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.023,
+      "skills": [
+        "Làm việc theo quy trình",
+        "Kiểm kê hàng hóa",
+        "Quản lý tồn kho",
+        "Quét mã vạch",
+        "An toàn lao động"
+      ],
+      "prerequisites": [
+        "Quản lý vật tư",
+        "Vận hành thiết bị"
+      ],
+      "certificates": [
+        "Nghiệp vụ kho"
+      ],
+      "cost": 2900000,
+      "weeks": 4,
+      "capacity": 24,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C06",
+      "title": "Vận hành và bảo dưỡng thiết bị",
+      "provider": "Trung tâm Việt Kỹ",
+      "area": "An Phước",
+      "lat": 10.81,
+      "lng": 107,
+      "skills": [
+        "Vận hành thiết bị",
+        "Bảo dưỡng thiết bị",
+        "Kiểm tra thiết bị",
+        "Kiểm soát chất lượng",
+        "Quản lý dụng cụ"
+      ],
+      "prerequisites": [
+        "An toàn lao động"
+      ],
+      "certificates": [
+        "An toàn thiết bị"
+      ],
+      "cost": 1450000,
+      "weeks": 5,
+      "capacity": 32,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C07",
+      "title": "Vận hành xe nâng an toàn",
+      "provider": "Trường nghề Nam Hà",
+      "area": "Nhơn Trạch",
+      "lat": 10.711,
+      "lng": 106.89,
+      "skills": [
+        "Vận hành xe nâng",
+        "Bốc xếp"
+      ],
+      "prerequisites": [
+        "Vận hành thiết bị",
+        "An toàn lao động"
+      ],
+      "certificates": [
+        "Vận hành xe nâng"
+      ],
+      "cost": 1950000,
+      "weeks": 4,
+      "capacity": 16,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C08",
+      "title": "Chuỗi lạnh và bảo quản",
+      "provider": "Cao đẳng Hàng hóa",
+      "area": "Long Thành",
+      "lat": 10.792,
+      "lng": 106.951,
+      "skills": [
+        "Bảo quản hàng hóa",
+        "Kiểm soát nhiệt độ",
+        "Quản lý chuỗi lạnh",
+        "Kiểm soát chất lượng",
+        "Đóng gói"
+      ],
+      "prerequisites": [
+        "Làm việc theo quy trình"
+      ],
+      "certificates": [],
+      "cost": 1250000,
+      "weeks": 5,
+      "capacity": 23,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C09",
+      "title": "Kỹ thuật cảnh quan",
+      "provider": "Trung tâm Lộc An",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.023,
+      "skills": [
+        "Chăm sóc cây xanh",
+        "Cắt tỉa cảnh quan",
+        "Vận hành thiết bị",
+        "Bảo dưỡng thiết bị"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 1100000,
+      "weeks": 4,
+      "capacity": 28,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C10",
+      "title": "Điều phối logistics",
+      "provider": "Cao đẳng Hàng hóa",
+      "area": "Long Thành",
+      "lat": 10.792,
+      "lng": 106.951,
+      "skills": [
+        "Điều phối giao hàng",
+        "Lập kế hoạch vận tải",
+        "Đọc vận đơn",
+        "Theo dõi đơn hàng",
+        "Giao nhận hàng",
+        "Quản lý vật tư"
+      ],
+      "prerequisites": [
+        "Tin học văn phòng"
+      ],
+      "certificates": [],
+      "cost": 1850000,
+      "weeks": 6,
+      "capacity": 29,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C11",
+      "title": "Chứng từ hàng hóa xuất nhập khẩu",
+      "provider": "Cao đẳng Hàng hóa",
+      "area": "Long Thành",
+      "lat": 10.792,
+      "lng": 106.951,
+      "skills": [
+        "Chứng từ xuất nhập khẩu",
+        "Nghiệp vụ hải quan",
+        "Kiểm tra giấy tờ"
+      ],
+      "prerequisites": [
+        "Đọc vận đơn",
+        "Excel"
+      ],
+      "certificates": [],
+      "cost": 1750000,
+      "weeks": 6,
+      "capacity": 26,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C12",
+      "title": "Văn phòng số",
+      "provider": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "area": "Biên Hòa",
+      "lat": 10.966,
+      "lng": 106.878,
+      "skills": [
+        "Lập báo cáo",
+        "Excel",
+        "Tin học văn phòng",
+        "Quản lý thời gian"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 800000,
+      "weeks": 4,
+      "capacity": 35,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C13",
+      "title": "Giao tiếp và dịch vụ khách hàng",
+      "provider": "Học viện Chân Mây",
+      "area": "Long Phước",
+      "lat": 10.745,
+      "lng": 106.965,
+      "skills": [
+        "Giao tiếp",
+        "Chăm sóc khách hàng",
+        "Xử lý tình huống",
+        "Làm việc nhóm",
+        "Xử lý khiếu nại",
+        "Tư vấn dịch vụ"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 950000,
+      "weeks": 5,
+      "capacity": 32,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C14",
+      "title": "Tiếng Anh dịch vụ",
+      "provider": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "area": "Biên Hòa",
+      "lat": 10.966,
+      "lng": 106.878,
+      "skills": [
+        "Tiếng Anh giao tiếp"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 1500000,
+      "weeks": 12,
+      "capacity": 25,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C15",
+      "title": "Phục vụ hành khách tại ga",
+      "provider": "Học viện Chân Mây",
+      "area": "Long Phước",
+      "lat": 10.745,
+      "lng": 106.965,
+      "skills": [
+        "Tiếng Anh hàng không",
+        "Hỗ trợ hành khách",
+        "Làm thủ tục bay",
+        "Kiểm tra giấy tờ"
+      ],
+      "prerequisites": [
+        "Giao tiếp",
+        "Tiếng Anh giao tiếp"
+      ],
+      "certificates": [],
+      "cost": 2650000,
+      "weeks": 8,
+      "capacity": 24,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C16",
+      "title": "Khai thác mặt đất nhập môn",
+      "provider": "Trung tâm Việt Kỹ",
+      "area": "An Phước",
+      "lat": 10.81,
+      "lng": 107,
+      "skills": [
+        "Xử lý hành lý",
+        "An toàn sân đỗ",
+        "Dẫn đỗ tàu bay",
+        "Vận hành băng chuyền",
+        "Bốc xếp"
+      ],
+      "prerequisites": [
+        "Làm việc theo quy trình",
+        "An toàn lao động"
+      ],
+      "certificates": [
+        "Đào tạo an toàn sân đỗ"
+      ],
+      "cost": 2100000,
+      "weeks": 6,
+      "capacity": 20,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C17",
+      "title": "Vệ sinh cơ sở dịch vụ",
+      "provider": "Học viện Chân Mây",
+      "area": "Long Phước",
+      "lat": 10.745,
+      "lng": 106.965,
+      "skills": [
+        "Vệ sinh công nghiệp",
+        "Khử khuẩn",
+        "Dọn phòng",
+        "Làm việc theo quy trình"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 800000,
+      "weeks": 3,
+      "capacity": 35,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C18",
+      "title": "Nhập môn bảo trì cơ điện",
+      "provider": "Trung tâm Việt Kỹ",
+      "area": "An Phước",
+      "lat": 10.81,
+      "lng": 107,
+      "skills": [
+        "Đọc bản vẽ kỹ thuật",
+        "Điện cơ bản",
+        "Cơ khí cơ bản",
+        "Sử dụng dụng cụ đo",
+        "Quản lý dụng cụ"
+      ],
+      "prerequisites": [
+        "An toàn lao động"
+      ],
+      "certificates": [],
+      "cost": 1900000,
+      "weeks": 7,
+      "capacity": 25,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C19",
+      "title": "Bảo trì cơ điện ứng dụng",
+      "provider": "Trường nghề Nam Hà",
+      "area": "Nhơn Trạch",
+      "lat": 10.711,
+      "lng": 106.89,
+      "skills": [
+        "Chẩn đoán sự cố",
+        "Bảo trì điện",
+        "Kiểm tra kết cấu",
+        "Bảo dưỡng thiết bị",
+        "Kiểm tra thiết bị"
+      ],
+      "prerequisites": [
+        "Đọc bản vẽ kỹ thuật",
+        "Điện cơ bản",
+        "Sử dụng dụng cụ đo"
+      ],
+      "certificates": [
+        "An toàn thiết bị"
+      ],
+      "cost": 2400000,
+      "weeks": 8,
+      "capacity": 18,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C20",
+      "title": "Vận tải và giao nhận",
+      "provider": "Trường nghề Nam Hà",
+      "area": "Nhơn Trạch",
+      "lat": 10.711,
+      "lng": 106.89,
+      "skills": [
+        "An toàn giao thông",
+        "Lập tuyến đường",
+        "Sử dụng GPS",
+        "Giao nhận hàng",
+        "Ghi nhật ký hành trình",
+        "Theo dõi đơn hàng"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 1300000,
+      "weeks": 5,
+      "capacity": 35,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C21",
+      "title": "Dịch vụ ăn uống",
+      "provider": "Học viện Chân Mây",
+      "area": "Long Phước",
+      "lat": 10.745,
+      "lng": 106.965,
+      "skills": [
+        "Phục vụ bàn",
+        "Vệ sinh an toàn thực phẩm",
+        "Pha chế",
+        "Sơ chế thực phẩm"
+      ],
+      "prerequisites": [],
+      "certificates": [
+        "Kiến thức an toàn thực phẩm"
+      ],
+      "cost": 1200000,
+      "weeks": 6,
+      "capacity": 30,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C22",
+      "title": "Nghiệp vụ lưu trú",
+      "provider": "Học viện Chân Mây",
+      "area": "Long Phước",
+      "lat": 10.745,
+      "lng": 106.965,
+      "skills": [
+        "Dọn phòng",
+        "Quản lý đặt phòng",
+        "Nghiệp vụ lễ tân",
+        "Xử lý khiếu nại"
+      ],
+      "prerequisites": [
+        "Giao tiếp"
+      ],
+      "certificates": [],
+      "cost": 1100000,
+      "weeks": 5,
+      "capacity": 26,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C23",
+      "title": "Điều hành tour và vé",
+      "provider": "Học viện Chân Mây",
+      "area": "Long Phước",
+      "lat": 10.745,
+      "lng": 106.965,
+      "skills": [
+        "Xây dựng lịch trình",
+        "Thuyết minh du lịch",
+        "Điều hành tour",
+        "Đặt vé"
+      ],
+      "prerequisites": [
+        "Giao tiếp"
+      ],
+      "certificates": [],
+      "cost": 1950000,
+      "weeks": 8,
+      "capacity": 28,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C24",
+      "title": "Bán hàng đa kênh",
+      "provider": "Trung tâm Lộc An",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.023,
+      "skills": [
+        "Bán hàng",
+        "Sử dụng máy POS",
+        "Thu ngân",
+        "Trưng bày hàng hóa",
+        "Quản lý đổi trả",
+        "Giao tiếp"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 900000,
+      "weeks": 4,
+      "capacity": 36,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C25",
+      "title": "Hỗ trợ công nghệ thông tin",
+      "provider": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "area": "Biên Hòa",
+      "lat": 10.966,
+      "lng": 106.878,
+      "skills": [
+        "Quản trị mạng",
+        "Cấu hình thiết bị mạng",
+        "Hỗ trợ kỹ thuật",
+        "Sửa chữa máy tính",
+        "Quản trị Linux"
+      ],
+      "prerequisites": [
+        "Tin học văn phòng"
+      ],
+      "certificates": [],
+      "cost": 2500000,
+      "weeks": 10,
+      "capacity": 25,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C26",
+      "title": "Phân tích dữ liệu với Python",
+      "provider": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "area": "Biên Hòa",
+      "lat": 10.966,
+      "lng": 106.878,
+      "skills": [
+        "SQL",
+        "Python",
+        "Phân tích dữ liệu",
+        "Trực quan hóa dữ liệu"
+      ],
+      "prerequisites": [
+        "Excel"
+      ],
+      "certificates": [],
+      "cost": 2900000,
+      "weeks": 12,
+      "capacity": 22,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C27",
+      "title": "Lập trình và kiểm thử web",
+      "provider": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "area": "Biên Hòa",
+      "lat": 10.966,
+      "lng": 106.878,
+      "skills": [
+        "Phát triển web",
+        "JavaScript",
+        "Kiểm thử phần mềm",
+        "Git",
+        "SQL"
+      ],
+      "prerequisites": [
+        "Tin học văn phòng"
+      ],
+      "certificates": [],
+      "cost": 3500000,
+      "weeks": 14,
+      "capacity": 25,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C28",
+      "title": "Giám sát an toàn thông tin",
+      "provider": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "area": "Biên Hòa",
+      "lat": 10.966,
+      "lng": 106.878,
+      "skills": [
+        "Giám sát an ninh mạng",
+        "Phân tích nhật ký",
+        "Ứng phó sự cố",
+        "Quản lý truy cập"
+      ],
+      "prerequisites": [
+        "Quản trị mạng",
+        "Quản trị Linux"
+      ],
+      "certificates": [],
+      "cost": 3100000,
+      "weeks": 12,
+      "capacity": 20,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C29",
+      "title": "Kiểm soát rủi ro số",
+      "provider": "Đại học Công nghệ Đồng Nai · thử nghiệm",
+      "area": "Biên Hòa",
+      "lat": 10.966,
+      "lng": 106.878,
+      "skills": [
+        "Bảo vệ dữ liệu",
+        "Quản lý truy cập",
+        "Nhận diện email giả mạo",
+        "Đánh giá rủi ro",
+        "Kiểm toán tuân thủ"
+      ],
+      "prerequisites": [
+        "Tin học văn phòng"
+      ],
+      "certificates": [],
+      "cost": 2100000,
+      "weeks": 7,
+      "capacity": 27,
+      "schedule": "Cuối tuần",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C30",
+      "title": "Thực hành bốc xếp và đóng gói",
+      "provider": "Trung tâm Lộc An",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.023,
+      "skills": [
+        "Đóng gói",
+        "Phân loại hàng hóa",
+        "Bốc xếp",
+        "Làm việc theo quy trình",
+        "An toàn lao động"
+      ],
+      "prerequisites": [],
+      "certificates": [],
+      "cost": 1100000,
+      "weeks": 4,
+      "capacity": 32,
+      "schedule": "Ban ngày",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    },
+    {
+      "id": "C31",
+      "title": "Kiểm soát kho chuyên sâu",
+      "provider": "Cao đẳng Hàng hóa",
+      "area": "Long Thành",
+      "lat": 10.792,
+      "lng": 106.951,
+      "skills": [
+        "Làm việc theo quy trình",
+        "Kiểm kê hàng hóa",
+        "Quản lý tồn kho",
+        "Quét mã vạch",
+        "Hệ thống WMS"
+      ],
+      "prerequisites": [
+        "Vận hành thiết bị",
+        "Quản lý vật tư",
+        "Kiểm soát chất lượng"
+      ],
+      "certificates": [
+        "Nghiệp vụ kho"
+      ],
+      "cost": 1600000,
+      "weeks": 6,
+      "capacity": 22,
+      "schedule": "Buổi tối",
+      "simulated": true,
+      "source": "AeroLink · Mô phỏng đào tạo"
+    }
+  ],
+  "skills": [
+    "Vận hành thiết bị",
+    "Quản lý vật tư",
+    "Kiểm soát chất lượng",
+    "Làm việc theo quy trình",
+    "Bảo quản hàng hóa",
+    "Kiểm kê hàng hóa",
+    "Quản lý tồn kho",
+    "Quét mã vạch",
+    "Hệ thống WMS",
+    "An toàn lao động",
+    "Đóng gói",
+    "Phân loại hàng hóa",
+    "Bốc xếp",
+    "Vận hành xe nâng",
+    "Kiểm soát nhiệt độ",
+    "Quản lý chuỗi lạnh",
+    "Chăm sóc cây xanh",
+    "Cắt tỉa cảnh quan",
+    "Bảo dưỡng thiết bị",
+    "Kiểm tra thiết bị",
+    "Điều phối giao hàng",
+    "Lập kế hoạch vận tải",
+    "Đọc vận đơn",
+    "Chứng từ xuất nhập khẩu",
+    "Nghiệp vụ hải quan",
+    "Theo dõi đơn hàng",
+    "Lập báo cáo",
+    "Excel",
+    "Tin học văn phòng",
+    "Giao tiếp",
+    "Chăm sóc khách hàng",
+    "Xử lý tình huống",
+    "Làm việc nhóm",
+    "Tiếng Anh giao tiếp",
+    "Tiếng Anh hàng không",
+    "Hỗ trợ hành khách",
+    "Làm thủ tục bay",
+    "Kiểm tra giấy tờ",
+    "Xử lý hành lý",
+    "An toàn sân đỗ",
+    "Vệ sinh công nghiệp",
+    "Khử khuẩn",
+    "Dẫn đỗ tàu bay",
+    "Vận hành băng chuyền",
+    "Đọc bản vẽ kỹ thuật",
+    "Điện cơ bản",
+    "Cơ khí cơ bản",
+    "Sử dụng dụng cụ đo",
+    "Chẩn đoán sự cố",
+    "Bảo trì điện",
+    "Kiểm tra kết cấu",
+    "Quản lý dụng cụ",
+    "Lái xe",
+    "An toàn giao thông",
+    "Lập tuyến đường",
+    "Sử dụng GPS",
+    "Giao nhận hàng",
+    "Ghi nhật ký hành trình",
+    "Phục vụ bàn",
+    "Vệ sinh an toàn thực phẩm",
+    "Pha chế",
+    "Sơ chế thực phẩm",
+    "Dọn phòng",
+    "Quản lý đặt phòng",
+    "Nghiệp vụ lễ tân",
+    "Xây dựng lịch trình",
+    "Thuyết minh du lịch",
+    "Điều hành tour",
+    "Đặt vé",
+    "Tư vấn dịch vụ",
+    "Bán hàng",
+    "Sử dụng máy POS",
+    "Thu ngân",
+    "Trưng bày hàng hóa",
+    "Quản lý đổi trả",
+    "Quản trị mạng",
+    "Cấu hình thiết bị mạng",
+    "Hỗ trợ kỹ thuật",
+    "Sửa chữa máy tính",
+    "Quản trị Linux",
+    "SQL",
+    "Python",
+    "Phân tích dữ liệu",
+    "Trực quan hóa dữ liệu",
+    "Phát triển web",
+    "JavaScript",
+    "Kiểm thử phần mềm",
+    "Git",
+    "Giám sát an ninh mạng",
+    "Phân tích nhật ký",
+    "Ứng phó sự cố",
+    "Bảo vệ dữ liệu",
+    "Quản lý truy cập",
+    "Nhận diện email giả mạo",
+    "Đánh giá rủi ro",
+    "Kiểm toán tuân thủ",
+    "Quản lý thời gian",
+    "Sơ cứu",
+    "Xử lý khiếu nại",
+    "Phòng cháy chữa cháy"
+  ],
+  "aliases": {
+    "Vận hành thiết bị": [
+      "Vận hành máy móc",
+      "Điều khiển máy",
+      "Sử dụng máy nông nghiệp",
+      "Machine operation"
+    ],
+    "Quản lý vật tư": [
+      "Quản lí vật tư",
+      "Theo dõi vật tư",
+      "Quản lý nguyên vật liệu",
+      "Quản kho vật tư"
+    ],
+    "Kiểm soát chất lượng": [
+      "Kiểm tra chất lượng",
+      "QC",
+      "Quality control"
+    ],
+    "Làm việc theo quy trình": [
+      "Tuân thủ quy trình",
+      "SOP",
+      "Làm theo quy trình"
+    ],
+    "Bảo quản hàng hóa": [
+      "Bảo quản nông sản",
+      "Lưu trữ hàng hóa",
+      "Bảo quản thực phẩm"
+    ],
+    "Kiểm kê hàng hóa": [
+      "Kiểm kê",
+      "Đếm hàng",
+      "Kiểm kho",
+      "Kiểm đếm hàng hóa"
+    ],
+    "Quản lý tồn kho": [
+      "Quản lí tồn kho",
+      "Theo dõi tồn kho",
+      "Inventory management"
+    ],
+    "Quét mã vạch": [
+      "Đọc mã vạch",
+      "Barcode scanning"
+    ],
+    "Hệ thống WMS": [
+      "WMS",
+      "Phần mềm quản lý kho"
+    ],
+    "An toàn lao động": [
+      "An toàn vệ sinh lao động",
+      "ATVSLĐ",
+      "Occupational safety"
+    ],
+    "Đóng gói": [
+      "Đóng kiện",
+      "Đóng thùng",
+      "Packaging"
+    ],
+    "Phân loại hàng hóa": [
+      "Phân loại hàng",
+      "Phân loại nông sản"
+    ],
+    "Bốc xếp": [
+      "Xếp dỡ",
+      "Bốc dỡ"
+    ],
+    "Vận hành xe nâng": [
+      "Lái xe nâng",
+      "Forklift"
+    ],
+    "Kiểm soát nhiệt độ": [
+      "Giám sát nhiệt độ"
+    ],
+    "Quản lý chuỗi lạnh": [
+      "Kho lạnh",
+      "Cold chain"
+    ],
+    "Chăm sóc cây xanh": [
+      "Tưới cây",
+      "Trồng cây",
+      "Làm vườn",
+      "Trồng trọt"
+    ],
+    "Cắt tỉa cảnh quan": [
+      "Cắt cỏ",
+      "Tỉa cây"
+    ],
+    "Bảo dưỡng thiết bị": [
+      "Bảo trì máy",
+      "Bảo dưỡng máy móc",
+      "Bảo trì thiết bị"
+    ],
+    "Kiểm tra thiết bị": [
+      "Kiểm tra máy móc"
+    ],
+    "Điều phối giao hàng": [
+      "Điều phối đơn hàng",
+      "Điều phối giao nhận"
+    ],
+    "Lập kế hoạch vận tải": [
+      "Điều phối vận tải"
+    ],
+    "Đọc vận đơn": [
+      "Vận đơn",
+      "Air waybill"
+    ],
+    "Chứng từ xuất nhập khẩu": [
+      "Chứng từ logistics",
+      "Chứng từ hải quan"
+    ],
+    "Nghiệp vụ hải quan": [
+      "Khai báo hải quan"
+    ],
+    "Theo dõi đơn hàng": [
+      "Tra cứu đơn hàng",
+      "Tracking"
+    ],
+    "Lập báo cáo": [
+      "Viết báo cáo",
+      "Báo cáo số liệu"
+    ],
+    "Excel": [
+      "Microsoft Excel",
+      "Bảng tính",
+      "MS Excel"
+    ],
+    "Tin học văn phòng": [
+      "Microsoft Office",
+      "Tin học cơ bản",
+      "MS Office"
+    ],
+    "Giao tiếp": [
+      "Kỹ năng giao tiếp",
+      "Communication"
+    ],
+    "Chăm sóc khách hàng": [
+      "CSKH",
+      "Customer service",
+      "Hỗ trợ khách hàng"
+    ],
+    "Xử lý tình huống": [
+      "Giải quyết vấn đề"
+    ],
+    "Làm việc nhóm": [
+      "Phối hợp nhóm",
+      "Teamwork",
+      "Làm theo nhóm"
+    ],
+    "Tiếng Anh giao tiếp": [
+      "Tiếng Anh",
+      "Anh văn",
+      "English"
+    ],
+    "Tiếng Anh hàng không": [
+      "Aviation English"
+    ],
+    "Hỗ trợ hành khách": [
+      "Hướng dẫn hành khách"
+    ],
+    "Làm thủ tục bay": [
+      "Check-in chuyến bay",
+      "Check in sân bay"
+    ],
+    "Kiểm tra giấy tờ": [
+      "Đối chiếu giấy tờ"
+    ],
+    "Xử lý hành lý": [
+      "Phân loại hành lý"
+    ],
+    "An toàn sân đỗ": [
+      "An toàn sân bay"
+    ],
+    "Vệ sinh công nghiệp": [
+      "Vệ sinh nhà xưởng"
+    ],
+    "Khử khuẩn": [
+      "Khử trùng"
+    ],
+    "Dẫn đỗ tàu bay": [
+      "Marshalling"
+    ],
+    "Vận hành băng chuyền": [
+      "Điều khiển băng tải"
+    ],
+    "Đọc bản vẽ kỹ thuật": [
+      "Đọc bản vẽ"
+    ],
+    "Điện cơ bản": [
+      "Kỹ thuật điện",
+      "Điện dân dụng"
+    ],
+    "Cơ khí cơ bản": [
+      "Cơ khí"
+    ],
+    "Sử dụng dụng cụ đo": [
+      "Đo kiểm"
+    ],
+    "Chẩn đoán sự cố": [
+      "Xác định lỗi"
+    ],
+    "Bảo trì điện": [
+      "Sửa chữa điện"
+    ],
+    "Kiểm tra kết cấu": [
+      "Đánh giá kết cấu"
+    ],
+    "Quản lý dụng cụ": [
+      "Kiểm đếm dụng cụ"
+    ],
+    "Lái xe": [
+      "Điều khiển ô tô",
+      "Tài xế"
+    ],
+    "An toàn giao thông": [
+      "Luật giao thông"
+    ],
+    "Lập tuyến đường": [
+      "Chọn tuyến đường",
+      "Route planning"
+    ],
+    "Sử dụng GPS": [
+      "Định vị GPS",
+      "GPS"
+    ],
+    "Giao nhận hàng": [
+      "Giao hàng",
+      "Giao nhận",
+      "Shipper"
+    ],
+    "Ghi nhật ký hành trình": [
+      "Sổ hành trình"
+    ],
+    "Phục vụ bàn": [
+      "Phục vụ nhà hàng"
+    ],
+    "Vệ sinh an toàn thực phẩm": [
+      "An toàn thực phẩm",
+      "VSATTP"
+    ],
+    "Pha chế": [
+      "Barista"
+    ],
+    "Sơ chế thực phẩm": [
+      "Phụ bếp"
+    ],
+    "Dọn phòng": [
+      "Buồng phòng",
+      "Housekeeping"
+    ],
+    "Quản lý đặt phòng": [
+      "Đặt phòng",
+      "Booking"
+    ],
+    "Nghiệp vụ lễ tân": [
+      "Lễ tân",
+      "Receptionist"
+    ],
+    "Xây dựng lịch trình": [
+      "Lập lịch tour"
+    ],
+    "Thuyết minh du lịch": [
+      "Hướng dẫn du lịch"
+    ],
+    "Điều hành tour": [
+      "Quản lý tour"
+    ],
+    "Đặt vé": [
+      "Bán vé máy bay"
+    ],
+    "Tư vấn dịch vụ": [
+      "Tư vấn khách hàng"
+    ],
+    "Bán hàng": [
+      "Sales",
+      "Kinh doanh bán lẻ"
+    ],
+    "Sử dụng máy POS": [
+      "POS",
+      "Máy tính tiền"
+    ],
+    "Thu ngân": [
+      "Thu tiền"
+    ],
+    "Trưng bày hàng hóa": [
+      "Sắp xếp quầy kệ"
+    ],
+    "Quản lý đổi trả": [
+      "Đổi trả"
+    ],
+    "Quản trị mạng": [
+      "Mạng máy tính",
+      "Network administration"
+    ],
+    "Cấu hình thiết bị mạng": [
+      "Cấu hình router"
+    ],
+    "Hỗ trợ kỹ thuật": [
+      "IT helpdesk",
+      "IT support"
+    ],
+    "Sửa chữa máy tính": [
+      "Sửa máy tính"
+    ],
+    "Quản trị Linux": [
+      "Linux"
+    ],
+    "SQL": [
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "Python": [
+      "Lập trình Python"
+    ],
+    "Phân tích dữ liệu": [
+      "Data analysis",
+      "Phân tích số liệu"
+    ],
+    "Trực quan hóa dữ liệu": [
+      "Power BI",
+      "Data visualization"
+    ],
+    "Phát triển web": [
+      "Lập trình web",
+      "Web development"
+    ],
+    "JavaScript": [
+      "TypeScript",
+      "React"
+    ],
+    "Kiểm thử phần mềm": [
+      "Software testing",
+      "Kiểm thử ứng dụng"
+    ],
+    "Git": [
+      "GitHub"
+    ],
+    "Giám sát an ninh mạng": [
+      "SOC",
+      "Giám sát an toàn thông tin"
+    ],
+    "Phân tích nhật ký": [
+      "Phân tích log",
+      "Log analysis"
+    ],
+    "Ứng phó sự cố": [
+      "Incident response"
+    ],
+    "Bảo vệ dữ liệu": [
+      "Bảo mật dữ liệu",
+      "Data protection"
+    ],
+    "Quản lý truy cập": [
+      "IAM",
+      "Phân quyền"
+    ],
+    "Nhận diện email giả mạo": [
+      "Phishing",
+      "Nhận biết lừa đảo"
+    ],
+    "Đánh giá rủi ro": [
+      "Quản trị rủi ro"
+    ],
+    "Kiểm toán tuân thủ": [
+      "Kiểm tra tuân thủ"
+    ],
+    "Quản lý thời gian": [
+      "Sắp xếp thời gian"
+    ],
+    "Sơ cứu": [
+      "Sơ cấp cứu"
+    ],
+    "Xử lý khiếu nại": [
+      "Giải quyết khiếu nại"
+    ],
+    "Phòng cháy chữa cháy": [
+      "PCCC"
+    ]
+  },
+  "certificates": [
+    "Nghiệp vụ kho",
+    "An toàn thiết bị",
+    "Vận hành xe nâng",
+    "Đào tạo an toàn sân đỗ",
+    "Kiến thức an toàn thực phẩm",
+    "Giấy phép lái xe phù hợp",
+    "Thẻ hướng dẫn viên phù hợp"
+  ],
+  "simulated": true,
+  "jobs": [
+    {
+      "id": "J01",
+      "title": "Nhân viên kho vận",
+      "sector": "Kho vận",
+      "company": "Kho vận Cánh Đông",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.04,
+      "salary": 9500000,
+      "education": "THPT",
+      "required": [
+        "Quản lý vật tư",
+        "Làm việc theo quy trình",
+        "Kiểm kê hàng hóa",
+        "Quản lý tồn kho"
+      ],
+      "preferred": [
+        "Vận hành thiết bị",
+        "Bảo quản hàng hóa",
+        "Quét mã vạch",
+        "Hệ thống WMS"
+      ],
+      "certificates": [
+        "Nghiệp vụ kho"
+      ],
+      "demand": 68,
+      "deadline": "2027-02-20",
+      "source": "AeroLink · Tin mô phỏng J01",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J02",
+      "title": "Nhân viên vận hành thiết bị",
+      "sector": "Kỹ thuật hàng không",
+      "company": "Cơ điện Tầng Mây",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.80711,
+      "lng": 107.02465,
+      "salary": 11000000,
+      "education": "THPT",
+      "required": [
+        "Vận hành thiết bị",
+        "Làm việc theo quy trình",
+        "An toàn lao động",
+        "Kiểm tra thiết bị"
+      ],
+      "preferred": [
+        "Quản lý vật tư",
+        "Bảo dưỡng thiết bị"
+      ],
+      "certificates": [
+        "An toàn thiết bị"
+      ],
+      "demand": 40,
+      "deadline": "2027-03-20",
+      "source": "AeroLink · Tin mô phỏng J02",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J03",
+      "title": "Nhân viên chăm sóc cảnh quan",
+      "sector": "Thương mại và dịch vụ",
+      "company": "Mảng Xanh Việt",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.78705,
+      "lng": 107.00805,
+      "salary": 8500000,
+      "education": "THCS",
+      "required": [
+        "Vận hành thiết bị",
+        "Chăm sóc cây xanh",
+        "Cắt tỉa cảnh quan"
+      ],
+      "preferred": [
+        "Làm việc theo quy trình",
+        "An toàn lao động",
+        "Bảo dưỡng thiết bị"
+      ],
+      "certificates": [],
+      "demand": 27,
+      "deadline": "2027-04-20",
+      "source": "AeroLink · Tin mô phỏng J03",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J04",
+      "title": "Nhân viên bảo quản hàng hóa",
+      "sector": "Kho vận",
+      "company": "Kho vận Cánh Đông",
+      "area": "Long Phước",
+      "lat": 10.76252,
+      "lng": 106.96505,
+      "salary": 9000000,
+      "education": "THPT",
+      "required": [
+        "Kiểm soát chất lượng",
+        "Làm việc theo quy trình",
+        "Bảo quản hàng hóa",
+        "Kiểm soát nhiệt độ"
+      ],
+      "preferred": [
+        "Quản lý vật tư",
+        "Quản lý chuỗi lạnh"
+      ],
+      "certificates": [],
+      "demand": 34,
+      "deadline": "2027-05-20",
+      "source": "AeroLink · Tin mô phỏng J04",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J05",
+      "title": "Nhân viên dịch vụ hậu cần",
+      "sector": "Logistics",
+      "company": "Giao nhận Hừng Đông",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.79691,
+      "lng": 107.03979,
+      "salary": 10000000,
+      "education": "THPT",
+      "required": [
+        "Quản lý vật tư",
+        "Làm việc theo quy trình",
+        "Theo dõi đơn hàng",
+        "Giao nhận hàng"
+      ],
+      "preferred": [
+        "Vận hành thiết bị",
+        "Bảo quản hàng hóa",
+        "Làm việc nhóm"
+      ],
+      "certificates": [],
+      "demand": 45,
+      "deadline": "2027-06-20",
+      "source": "AeroLink · Tin mô phỏng J05",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J06",
+      "title": "Nhân viên xe nâng",
+      "sector": "Kho vận",
+      "company": "Kho vận Cánh Đông",
+      "area": "Nhơn Trạch",
+      "lat": 10.71556,
+      "lng": 106.90624,
+      "salary": 10500000,
+      "education": "THPT",
+      "required": [
+        "Vận hành thiết bị",
+        "An toàn lao động",
+        "Vận hành xe nâng"
+      ],
+      "preferred": [
+        "Quản lý vật tư",
+        "Bốc xếp"
+      ],
+      "certificates": [
+        "Vận hành xe nâng"
+      ],
+      "demand": 28,
+      "deadline": "2027-07-20",
+      "source": "AeroLink · Tin mô phỏng J06",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J07",
+      "title": "Nhân viên kiểm soát kho lạnh",
+      "sector": "Kho vận",
+      "company": "Kho vận Cánh Đông",
+      "area": "Nhơn Trạch",
+      "lat": 10.73359,
+      "lng": 106.88748,
+      "salary": 11000000,
+      "education": "Trung cấp",
+      "required": [
+        "Bảo quản hàng hóa",
+        "Kiểm kê hàng hóa",
+        "Kiểm soát nhiệt độ",
+        "Quản lý chuỗi lạnh"
+      ],
+      "preferred": [
+        "Kiểm soát chất lượng",
+        "Hệ thống WMS"
+      ],
+      "certificates": [],
+      "demand": 21,
+      "deadline": "2027-08-20",
+      "source": "AeroLink · Tin mô phỏng J07",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J08",
+      "title": "Nhân viên đóng gói",
+      "sector": "Kho vận",
+      "company": "Kho vận Cánh Đông",
+      "area": "An Phước",
+      "lat": 10.81535,
+      "lng": 106.97049,
+      "salary": 8000000,
+      "education": "THCS",
+      "required": [
+        "Làm việc theo quy trình",
+        "Đóng gói",
+        "Phân loại hàng hóa"
+      ],
+      "preferred": [
+        "Bảo quản hàng hóa",
+        "Quét mã vạch",
+        "Bốc xếp"
+      ],
+      "certificates": [],
+      "demand": 46,
+      "deadline": "2027-09-20",
+      "source": "AeroLink · Tin mô phỏng J08",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J09",
+      "title": "Điều phối viên logistics",
+      "sector": "Logistics",
+      "company": "Giao nhận Hừng Đông",
+      "area": "Long Thành",
+      "lat": 10.79312,
+      "lng": 106.95916,
+      "salary": 13000000,
+      "education": "Cao đẳng",
+      "required": [
+        "Điều phối giao hàng",
+        "Lập kế hoạch vận tải",
+        "Theo dõi đơn hàng",
+        "Excel"
+      ],
+      "preferred": [
+        "Lập báo cáo",
+        "Tiếng Anh giao tiếp"
+      ],
+      "certificates": [],
+      "demand": 39,
+      "deadline": "2027-10-20",
+      "source": "AeroLink · Tin mô phỏng J09",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J10",
+      "title": "Nhân viên chứng từ hàng hóa",
+      "sector": "Logistics",
+      "company": "Giao nhận Hừng Đông",
+      "area": "Long Phước",
+      "lat": 10.75758,
+      "lng": 106.97274,
+      "salary": 12000000,
+      "education": "Cao đẳng",
+      "required": [
+        "Đọc vận đơn",
+        "Chứng từ xuất nhập khẩu",
+        "Excel"
+      ],
+      "preferred": [
+        "Nghiệp vụ hải quan",
+        "Tiếng Anh giao tiếp"
+      ],
+      "certificates": [],
+      "demand": 31,
+      "deadline": "2027-02-20",
+      "source": "AeroLink · Tin mô phỏng J10",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J11",
+      "title": "Nhân viên khai báo hải quan",
+      "sector": "Logistics",
+      "company": "Giao nhận Hừng Đông",
+      "area": "Nhơn Trạch",
+      "lat": 10.71113,
+      "lng": 106.88831,
+      "salary": 14000000,
+      "education": "Cao đẳng",
+      "required": [
+        "Đọc vận đơn",
+        "Chứng từ xuất nhập khẩu",
+        "Nghiệp vụ hải quan",
+        "Kiểm tra giấy tờ"
+      ],
+      "preferred": [
+        "Excel",
+        "Tiếng Anh giao tiếp"
+      ],
+      "certificates": [],
+      "demand": 20,
+      "deadline": "2027-03-20",
+      "source": "AeroLink · Tin mô phỏng J11",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J12",
+      "title": "Nhân viên theo dõi đơn hàng",
+      "sector": "Logistics",
+      "company": "Giao nhận Hừng Đông",
+      "area": "An Phước",
+      "lat": 10.83745,
+      "lng": 106.96806,
+      "salary": 9500000,
+      "education": "THPT",
+      "required": [
+        "Theo dõi đơn hàng",
+        "Tin học văn phòng",
+        "Giao tiếp"
+      ],
+      "preferred": [
+        "Điều phối giao hàng",
+        "Chăm sóc khách hàng"
+      ],
+      "certificates": [],
+      "demand": 34,
+      "deadline": "2027-04-20",
+      "source": "AeroLink · Tin mô phỏng J12",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J13",
+      "title": "Nhân viên phục vụ hành khách",
+      "sector": "Dịch vụ mặt đất",
+      "company": "Khai thác Ánh Dương",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.79298,
+      "lng": 107.03812,
+      "salary": 11000000,
+      "education": "THPT",
+      "required": [
+        "Giao tiếp",
+        "Tiếng Anh giao tiếp",
+        "Hỗ trợ hành khách",
+        "Làm thủ tục bay"
+      ],
+      "preferred": [
+        "Chăm sóc khách hàng",
+        "Tiếng Anh hàng không",
+        "Xử lý khiếu nại"
+      ],
+      "certificates": [],
+      "demand": 74,
+      "deadline": "2027-05-20",
+      "source": "AeroLink · Tin mô phỏng J13",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J14",
+      "title": "Nhân viên hành lý",
+      "sector": "Dịch vụ mặt đất",
+      "company": "Khai thác Ánh Dương",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.79643,
+      "lng": 107.03209,
+      "salary": 9500000,
+      "education": "THPT",
+      "required": [
+        "Làm việc theo quy trình",
+        "Bốc xếp",
+        "Xử lý hành lý",
+        "An toàn sân đỗ"
+      ],
+      "preferred": [
+        "Làm việc nhóm",
+        "Vận hành băng chuyền"
+      ],
+      "certificates": [
+        "Đào tạo an toàn sân đỗ"
+      ],
+      "demand": 58,
+      "deadline": "2027-06-20",
+      "source": "AeroLink · Tin mô phỏng J14",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J15",
+      "title": "Nhân viên vệ sinh nhà ga",
+      "sector": "Dịch vụ mặt đất",
+      "company": "Khai thác Ánh Dương",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.80881,
+      "lng": 107.01054,
+      "salary": 8000000,
+      "education": "THCS",
+      "required": [
+        "Làm việc theo quy trình",
+        "Vệ sinh công nghiệp",
+        "Khử khuẩn"
+      ],
+      "preferred": [
+        "An toàn lao động",
+        "Làm việc nhóm"
+      ],
+      "certificates": [],
+      "demand": 37,
+      "deadline": "2027-07-20",
+      "source": "AeroLink · Tin mô phỏng J15",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J16",
+      "title": "Nhân viên phục vụ sân đỗ",
+      "sector": "Dịch vụ mặt đất",
+      "company": "Khai thác Ánh Dương",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.7871,
+      "lng": 107.01481,
+      "salary": 11000000,
+      "education": "THPT",
+      "required": [
+        "Làm việc theo quy trình",
+        "An toàn lao động",
+        "An toàn sân đỗ",
+        "Dẫn đỗ tàu bay"
+      ],
+      "preferred": [
+        "Làm việc nhóm",
+        "Tiếng Anh hàng không"
+      ],
+      "certificates": [
+        "Đào tạo an toàn sân đỗ"
+      ],
+      "demand": 33,
+      "deadline": "2027-08-20",
+      "source": "AeroLink · Tin mô phỏng J16",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J17",
+      "title": "Kỹ thuật viên bảo trì điện",
+      "sector": "Kỹ thuật hàng không",
+      "company": "Cơ điện Tầng Mây",
+      "area": "An Phước",
+      "lat": 10.83374,
+      "lng": 106.98771,
+      "salary": 14000000,
+      "education": "Trung cấp",
+      "required": [
+        "Đọc bản vẽ kỹ thuật",
+        "Điện cơ bản",
+        "Chẩn đoán sự cố",
+        "Bảo trì điện"
+      ],
+      "preferred": [
+        "An toàn lao động",
+        "Sử dụng dụng cụ đo"
+      ],
+      "certificates": [
+        "An toàn thiết bị"
+      ],
+      "demand": 25,
+      "deadline": "2027-09-20",
+      "source": "AeroLink · Tin mô phỏng J17",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J18",
+      "title": "Kỹ thuật viên cơ khí",
+      "sector": "Kỹ thuật hàng không",
+      "company": "Cơ điện Tầng Mây",
+      "area": "Phước Thái",
+      "lat": 10.69549,
+      "lng": 107.01823,
+      "salary": 13000000,
+      "education": "Trung cấp",
+      "required": [
+        "Đọc bản vẽ kỹ thuật",
+        "Cơ khí cơ bản",
+        "Sử dụng dụng cụ đo",
+        "Kiểm tra kết cấu"
+      ],
+      "preferred": [
+        "Bảo dưỡng thiết bị",
+        "Quản lý dụng cụ"
+      ],
+      "certificates": [],
+      "demand": 18,
+      "deadline": "2027-10-20",
+      "source": "AeroLink · Tin mô phỏng J18",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J19",
+      "title": "Kỹ thuật viên băng chuyền",
+      "sector": "Kỹ thuật hàng không",
+      "company": "Cơ điện Tầng Mây",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.79054,
+      "lng": 107.01212,
+      "salary": 12000000,
+      "education": "Trung cấp",
+      "required": [
+        "Vận hành thiết bị",
+        "Bảo dưỡng thiết bị",
+        "Vận hành băng chuyền",
+        "Điện cơ bản"
+      ],
+      "preferred": [
+        "Kiểm tra thiết bị",
+        "Chẩn đoán sự cố"
+      ],
+      "certificates": [
+        "An toàn thiết bị"
+      ],
+      "demand": 20,
+      "deadline": "2027-02-20",
+      "source": "AeroLink · Tin mô phỏng J19",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J20",
+      "title": "Thủ kho dụng cụ kỹ thuật",
+      "sector": "Kỹ thuật hàng không",
+      "company": "Cơ điện Tầng Mây",
+      "area": "An Phước",
+      "lat": 10.83799,
+      "lng": 106.9638,
+      "salary": 10500000,
+      "education": "Trung cấp",
+      "required": [
+        "Quản lý vật tư",
+        "Kiểm kê hàng hóa",
+        "An toàn lao động",
+        "Quản lý dụng cụ"
+      ],
+      "preferred": [
+        "Kiểm soát chất lượng",
+        "Hệ thống WMS"
+      ],
+      "certificates": [],
+      "demand": 16,
+      "deadline": "2027-03-20",
+      "source": "AeroLink · Tin mô phỏng J20",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J21",
+      "title": "Tài xế xe trung chuyển",
+      "sector": "Vận tải",
+      "company": "Vận tải Vành Khuyên",
+      "area": "Long Thành",
+      "lat": 10.77978,
+      "lng": 106.95496,
+      "salary": 11000000,
+      "education": "THPT",
+      "required": [
+        "Lái xe",
+        "An toàn giao thông",
+        "Sử dụng GPS",
+        "Ghi nhật ký hành trình"
+      ],
+      "preferred": [
+        "Giao tiếp",
+        "Lập tuyến đường"
+      ],
+      "certificates": [
+        "Giấy phép lái xe phù hợp"
+      ],
+      "demand": 36,
+      "deadline": "2027-04-20",
+      "source": "AeroLink · Tin mô phỏng J21",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J22",
+      "title": "Nhân viên giao nhận",
+      "sector": "Vận tải",
+      "company": "Vận tải Vành Khuyên",
+      "area": "Nhơn Trạch",
+      "lat": 10.72361,
+      "lng": 106.91509,
+      "salary": 9500000,
+      "education": "THCS",
+      "required": [
+        "An toàn giao thông",
+        "Sử dụng GPS",
+        "Giao nhận hàng"
+      ],
+      "preferred": [
+        "Theo dõi đơn hàng",
+        "Lập tuyến đường"
+      ],
+      "certificates": [],
+      "demand": 45,
+      "deadline": "2027-05-20",
+      "source": "AeroLink · Tin mô phỏng J22",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J23",
+      "title": "Điều phối viên vận tải",
+      "sector": "Vận tải",
+      "company": "Vận tải Vành Khuyên",
+      "area": "Phước Thái",
+      "lat": 10.70185,
+      "lng": 106.99802,
+      "salary": 12000000,
+      "education": "Trung cấp",
+      "required": [
+        "Lập kế hoạch vận tải",
+        "Excel",
+        "Lập tuyến đường",
+        "Sử dụng GPS"
+      ],
+      "preferred": [
+        "Xử lý tình huống",
+        "Quản lý thời gian"
+      ],
+      "certificates": [],
+      "demand": 25,
+      "deadline": "2027-06-20",
+      "source": "AeroLink · Tin mô phỏng J23",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J24",
+      "title": "Nhân viên phục vụ nhà hàng",
+      "sector": "Nhà hàng và khách sạn",
+      "company": "Lưu trú Nắng Nam",
+      "area": "Long Thành",
+      "lat": 10.77729,
+      "lng": 106.93109,
+      "salary": 8500000,
+      "education": "THCS",
+      "required": [
+        "Giao tiếp",
+        "Phục vụ bàn",
+        "Vệ sinh an toàn thực phẩm"
+      ],
+      "preferred": [
+        "Chăm sóc khách hàng",
+        "Tiếng Anh giao tiếp"
+      ],
+      "certificates": [
+        "Kiến thức an toàn thực phẩm"
+      ],
+      "demand": 37,
+      "deadline": "2027-07-20",
+      "source": "AeroLink · Tin mô phỏng J24",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J25",
+      "title": "Nhân viên pha chế",
+      "sector": "Nhà hàng và khách sạn",
+      "company": "Lưu trú Nắng Nam",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.80942,
+      "lng": 107.03292,
+      "salary": 9000000,
+      "education": "THPT",
+      "required": [
+        "Giao tiếp",
+        "Vệ sinh an toàn thực phẩm",
+        "Pha chế"
+      ],
+      "preferred": [
+        "Chăm sóc khách hàng",
+        "Sơ chế thực phẩm"
+      ],
+      "certificates": [
+        "Kiến thức an toàn thực phẩm"
+      ],
+      "demand": 32,
+      "deadline": "2027-08-20",
+      "source": "AeroLink · Tin mô phỏng J25",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J26",
+      "title": "Nhân viên buồng phòng",
+      "sector": "Nhà hàng và khách sạn",
+      "company": "Lưu trú Nắng Nam",
+      "area": "Long Phước",
+      "lat": 10.74934,
+      "lng": 106.98063,
+      "salary": 8000000,
+      "education": "THCS",
+      "required": [
+        "Làm việc theo quy trình",
+        "Khử khuẩn",
+        "Dọn phòng"
+      ],
+      "preferred": [
+        "Giao tiếp",
+        "Quản lý thời gian"
+      ],
+      "certificates": [],
+      "demand": 31,
+      "deadline": "2027-09-20",
+      "source": "AeroLink · Tin mô phỏng J26",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J27",
+      "title": "Nhân viên lễ tân",
+      "sector": "Nhà hàng và khách sạn",
+      "company": "Lưu trú Nắng Nam",
+      "area": "Long Thành",
+      "lat": 10.78398,
+      "lng": 106.93619,
+      "salary": 10000000,
+      "education": "THPT",
+      "required": [
+        "Giao tiếp",
+        "Tiếng Anh giao tiếp",
+        "Quản lý đặt phòng",
+        "Nghiệp vụ lễ tân"
+      ],
+      "preferred": [
+        "Chăm sóc khách hàng",
+        "Xử lý khiếu nại"
+      ],
+      "certificates": [],
+      "demand": 22,
+      "deadline": "2027-10-20",
+      "source": "AeroLink · Tin mô phỏng J27",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J28",
+      "title": "Điều hành viên du lịch",
+      "sector": "Du lịch",
+      "company": "Lữ hành Bình Minh",
+      "area": "Long Thành",
+      "lat": 10.80007,
+      "lng": 106.92973,
+      "salary": 12000000,
+      "education": "Cao đẳng",
+      "required": [
+        "Giao tiếp",
+        "Xây dựng lịch trình",
+        "Điều hành tour"
+      ],
+      "preferred": [
+        "Tiếng Anh giao tiếp",
+        "Đặt vé"
+      ],
+      "certificates": [],
+      "demand": 19,
+      "deadline": "2027-02-20",
+      "source": "AeroLink · Tin mô phỏng J28",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J29",
+      "title": "Hướng dẫn viên du lịch",
+      "sector": "Du lịch",
+      "company": "Lữ hành Bình Minh",
+      "area": "Biên Hòa",
+      "lat": 10.9387,
+      "lng": 106.86765,
+      "salary": 13000000,
+      "education": "Cao đẳng",
+      "required": [
+        "Giao tiếp",
+        "Tiếng Anh giao tiếp",
+        "Thuyết minh du lịch"
+      ],
+      "preferred": [
+        "Xử lý tình huống",
+        "Xây dựng lịch trình"
+      ],
+      "certificates": [
+        "Thẻ hướng dẫn viên phù hợp"
+      ],
+      "demand": 20,
+      "deadline": "2027-03-20",
+      "source": "AeroLink · Tin mô phỏng J29",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J30",
+      "title": "Tư vấn viên vé máy bay",
+      "sector": "Du lịch",
+      "company": "Lữ hành Bình Minh",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.80459,
+      "lng": 107.03881,
+      "salary": 11000000,
+      "education": "THPT",
+      "required": [
+        "Tin học văn phòng",
+        "Giao tiếp",
+        "Đặt vé",
+        "Tư vấn dịch vụ"
+      ],
+      "preferred": [
+        "Tiếng Anh giao tiếp",
+        "Xử lý khiếu nại"
+      ],
+      "certificates": [],
+      "demand": 24,
+      "deadline": "2027-04-20",
+      "source": "AeroLink · Tin mô phỏng J30",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J31",
+      "title": "Nhân viên thu ngân",
+      "sector": "Thương mại và dịch vụ",
+      "company": "Thương mại An Nhiên",
+      "area": "Long Thành",
+      "lat": 10.79205,
+      "lng": 106.93856,
+      "salary": 8500000,
+      "education": "THPT",
+      "required": [
+        "Giao tiếp",
+        "Sử dụng máy POS",
+        "Thu ngân"
+      ],
+      "preferred": [
+        "Tin học văn phòng",
+        "Xử lý khiếu nại"
+      ],
+      "certificates": [],
+      "demand": 27,
+      "deadline": "2027-05-20",
+      "source": "AeroLink · Tin mô phỏng J31",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J32",
+      "title": "Nhân viên bán lẻ",
+      "sector": "Thương mại và dịch vụ",
+      "company": "Thương mại An Nhiên",
+      "area": "An Phước",
+      "lat": 10.81591,
+      "lng": 106.95974,
+      "salary": 9000000,
+      "education": "THPT",
+      "required": [
+        "Giao tiếp",
+        "Bán hàng",
+        "Trưng bày hàng hóa"
+      ],
+      "preferred": [
+        "Sử dụng máy POS",
+        "Quản lý đổi trả"
+      ],
+      "certificates": [],
+      "demand": 29,
+      "deadline": "2027-06-20",
+      "source": "AeroLink · Tin mô phỏng J32",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J33",
+      "title": "Chuyên viên chăm sóc khách hàng",
+      "sector": "Thương mại và dịch vụ",
+      "company": "Thương mại An Nhiên",
+      "area": "Long Thành",
+      "lat": 10.80083,
+      "lng": 106.9482,
+      "salary": 10000000,
+      "education": "Trung cấp",
+      "required": [
+        "Giao tiếp",
+        "Chăm sóc khách hàng",
+        "Xử lý tình huống",
+        "Xử lý khiếu nại"
+      ],
+      "preferred": [
+        "Tin học văn phòng",
+        "Tiếng Anh giao tiếp"
+      ],
+      "certificates": [],
+      "demand": 34,
+      "deadline": "2027-07-20",
+      "source": "AeroLink · Tin mô phỏng J33",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J34",
+      "title": "Kỹ thuật viên hỗ trợ CNTT",
+      "sector": "Công nghệ thông tin",
+      "company": "Hệ thống Dữ liệu Sao Mai",
+      "area": "Biên Hòa",
+      "lat": 10.94264,
+      "lng": 106.8766,
+      "salary": 12000000,
+      "education": "Cao đẳng",
+      "required": [
+        "Quản trị mạng",
+        "Hỗ trợ kỹ thuật",
+        "Sửa chữa máy tính"
+      ],
+      "preferred": [
+        "Giao tiếp",
+        "Quản trị Linux"
+      ],
+      "certificates": [],
+      "demand": 18,
+      "deadline": "2027-08-20",
+      "source": "AeroLink · Tin mô phỏng J34",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J35",
+      "title": "Chuyên viên phân tích dữ liệu",
+      "sector": "Công nghệ thông tin",
+      "company": "Hệ thống Dữ liệu Sao Mai",
+      "area": "Long Thành",
+      "lat": 10.78802,
+      "lng": 106.94108,
+      "salary": 17000000,
+      "education": "Đại học",
+      "required": [
+        "Excel",
+        "SQL",
+        "Python",
+        "Phân tích dữ liệu"
+      ],
+      "preferred": [
+        "Lập báo cáo",
+        "Trực quan hóa dữ liệu"
+      ],
+      "certificates": [],
+      "demand": 12,
+      "deadline": "2027-09-20",
+      "source": "AeroLink · Tin mô phỏng J35",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J36",
+      "title": "Lập trình viên web",
+      "sector": "Công nghệ thông tin",
+      "company": "Hệ thống Dữ liệu Sao Mai",
+      "area": "Biên Hòa",
+      "lat": 10.9588,
+      "lng": 106.84516,
+      "salary": 16000000,
+      "education": "Cao đẳng",
+      "required": [
+        "Phát triển web",
+        "JavaScript",
+        "Git"
+      ],
+      "preferred": [
+        "SQL",
+        "Kiểm thử phần mềm"
+      ],
+      "certificates": [],
+      "demand": 15,
+      "deadline": "2027-10-20",
+      "source": "AeroLink · Tin mô phỏng J36",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J37",
+      "title": "Kỹ sư quản trị hệ thống",
+      "sector": "Công nghệ thông tin",
+      "company": "Hệ thống Dữ liệu Sao Mai",
+      "area": "An Phước",
+      "lat": 10.814,
+      "lng": 106.97663,
+      "salary": 16000000,
+      "education": "Đại học",
+      "required": [
+        "Quản trị mạng",
+        "Cấu hình thiết bị mạng",
+        "Quản trị Linux"
+      ],
+      "preferred": [
+        "Giám sát an ninh mạng",
+        "Quản lý truy cập"
+      ],
+      "certificates": [],
+      "demand": 12,
+      "deadline": "2027-02-20",
+      "source": "AeroLink · Tin mô phỏng J37",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J38",
+      "title": "Chuyên viên giám sát an ninh mạng",
+      "sector": "An toàn thông tin",
+      "company": "An ninh số Lạc Việt",
+      "area": "Biên Hòa",
+      "lat": 10.9589,
+      "lng": 106.87697,
+      "salary": 18000000,
+      "education": "Đại học",
+      "required": [
+        "Quản trị mạng",
+        "Quản trị Linux",
+        "Giám sát an ninh mạng",
+        "Phân tích nhật ký"
+      ],
+      "preferred": [
+        "Ứng phó sự cố",
+        "Quản lý truy cập"
+      ],
+      "certificates": [],
+      "demand": 10,
+      "deadline": "2027-03-20",
+      "source": "AeroLink · Tin mô phỏng J38",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J39",
+      "title": "Chuyên viên bảo vệ dữ liệu",
+      "sector": "An toàn thông tin",
+      "company": "An ninh số Lạc Việt",
+      "area": "Long Thành",
+      "lat": 10.78788,
+      "lng": 106.94367,
+      "salary": 17000000,
+      "education": "Đại học",
+      "required": [
+        "Bảo vệ dữ liệu",
+        "Quản lý truy cập",
+        "Đánh giá rủi ro"
+      ],
+      "preferred": [
+        "Nhận diện email giả mạo",
+        "Kiểm toán tuân thủ"
+      ],
+      "certificates": [],
+      "demand": 8,
+      "deadline": "2027-04-20",
+      "source": "AeroLink · Tin mô phỏng J39",
+      "verified": false,
+      "simulated": true
+    },
+    {
+      "id": "J40",
+      "title": "Chuyên viên ứng phó sự cố",
+      "sector": "An toàn thông tin",
+      "company": "An ninh số Lạc Việt",
+      "area": "Biên Hòa",
+      "lat": 10.94276,
+      "lng": 106.845,
+      "salary": 19000000,
+      "education": "Đại học",
+      "required": [
+        "Quản trị Linux",
+        "Phân tích nhật ký",
+        "Ứng phó sự cố",
+        "Bảo vệ dữ liệu"
+      ],
+      "preferred": [
+        "Quản trị mạng",
+        "Đánh giá rủi ro"
+      ],
+      "certificates": [],
+      "demand": 9,
+      "deadline": "2027-05-20",
+      "source": "AeroLink · Tin mô phỏng J40",
+      "verified": false,
+      "simulated": true
+    }
+  ]
+}

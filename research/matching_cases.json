@@ -1,0 +1,252 @@
+[
+  {
+    "id": "ICT01",
+    "profile": {
+      "occupation": "Sinh viên hệ thống thông tin",
+      "skills": [
+        "SQL",
+        "Python",
+        "Phân tích dữ liệu",
+        "Excel"
+      ],
+      "interests": "Công nghệ thông tin"
+    },
+    "expected": [
+      "J35"
+    ]
+  },
+  {
+    "id": "ICT02",
+    "profile": {
+      "occupation": "Lập trình viên",
+      "skills": [
+        "Phát triển web",
+        "JavaScript",
+        "Git"
+      ],
+      "interests": "Công nghệ thông tin"
+    },
+    "expected": [
+      "J36"
+    ]
+  },
+  {
+    "id": "SEC01",
+    "profile": {
+      "occupation": "Vận hành hạ tầng",
+      "skills": [
+        "Linux",
+        "Phân tích nhật ký",
+        "Ứng phó sự cố"
+      ],
+      "interests": "An toàn thông tin"
+    },
+    "expected": [
+      "J38",
+      "J40"
+    ]
+  },
+  {
+    "id": "SEC02",
+    "profile": {
+      "occupation": "Kiểm soát tuân thủ",
+      "skills": [
+        "Quản lý truy cập",
+        "Bảo vệ dữ liệu",
+        "Đánh giá rủi ro"
+      ],
+      "interests": "An toàn thông tin"
+    },
+    "expected": [
+      "J39"
+    ]
+  },
+  {
+    "id": "LOG01",
+    "profile": {
+      "occupation": "Lao động nông nghiệp",
+      "skills": [
+        "Quản lý vật tư",
+        "Kiểm kê hàng hóa",
+        "Làm việc theo quy trình"
+      ],
+      "interests": "Kho vận"
+    },
+    "expected": [
+      "J01",
+      "J20"
+    ]
+  },
+  {
+    "id": "LOG02",
+    "profile": {
+      "occupation": "Cán bộ chứng từ",
+      "skills": [
+        "Vận đơn",
+        "Chứng từ hải quan",
+        "Excel",
+        "Đối chiếu giấy tờ"
+      ],
+      "interests": "Logistics"
+    },
+    "expected": [
+      "J10",
+      "J11"
+    ]
+  },
+  {
+    "id": "TRP01",
+    "profile": {
+      "occupation": "Người giao hàng",
+      "skills": [
+        "GPS",
+        "Giao nhận hàng",
+        "An toàn giao thông"
+      ],
+      "interests": "Vận tải"
+    },
+    "expected": [
+      "J22"
+    ]
+  },
+  {
+    "id": "MEC01",
+    "profile": {
+      "occupation": "Thợ điện",
+      "skills": [
+        "Đọc bản vẽ",
+        "Kỹ thuật điện",
+        "Sửa chữa điện"
+      ],
+      "interests": "Kỹ thuật hàng không"
+    },
+    "expected": [
+      "J17"
+    ]
+  },
+  {
+    "id": "SER01",
+    "profile": {
+      "occupation": "Phục vụ ở quán nước",
+      "skills": [
+        "Pha chế",
+        "Giao tiếp",
+        "An toàn thực phẩm"
+      ],
+      "interests": "Nhà hàng và khách sạn"
+    },
+    "expected": [
+      "J24",
+      "J25"
+    ]
+  },
+  {
+    "id": "SER02",
+    "profile": {
+      "occupation": "Bán hàng tạp hóa",
+      "skills": [
+        "POS",
+        "Thu ngân",
+        "Giao tiếp",
+        "Trưng bày hàng hóa"
+      ],
+      "interests": "Thương mại và dịch vụ"
+    },
+    "expected": [
+      "J31",
+      "J32"
+    ]
+  },
+  {
+    "id": "TOU01",
+    "profile": {
+      "occupation": "Tư vấn khách du lịch",
+      "skills": [
+        "Điều hành tour",
+        "Xây dựng lịch trình",
+        "Giao tiếp"
+      ],
+      "interests": "Du lịch"
+    },
+    "expected": [
+      "J28"
+    ]
+  },
+  {
+    "id": "AIR01",
+    "profile": {
+      "occupation": "Hỗ trợ khách ở nhà ga",
+      "skills": [
+        "Hỗ trợ hành khách",
+        "Tiếng Anh",
+        "Kiểm tra giấy tờ",
+        "Giao tiếp"
+      ],
+      "interests": "Dịch vụ mặt đất"
+    },
+    "expected": [
+      "J13"
+    ]
+  },
+  {
+    "id": "AIR02",
+    "profile": {
+      "occupation": "Công nhân bốc dỡ",
+      "skills": [
+        "Bốc xếp",
+        "Tuân thủ quy trình",
+        "Phân loại hành lý"
+      ],
+      "interests": "Dịch vụ mặt đất"
+    },
+    "expected": [
+      "J14"
+    ]
+  },
+  {
+    "id": "HOL01",
+    "profile": {
+      "occupation": "Chăm sóc hồ bơi và vườn rau",
+      "skills": [
+        "Trồng cây",
+        "Sử dụng máy nông nghiệp",
+        "Cắt cỏ"
+      ],
+      "interests": ""
+    },
+    "expected": [
+      "J03"
+    ]
+  },
+  {
+    "id": "COLD01",
+    "profile": {
+      "occupation": "Thu mua rau quả",
+      "skills": [
+        "Bảo quản nông sản",
+        "Kiểm soát nhiệt độ",
+        "Kiểm tra chất lượng"
+      ],
+      "interests": ""
+    },
+    "expected": [
+      "J04",
+      "J07"
+    ]
+  },
+  {
+    "id": "ALT01",
+    "profile": {
+      "occupation": "Công nhân may",
+      "skills": [
+        "SOP",
+        "Kiểm đếm hàng hóa"
+      ],
+      "interests": "Kho vận"
+    },
+    "expected": [
+      "J01",
+      "J08"
+    ]
+  }
+]

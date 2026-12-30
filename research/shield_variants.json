@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "expected": "mismatch",
+    "text": "AL-027. Lương thỏa thuận từ 9 đến 18 triệu đồng.",
+    "url": ""
+  },
+  {
+    "id": 2,
+    "expected": "mismatch",
+    "text": "Kho vận Cánh Việt tuyển nhân viên kho. Thu nhập từ mười lăm triệu mỗi tháng.",
+    "url": ""
+  },
+  {
+    "id": 3,
+    "expected": "mismatch",
+    "text": "AL-027 yêu cầu từ 18 tháng kinh nghiệm ở vị trí tương đương.",
+    "url": ""
+  },
+  {
+    "id": 4,
+    "expected": "mismatch",
+    "text": "Kho vận Cánh Việt, bắt buộc có bằng lái xe tải.",
+    "url": ""
+  },
+  {
+    "id": 5,
+    "expected": "mismatch",
+    "text": "AL-027. Hạn nhận hồ sơ đến hết 3 tháng 4 năm 2027.",
+    "url": ""
+  },
+  {
+    "id": 6,
+    "expected": "risk",
+    "text": "Để giữ suất, ứng viên nộp tiền ký quỹ 2.000.000 đồng.",
+    "url": ""
+  },
+  {
+    "id": 7,
+    "expected": "risk",
+    "text": "Ứng viên vui lòng đóng khoản bảo đảm 350 nghìn trước khi phỏng vấn.",
+    "url": ""
+  },
+  {
+    "id": 8,
+    "expected": "risk",
+    "text": "Vui lòng cung cấp mã OTP nhận qua điện thoại.",
+    "url": ""
+  },
+  {
+    "id": 9,
+    "expected": "risk",
+    "text": "Chuyển 250.000 đồng cho người phụ trách hồ sơ.",
+    "url": ""
+  },
+  {
+    "id": 10,
+    "expected": "risk",
+    "text": "Hãy mua bộ dụng cụ làm việc từ người môi giới để được xếp ca.",
+    "url": ""
+  },
+  {
+    "id": 11,
+    "expected": "unknown",
+    "text": "Kho vận Cánh Việt đang nhận hồ sơ. Mức lương tháng là chín triệu đồng.",
+    "url": ""
+  },
+  {
+    "id": 12,
+    "expected": "unknown",
+    "text": "AL-027. Thu nhập 9.000.000 đồng/tháng, đã gồm phụ cấp.",
+    "url": ""
+  },
+  {
+    "id": 13,
+    "expected": "unknown",
+    "text": "AL-027 không yêu cầu kinh nghiệm.",
+    "url": ""
+  },
+  {
+    "id": 14,
+    "expected": "unknown",
+    "text": "Tuyệt đối không nộp tiền ký quỹ cho người môi giới.",
+    "url": ""
+  },
+  {
+    "id": 15,
+    "expected": "unknown",
+    "text": "Chúng tôi không yêu cầu đóng khoản bảo đảm khi tham gia phỏng vấn.",
+    "url": ""
+  },
+  {
+    "id": 16,
+    "expected": "unknown",
+    "text": "Công ty đảm bảo trả lương đúng hạn qua tài khoản.",
+    "url": ""
+  },
+  {
+    "id": 17,
+    "expected": "unknown",
+    "text": "Chính sách bảo đảm quyền lợi và an toàn lao động.",
+    "url": ""
+  },
+  {
+    "id": 18,
+    "expected": "unknown",
+    "text": "Lương được chuyển khoản vào ngày cuối tháng.",
+    "url": ""
+  },
+  {
+    "id": 19,
+    "expected": "unknown",
+    "text": "Tuyển chuyên viên kiểm soát phí hồ sơ và quản lý chứng từ.",
+    "url": ""
+  },
+  {
+    "id": 20,
+    "expected": "unknown",
+    "text": "Tuyển nhân viên hỗ trợ khách hàng xác minh giao dịch.",
+    "url": ""
+  }
+]

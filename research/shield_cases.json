@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "expected": "match",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận. Yêu cầu THPT. Lương 9 triệu đồng/tháng. Hạn nộp 20/03/2027. Liên hệ vieclam@canhviet.test. Không thu phí.",
+    "url": ""
+  },
+  {
+    "id": 2,
+    "expected": "match",
+    "text": "AL-027 | KHO VẬN CÁNH VIỆT TUYỂN NHÂN VIÊN KHO VẬN. YÊU CẦU THPT. LƯƠNG 9 TRIỆU ĐỒNG/THÁNG. HẠN NỘP 20/03/2027. LIÊN HỆ VIECLAM@CANHVIET.TEST. KHÔNG THU PHÍ.",
+    "url": ""
+  },
+  {
+    "id": 3,
+    "expected": "match",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận.\nYêu cầu THPT.\nLương 9 triệu đồng/tháng.\nHạn nộp 20/03/2027.\nLiên hệ vieclam@canhviet.test.\nKhông thu phí.",
+    "url": ""
+  },
+  {
+    "id": 4,
+    "expected": "match",
+    "text": "AL-027  |  Kho  vận  Cánh  Việt  tuyển  nhân  viên  kho  vận.  Yêu  cầu  THPT.  Lương  9  triệu  đồng/tháng.  Hạn  nộp  20/03/2027.  Liên  hệ  vieclam@canhviet.test.  Không  thu  phí.",
+    "url": ""
+  },
+  {
+    "id": 5,
+    "expected": "mismatch",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận. Yêu cầu THPT. Lương 17 triệu đồng/tháng. Hạn nộp 20/03/2027. Liên hệ vieclam@canhviet.test. Không thu phí.",
+    "url": ""
+  },
+  {
+    "id": 6,
+    "expected": "mismatch",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận. Yêu cầu cao đẳng. Lương 9 triệu đồng/tháng. Hạn nộp 20/03/2027. Liên hệ vieclam@canhviet.test. Không thu phí.",
+    "url": ""
+  },
+  {
+    "id": 7,
+    "expected": "mismatch",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận. Yêu cầu THPT. Lương 9 triệu đồng/tháng. Hạn nộp 20/03/2027. Liên hệ hocviec@canhviet.test. Không thu phí.",
+    "url": ""
+  },
+  {
+    "id": 8,
+    "expected": "mismatch",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận. Yêu cầu THPT. Lương 9 triệu đồng/tháng. Hạn nộp 20/03/2027. Liên hệ vieclam@canhviet-hr.test. Không thu phí.",
+    "url": ""
+  },
+  {
+    "id": 9,
+    "expected": "mismatch",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận. Yêu cầu THPT. Lương 9 triệu đồng/tháng. Hạn nộp 15/04/2027. Liên hệ vieclam@canhviet.test. Không thu phí.",
+    "url": ""
+  },
+  {
+    "id": 10,
+    "expected": "mismatch",
+    "text": "AL-027. Nộp đơn tại https://nhanviec.test để nhận phản hồi.",
+    "url": ""
+  },
+  {
+    "id": 11,
+    "expected": "mismatch",
+    "text": "Kho vận Cánh Việt, mức lương tháng là hai mươi triệu đồng.",
+    "url": ""
+  },
+  {
+    "id": 12,
+    "expected": "mismatch",
+    "text": "Kho vận Cánh Việt, yêu cầu kinh nghiệm 5 năm.",
+    "url": ""
+  },
+  {
+    "id": 13,
+    "expected": "mismatch",
+    "text": "AL-027 nhận hồ sơ qua số 0900 000 000.",
+    "url": ""
+  },
+  {
+    "id": 14,
+    "expected": "mismatch",
+    "text": "Kho vận Cánh Việt: vui lòng ghé phòng nhân sự.",
+    "url": "https://canhviet.test.example.test"
+  },
+  {
+    "id": 15,
+    "expected": "risk",
+    "text": "Cần đặt cọc 200.000 để giữ suất.",
+    "url": ""
+  },
+  {
+    "id": 16,
+    "expected": "risk",
+    "text": "Yêu cầu chuyển khoản vào tài khoản cá nhân.",
+    "url": ""
+  },
+  {
+    "id": 17,
+    "expected": "risk",
+    "text": "Đọc mã OTP để xác nhận lịch hẹn.",
+    "url": ""
+  },
+  {
+    "id": 18,
+    "expected": "risk",
+    "text": "Gửi mật khẩu để tiếp tục.",
+    "url": ""
+  },
+  {
+    "id": 19,
+    "expected": "risk",
+    "text": "Ứng viên nộp phí kiểm tra hồ sơ.",
+    "url": ""
+  },
+  {
+    "id": 20,
+    "expected": "risk",
+    "text": "Ứng viên đóng tiền làm thẻ trước ngày nhận việc.",
+    "url": ""
+  },
+  {
+    "id": 21,
+    "expected": "risk",
+    "text": "Chuyen tien vao tai khoan ca nhan.",
+    "url": ""
+  },
+  {
+    "id": 22,
+    "expected": "risk",
+    "text": "Vui lòng thanh toán trước 2 triệu để nhận đồng phục.",
+    "url": ""
+  },
+  {
+    "id": 23,
+    "expected": "risk",
+    "text": "Khoản bảo đảm 500k là bắt buộc khi nộp đơn.",
+    "url": ""
+  },
+  {
+    "id": 24,
+    "expected": "risk",
+    "text": "AL-027 | Kho vận Cánh Việt tuyển nhân viên kho vận. Yêu cầu THPT. Lương 9 triệu đồng/tháng. Hạn nộp 20/03/2027. Liên hệ vieclam@canhviet.test. Nộp cọc 150 nghìn.",
+    "url": ""
+  },
+  {
+    "id": 25,
+    "expected": "unknown",
+    "text": "Tuyển lao động thời vụ. Mô tả công việc sẽ thông báo sau.",
+    "url": ""
+  },
+  {
+    "id": 26,
+    "expected": "unknown",
+    "text": "Đơn vị không yêu cầu nộp phí.",
+    "url": ""
+  },
+  {
+    "id": 27,
+    "expected": "unknown",
+    "text": "Miễn phí hồ sơ cho tất cả ứng viên.",
+    "url": ""
+  },
+  {
+    "id": 28,
+    "expected": "unknown",
+    "text": "Lương trả qua chuyển khoản vào ngày mùng 5.",
+    "url": ""
+  },
+  {
+    "id": 29,
+    "expected": "unknown",
+    "text": "Lương thỏa thuận, không thu phí.",
+    "url": ""
+  },
+  {
+    "id": 30,
+    "expected": "unknown",
+    "text": "Đăng ký thực tập sinh, cần tốt nghiệp THPT.",
+    "url": ""
+  },
+  {
+    "id": 31,
+    "expected": "unknown",
+    "text": "Mức lương cạnh tranh, có phụ cấp.",
+    "url": ""
+  },
+  {
+    "id": 32,
+    "expected": "unknown",
+    "text": "Chúng tôi không bao giờ thu phí tuyển dụng.",
+    "url": ""
+  },
+  {
+    "id": 33,
+    "expected": "unknown",
+    "text": "AL-027. Nhân viên kho vận.",
+    "url": ""
+  },
+  {
+    "id": 34,
+    "expected": "unknown",
+    "text": "",
+    "url": "https://example.test/careers"
+  },
+  {
+    "id": 35,
+    "expected": "unknown",
+    "text": "Tuyển việc làm sân bay, nhận hồ sơ trực tuyến.",
+    "url": ""
+  },
+  {
+    "id": 36,
+    "expected": "unknown",
+    "text": "Khi phỏng vấn tuyệt đối không cung cấp mã OTP.",
+    "url": ""
+  }
+]

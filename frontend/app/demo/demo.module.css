@@ -1,0 +1,191 @@
+.header {
+  background: var(--paper);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.showcase:global(.work) {
+  padding-block: 18px 40px;
+}
+.guide {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 14px;
+  gap: 10px;
+}
+.tabs button {
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.tabs b {
+  background: var(--soft);
+  color: var(--blue);
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.tabs button[aria-pressed="true"] {
+  background: #095dde;
+  color: white;
+  border-color: #095dde;
+}
+.banner {
+  margin-bottom: 16px;
+  border-radius: 14px;
+  padding: clamp(17px, 1.5vw, 25px) clamp(18px, 2vw, 32px);
+  background:
+    linear-gradient(90deg, #061d40 0%, #0e3564f2 46%, #1236631c 96%),
+    url(/terminal.webp) center 36% / cover;
+}
+.banner span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8eefe1;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.banner h1 {
+  font-size: clamp(1.4rem, 2.1vw, 2.1rem);
+  color: white;
+  margin: 5px 0;
+  max-width: 75%;
+}
+.banner p {
+  color: #e3f0ff;
+  max-width: min(65%, 55em);
+  font-size: 0.9rem;
+}
+.steps {
+  display: flex;
+  margin: 17px 0 21px;
+  align-items: center;
+  gap: 12px;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.steps li:not(:last-child) {
+  flex: 1;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background: var(--line);
+}
+.steps b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: inherit;
+}
+.steps [aria-current] {
+  color: var(--blue);
+}
+.steps [aria-current] b {
+  background: #095cdb;
+  border-color: #095cdb;
+  color: white;
+}
+.steps [data-past="true"] b {
+  color: var(--green);
+  background: var(--mint);
+}
+.steps li[data-past="true"]::after {
+  background: var(--green);
+}
+@media (max-width: 900px) {
+  .guide {
+    display: none;
+  }
+  .tabs button {
+    font-size: 0.85rem;
+    padding: 7px;
+    gap: 6px;
+  }
+  .steps {
+    gap: 5px;
+  }
+  .steps li {
+    gap: 5px;
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 760px) {
+  .tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .tabs button {
+    padding: 8px;
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+  .banner p,
+  .banner h1 {
+    max-width: 100%;
+  }
+  .banner {
+    background:
+      linear-gradient(100deg, #062044ee, #113869cf),
+      url(/terminal.webp) right center/cover;
+  }
+  .banner span {
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    margin: 14px 0;
+  }
+  .steps li {
+    text-align: center;
+    flex-direction: column;
+    font-size: 0.73rem;
+  }
+  .steps li::after {
+    display: none;
+  }
+  .showcase:global(.work) {
+    padding-top: 12px;
+  }
+  .header :global(.row) {
+    gap: 3px;
+  }
+  .header button {
+    font-size: 0.73rem;
+  }
+}
+@media print {
+  .steps,
+  .tabs,
+  .header,
+  .banner {
+    display: none;
+  }
+}

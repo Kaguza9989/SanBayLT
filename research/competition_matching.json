@@ -1,0 +1,2597 @@
+{
+  "synthetic": true,
+  "summary": {
+    "scope": "Tình huống giả lập, nhãn kỳ vọng do người xây dựng mã đặt trước. Chỉ kiểm tra chức năng.",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "seed": 2026,
+    "cases": 16,
+    "labeled": 16,
+    "repetitions": 3,
+    "k": 3,
+    "summary": {
+      "keyword": {
+        "ms": 0.07427,
+        "precision@3": 0.4375,
+        "recall@3": 0.9375,
+        "ndcg@3": 0.95164,
+        "misses": []
+      },
+      "tfidf": {
+        "ms": 0.69267,
+        "precision@3": 0.4375,
+        "recall@3": 0.9375,
+        "ndcg@3": 0.95164,
+        "misses": []
+      },
+      "semantic": {
+        "ms": 6.59361,
+        "precision@3": 0.4375,
+        "recall@3": 0.9375,
+        "ndcg@3": 0.90049,
+        "misses": []
+      },
+      "hybrid": {
+        "ms": 36.75269,
+        "precision@3": 0.45833,
+        "recall@3": 0.96875,
+        "ndcg@3": 0.97582,
+        "misses": []
+      }
+    }
+  },
+  "profile": {
+    "occupation": "Lao động nông nghiệp",
+    "education": "THPT",
+    "area": "Lộc An – Bình Sơn",
+    "salary": 8000000,
+    "budget": 3500000,
+    "availability": "Buổi tối",
+    "interests": "Kho vận",
+    "experience": "Tôi làm nông nghiệp 10 năm, có kinh nghiệm vận hành máy móc, quản lý vật tư và muốn tìm công việc ổn định gần sân bay Long Thành.",
+    "skills": [
+      "Quản lý vật tư",
+      "Vận hành thiết bị"
+    ]
+  },
+  "weights": {
+    "required": 0.38,
+    "preferred": 0.08,
+    "semantic": 0.2,
+    "transfer": 0.08,
+    "distance": 0.06,
+    "budget": 0.06,
+    "schedule": 0.04,
+    "interests": 0.06,
+    "salary": 0.04
+  },
+  "top3": [
+    {
+      "id": "J06",
+      "title": "Nhân viên xe nâng",
+      "sector": "Kho vận",
+      "company": "Kho vận Cánh Đông",
+      "area": "Nhơn Trạch",
+      "lat": 10.71556,
+      "lng": 106.90624,
+      "salary": 10500000,
+      "education": "THPT",
+      "required": [
+        "Vận hành thiết bị",
+        "An toàn lao động",
+        "Vận hành xe nâng"
+      ],
+      "preferred": [
+        "Quản lý vật tư",
+        "Bốc xếp"
+      ],
+      "certificates": [
+        "Vận hành xe nâng"
+      ],
+      "demand": 28,
+      "deadline": "2027-07-20",
+      "source": "AeroLink · Tin mô phỏng J06",
+      "verified": false,
+      "simulated": true,
+      "matched": [
+        "Vận hành thiết bị"
+      ],
+      "missing": [
+        "An toàn lao động",
+        "Vận hành xe nâng"
+      ],
+      "preferred_matched": [
+        "Quản lý vật tư"
+      ],
+      "missing_certificates": [
+        "Vận hành xe nâng"
+      ],
+      "education_met": true,
+      "score": 53.4,
+      "transfer_candidates": [],
+      "schedule_conflicts": [],
+      "reasons": [
+        "Kỹ năng bắt buộc đã khai báo gồm Vận hành thiết bị.",
+        "Có kỹ năng ưu tiên Quản lý vật tư.",
+        "Thuộc nhóm công việc bạn quan tâm.",
+        "Cần xác minh chứng chỉ Vận hành xe nâng."
+      ],
+      "distance": 15.9,
+      "commute_cost": 31005,
+      "plan": {
+        "mode": "cost",
+        "courses": [
+          {
+            "id": "C01",
+            "title": "An toàn và quy trình lao động",
+            "provider": "Trung tâm Lộc An",
+            "area": "Lộc An – Bình Sơn",
+            "lat": 10.799,
+            "lng": 107.023,
+            "skills": [
+              "Làm việc theo quy trình",
+              "An toàn lao động",
+              "Sơ cứu",
+              "Phòng cháy chữa cháy"
+            ],
+            "prerequisites": [],
+            "certificates": [],
+            "cost": 650000,
+            "weeks": 3,
+            "capacity": 40,
+            "schedule": "Buổi tối",
+            "simulated": true,
+            "source": "AeroLink · Mô phỏng đào tạo"
+          },
+          {
+            "id": "C07",
+            "title": "Vận hành xe nâng an toàn",
+            "provider": "Trường nghề Nam Hà",
+            "area": "Nhơn Trạch",
+            "lat": 10.711,
+            "lng": 106.89,
+            "skills": [
+              "Vận hành xe nâng",
+              "Bốc xếp"
+            ],
+            "prerequisites": [
+              "Vận hành thiết bị",
+              "An toàn lao động"
+            ],
+            "certificates": [
+              "Vận hành xe nâng"
+            ],
+            "cost": 1950000,
+            "weeks": 4,
+            "capacity": 16,
+            "schedule": "Buổi tối",
+            "simulated": true,
+            "source": "AeroLink · Mô phỏng đào tạo"
+          }
+        ],
+        "cost": 2600000,
+        "weeks": 7,
+        "feasible": true,
+        "uncovered": [],
+        "reused": [
+          "Vận hành thiết bị"
+        ],
+        "truncated": false
+      },
+      "components": {
+        "required": 0.33333,
+        "preferred": 0.5,
+        "semantic": 0.68896,
+        "transfer": 0.0,
+        "distance": 0.48544,
+        "budget": 1,
+        "schedule": 1.0,
+        "interests": 1.0,
+        "salary": 1
+      }
+    },
+    {
+      "id": "J01",
+      "title": "Nhân viên kho vận",
+      "sector": "Kho vận",
+      "company": "Kho vận Cánh Đông",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.799,
+      "lng": 107.04,
+      "salary": 9500000,
+      "education": "THPT",
+      "required": [
+        "Quản lý vật tư",
+        "Làm việc theo quy trình",
+        "Kiểm kê hàng hóa",
+        "Quản lý tồn kho"
+      ],
+      "preferred": [
+        "Vận hành thiết bị",
+        "Bảo quản hàng hóa",
+        "Quét mã vạch",
+        "Hệ thống WMS"
+      ],
+      "certificates": [
+        "Nghiệp vụ kho"
+      ],
+      "demand": 68,
+      "deadline": "2027-02-20",
+      "source": "AeroLink · Tin mô phỏng J01",
+      "verified": false,
+      "simulated": true,
+      "matched": [
+        "Quản lý vật tư"
+      ],
+      "missing": [
+        "Làm việc theo quy trình",
+        "Kiểm kê hàng hóa",
+        "Quản lý tồn kho"
+      ],
+      "preferred_matched": [
+        "Vận hành thiết bị"
+      ],
+      "missing_certificates": [
+        "Nghiệp vụ kho"
+      ],
+      "education_met": true,
+      "score": 53.2,
+      "transfer_candidates": [
+        "Bảo quản hàng hóa",
+        "Làm việc theo quy trình"
+      ],
+      "schedule_conflicts": [
+        "Nghiệp vụ kho cơ bản",
+        "Quản lý hàng hóa"
+      ],
+      "reasons": [
+        "Kỹ năng bắt buộc đã khai báo gồm Quản lý vật tư.",
+        "Có kỹ năng ưu tiên Vận hành thiết bị.",
+        "Có thể áp dụng Bảo quản hàng hóa, Làm việc theo quy trình nếu bạn xác nhận.",
+        "Thuộc nhóm công việc bạn quan tâm.",
+        "Cần xác minh chứng chỉ Nghiệp vụ kho.",
+        "Cần kiểm tra lại lịch học của Nghiệp vụ kho cơ bản, Quản lý hàng hóa."
+      ],
+      "distance": 1.7,
+      "commute_cost": 3315,
+      "plan": {
+        "mode": "cost",
+        "courses": [
+          {
+            "id": "C01",
+            "title": "An toàn và quy trình lao động",
+            "provider": "Trung tâm Lộc An",
+            "area": "Lộc An – Bình Sơn",
+            "lat": 10.799,
+            "lng": 107.023,
+            "skills": [
+              "Làm việc theo quy trình",
+              "An toàn lao động",
+              "Sơ cứu",
+              "Phòng cháy chữa cháy"
+            ],
+            "prerequisites": [],
+            "certificates": [],
+            "cost": 650000,
+            "weeks": 3,
+            "capacity": 40,
+            "schedule": "Buổi tối",
+            "simulated": true,
+            "source": "AeroLink · Mô phỏng đào tạo"
+          },
+          {
+            "id": "C02",
+            "title": "Nghiệp vụ kho cơ bản",
+            "provider": "Cao đẳng Hàng hóa",
+            "area": "Long Thành",
+            "lat": 10.792,
+            "lng": 106.951,
+            "skills": [
+              "Quản lý vật tư",
+              "Kiểm kê hàng hóa",
+              "Quét mã vạch",
+              "Phân loại hàng hóa",
+              "Bốc xếp"
+            ],
+            "prerequisites": [
+              "Làm việc theo quy trình"
+            ],
+            "certificates": [],
+            "cost": 750000,
+            "weeks": 4,
+            "capacity": 35,
+            "schedule": "Cuối tuần",
+            "simulated": true,
+            "source": "AeroLink · Mô phỏng đào tạo"
+          },
+          {
+            "id": "C03",
+            "title": "Quản lý hàng hóa",
+            "provider": "Cao đẳng Hàng hóa",
+            "area": "Long Thành",
+            "lat": 10.792,
+            "lng": 106.951,
+            "skills": [
+              "Bảo quản hàng hóa",
+              "Quản lý tồn kho",
+              "Hệ thống WMS",
+              "Đóng gói"
+            ],
+            "prerequisites": [
+              "Quản lý vật tư",
+              "Kiểm kê hàng hóa"
+            ],
+            "certificates": [
+              "Nghiệp vụ kho"
+            ],
+            "cost": 1100000,
+            "weeks": 5,
+            "capacity": 28,
+            "schedule": "Ban ngày",
+            "simulated": true,
+            "source": "AeroLink · Mô phỏng đào tạo"
+          }
+        ],
+        "cost": 2500000,
+        "weeks": 12,
+        "feasible": true,
+        "uncovered": [],
+        "reused": [
+          "Quản lý vật tư"
+        ],
+        "truncated": false
+      },
+      "components": {
+        "required": 0.25,
+        "preferred": 0.25,
+        "semantic": 0.85043,
+        "transfer": 0.25,
+        "distance": 0.8982,
+        "budget": 1,
+        "schedule": 0.33333,
+        "interests": 1.0,
+        "salary": 1
+      }
+    },
+    {
+      "id": "J05",
+      "title": "Nhân viên dịch vụ hậu cần",
+      "sector": "Logistics",
+      "company": "Giao nhận Hừng Đông",
+      "area": "Lộc An – Bình Sơn",
+      "lat": 10.79691,
+      "lng": 107.03979,
+      "salary": 10000000,
+      "education": "THPT",
+      "required": [
+        "Quản lý vật tư",
+        "Làm việc theo quy trình",
+        "Theo dõi đơn hàng",
+        "Giao nhận hàng"
+      ],
+      "preferred": [
+        "Vận hành thiết bị",
+        "Bảo quản hàng hóa",
+        "Làm việc nhóm"
+      ],
+      "certificates": [],
+      "demand": 45,
+      "deadline": "2027-06-20",
+      "source": "AeroLink · Tin mô phỏng J05",
+      "verified": false,
+      "simulated": true,
+      "matched": [
+        "Quản lý vật tư"
+      ],
+      "missing": [
+        "Làm việc theo quy trình",
+        "Theo dõi đơn hàng",
+        "Giao nhận hàng"
+      ],
+      "preferred_matched": [
+        "Vận hành thiết bị"
+      ],
+      "missing_certificates": [],
+      "education_met": true,
+      "score": 48.9,
+      "transfer_candidates": [
+        "Bảo quản hàng hóa",
+        "Làm việc theo quy trình"
+      ],
+      "schedule_conflicts": [
+        "Vận tải và giao nhận"
+      ],
+      "reasons": [
+        "Kỹ năng bắt buộc đã khai báo gồm Quản lý vật tư.",
+        "Có kỹ năng ưu tiên Vận hành thiết bị.",
+        "Có thể áp dụng Bảo quản hàng hóa, Làm việc theo quy trình nếu bạn xác nhận.",
+        "Cần kiểm tra lại lịch học của Vận tải và giao nhận."
+      ],
+      "distance": 1.7,
+      "commute_cost": 3315,
+      "plan": {
+        "mode": "cost",
+        "courses": [
+          {
+            "id": "C01",
+            "title": "An toàn và quy trình lao động",
+            "provider": "Trung tâm Lộc An",
+            "area": "Lộc An – Bình Sơn",
+            "lat": 10.799,
+            "lng": 107.023,
+            "skills": [
+              "Làm việc theo quy trình",
+              "An toàn lao động",
+              "Sơ cứu",
+              "Phòng cháy chữa cháy"
+            ],
+            "prerequisites": [],
+            "certificates": [],
+            "cost": 650000,
+            "weeks": 3,
+            "capacity": 40,
+            "schedule": "Buổi tối",
+            "simulated": true,
+            "source": "AeroLink · Mô phỏng đào tạo"
+          },
+          {
+            "id": "C20",
+            "title": "Vận tải và giao nhận",
+            "provider": "Trường nghề Nam Hà",
+            "area": "Nhơn Trạch",
+            "lat": 10.711,
+            "lng": 106.89,
+            "skills": [
+              "An toàn giao thông",
+              "Lập tuyến đường",
+              "Sử dụng GPS",
+              "Giao nhận hàng",
+              "Ghi nhật ký hành trình",
+              "Theo dõi đơn hàng"
+            ],
+            "prerequisites": [],
+            "certificates": [],
+            "cost": 1300000,
+            "weeks": 5,
+            "capacity": 35,
+            "schedule": "Cuối tuần",
+            "simulated": true,
+            "source": "AeroLink · Mô phỏng đào tạo"
+          }
+        ],
+        "cost": 1950000,
+        "weeks": 8,
+        "feasible": true,
+        "uncovered": [],
+        "reused": [
+          "Quản lý vật tư"
+        ],
+        "truncated": false
+      },
+      "components": {
+        "required": 0.25,
+        "preferred": 0.33333,
+        "semantic": 0.85389,
+        "transfer": 0.28571,
+        "distance": 0.8982,
+        "budget": 1,
+        "schedule": 0.5,
+        "interests": 0.0,
+        "salary": 1
+      }
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "AIR01",
+      "ms": 50.0546,
+      "top": "J13|J29|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "HOL01",
+      "ms": 7.7975,
+      "top": "J03|J15|J20",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "ICT02",
+      "ms": 0.0718,
+      "top": "J36|J35|J34",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "COLD01",
+      "ms": 1.1158,
+      "top": "J07|J04|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "TOU01",
+      "ms": 43.4298,
+      "top": "J28|J29|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "SEC02",
+      "ms": 0.0691,
+      "top": "J39|J40|J20",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "AIR01",
+      "ms": 8.4547,
+      "top": "J13|J30|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "SER01",
+      "ms": 7.3256,
+      "top": "J25|J24|J26",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "ICT01",
+      "ms": 43.8054,
+      "top": "J35|J10|J36",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "LOG01",
+      "ms": 0.0782,
+      "top": "J01|J02|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "SER01",
+      "ms": 1.0308,
+      "top": "J25|J24|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "SEC02",
+      "ms": 117.0593,
+      "top": "J39|J40|J38",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "ICT02",
+      "ms": 44.5901,
+      "top": "J36|J35|J37",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "LOG02",
+      "ms": 0.7987,
+      "top": "J10|J11|J30",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "AIR01",
+      "ms": 0.566,
+      "top": "J13|J34|J11",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "SER02",
+      "ms": 44.6386,
+      "top": "J31|J32|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "TRP01",
+      "ms": 40.8815,
+      "top": "J22|J21|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "SER02",
+      "ms": 0.093,
+      "top": "J32|J31|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "SEC02",
+      "ms": 1.1469,
+      "top": "J39|J40|J35",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "ICT02",
+      "ms": 0.5109,
+      "top": "J36|J35|J34",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "TRP01",
+      "ms": 0.4094,
+      "top": "J22|J21|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "TOU01",
+      "ms": 0.0622,
+      "top": "J28|J29|J21",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "SEC01",
+      "ms": 0.0478,
+      "top": "J38|J40|J21",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "ICT02",
+      "ms": 6.6064,
+      "top": "J36|J34|J37",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "ICT01",
+      "ms": 0.7534,
+      "top": "J35|J36|J37",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "MEC01",
+      "ms": 0.4712,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "AIR02",
+      "ms": 0.0815,
+      "top": "J14|J13|J15",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "SEC01",
+      "ms": 6.8619,
+      "top": "J40|J38|J34",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "HOL01",
+      "ms": 0.9716,
+      "top": "J03|J32|J31",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "AIR01",
+      "ms": 0.1521,
+      "top": "J13|J11|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "SER01",
+      "ms": 0.0677,
+      "top": "J24|J25|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "SER02",
+      "ms": 0.873,
+      "top": "J32|J31|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "HOL01",
+      "ms": 0.1011,
+      "top": "J03|J27|J31",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "COLD01",
+      "ms": 30.402,
+      "top": "J04|J07|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "ALT01",
+      "ms": 5.145,
+      "top": "J08|J05|J32",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "TOU01",
+      "ms": 5.929,
+      "top": "J29|J28|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "AIR02",
+      "ms": 6.4279,
+      "top": "J14|J08|J06",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "SER01",
+      "ms": 41.383,
+      "top": "J25|J24|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "SEC01",
+      "ms": 1.0791,
+      "top": "J40|J38|J35",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "MEC01",
+      "ms": 0.0881,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "LOG02",
+      "ms": 0.0742,
+      "top": "J11|J10|J05",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "LOG02",
+      "ms": 44.4066,
+      "top": "J10|J11|J09",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "ICT01",
+      "ms": 0.0687,
+      "top": "J35|J36|J40",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "ALT01",
+      "ms": 18.9111,
+      "top": "J01|J08|J04",
+      "expected": "J01|J08",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "AIR02",
+      "ms": 0.8263,
+      "top": "J14|J08|J16",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "LOG02",
+      "ms": 8.5511,
+      "top": "J10|J11|J35",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "ALT01",
+      "ms": 0.7837,
+      "top": "J01|J04|J07",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "COLD01",
+      "ms": 6.628,
+      "top": "J04|J07|J25",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "LOG01",
+      "ms": 16.8349,
+      "top": "J01|J04|J05",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "LOG01",
+      "ms": 6.0684,
+      "top": "J01|J05|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "SEC01",
+      "ms": 40.063,
+      "top": "J40|J38|J37",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "TOU01",
+      "ms": 0.7952,
+      "top": "J28|J29|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "SEC02",
+      "ms": 7.6561,
+      "top": "J39|J38|J40",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "MEC01",
+      "ms": 5.6526,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "TRP01",
+      "ms": 4.9969,
+      "top": "J21|J22|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "COLD01",
+      "ms": 0.0785,
+      "top": "J04|J07|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "TRP01",
+      "ms": 0.041,
+      "top": "J22|J21|J02",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "MEC01",
+      "ms": 43.7205,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "SER02",
+      "ms": 7.3084,
+      "top": "J32|J05|J31",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 0.9197207891481876
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "HOL01",
+      "ms": 24.5892,
+      "top": "J03|J06|J19",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "hybrid",
+      "case": "AIR02",
+      "ms": 19.6373,
+      "top": "J14|J15|J08",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "semantic",
+      "case": "ICT01",
+      "ms": 6.7585,
+      "top": "J35|J36|J31",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 1,
+      "method": "tfidf",
+      "case": "LOG01",
+      "ms": 0.5916,
+      "top": "J01|J05|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 1,
+      "method": "keyword",
+      "case": "ALT01",
+      "ms": 0.0678,
+      "top": "J01|J04|J07",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "AIR01",
+      "ms": 0.0603,
+      "top": "J13|J11|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "SEC01",
+      "ms": 5.9389,
+      "top": "J40|J38|J34",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "LOG02",
+      "ms": 0.0679,
+      "top": "J11|J10|J05",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "TOU01",
+      "ms": 5.4387,
+      "top": "J29|J28|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "SER01",
+      "ms": 0.5606,
+      "top": "J25|J24|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "COLD01",
+      "ms": 5.8682,
+      "top": "J04|J07|J25",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "TOU01",
+      "ms": 0.0864,
+      "top": "J28|J29|J21",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "SER02",
+      "ms": 42.7819,
+      "top": "J31|J32|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "SER02",
+      "ms": 13.0038,
+      "top": "J32|J05|J31",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 0.9197207891481876
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "SEC02",
+      "ms": 0.7812,
+      "top": "J39|J40|J35",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "SEC01",
+      "ms": 0.0921,
+      "top": "J38|J40|J21",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "SEC01",
+      "ms": 0.5132,
+      "top": "J40|J38|J35",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "ICT01",
+      "ms": 0.0692,
+      "top": "J35|J36|J40",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "LOG01",
+      "ms": 0.0741,
+      "top": "J01|J02|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "TOU01",
+      "ms": 38.6787,
+      "top": "J28|J29|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "MEC01",
+      "ms": 0.7912,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "SER01",
+      "ms": 7.4953,
+      "top": "J25|J24|J26",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "HOL01",
+      "ms": 0.0971,
+      "top": "J03|J27|J31",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "TRP01",
+      "ms": 41.5403,
+      "top": "J22|J21|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "ALT01",
+      "ms": 0.055,
+      "top": "J01|J04|J07",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "LOG01",
+      "ms": 16.6079,
+      "top": "J01|J04|J05",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "LOG01",
+      "ms": 0.7761,
+      "top": "J01|J05|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "AIR02",
+      "ms": 20.3265,
+      "top": "J14|J15|J08",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "HOL01",
+      "ms": 6.8696,
+      "top": "J03|J15|J20",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "LOG02",
+      "ms": 0.7227,
+      "top": "J10|J11|J30",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "AIR02",
+      "ms": 0.0796,
+      "top": "J14|J13|J15",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "AIR02",
+      "ms": 0.5291,
+      "top": "J14|J08|J16",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "AIR01",
+      "ms": 7.9955,
+      "top": "J13|J30|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "ICT02",
+      "ms": 0.5373,
+      "top": "J36|J35|J34",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "AIR01",
+      "ms": 39.3408,
+      "top": "J13|J29|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "TRP01",
+      "ms": 0.8643,
+      "top": "J22|J21|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "SEC02",
+      "ms": 6.9745,
+      "top": "J39|J38|J40",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "HOL01",
+      "ms": 0.6055,
+      "top": "J03|J32|J31",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "MEC01",
+      "ms": 0.06,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "AIR02",
+      "ms": 6.8534,
+      "top": "J14|J08|J06",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "LOG02",
+      "ms": 6.3842,
+      "top": "J10|J11|J35",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "SER02",
+      "ms": 0.0831,
+      "top": "J32|J31|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "ICT02",
+      "ms": 39.9637,
+      "top": "J36|J35|J37",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "COLD01",
+      "ms": 28.573,
+      "top": "J04|J07|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "MEC01",
+      "ms": 6.3709,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "TRP01",
+      "ms": 0.0723,
+      "top": "J22|J21|J02",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "ALT01",
+      "ms": 4.9214,
+      "top": "J08|J05|J32",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "SEC02",
+      "ms": 0.0747,
+      "top": "J39|J40|J20",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "SER01",
+      "ms": 0.0436,
+      "top": "J24|J25|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "ALT01",
+      "ms": 16.1421,
+      "top": "J01|J08|J04",
+      "expected": "J01|J08",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "SEC01",
+      "ms": 38.4195,
+      "top": "J40|J38|J37",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "ICT02",
+      "ms": 0.0689,
+      "top": "J36|J35|J34",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "LOG02",
+      "ms": 40.3548,
+      "top": "J10|J11|J09",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "HOL01",
+      "ms": 23.1972,
+      "top": "J03|J06|J19",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "COLD01",
+      "ms": 0.7573,
+      "top": "J07|J04|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "LOG01",
+      "ms": 6.0244,
+      "top": "J01|J05|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "TOU01",
+      "ms": 0.7172,
+      "top": "J28|J29|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "ICT01",
+      "ms": 0.4954,
+      "top": "J35|J36|J37",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "ICT02",
+      "ms": 5.6634,
+      "top": "J36|J34|J37",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "SER02",
+      "ms": 0.6152,
+      "top": "J32|J31|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "ALT01",
+      "ms": 0.4062,
+      "top": "J01|J04|J07",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "SER01",
+      "ms": 42.878,
+      "top": "J25|J24|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "TRP01",
+      "ms": 6.095,
+      "top": "J21|J22|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "MEC01",
+      "ms": 37.7914,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "ICT01",
+      "ms": 41.3603,
+      "top": "J35|J10|J36",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "hybrid",
+      "case": "SEC02",
+      "ms": 38.5739,
+      "top": "J39|J40|J38",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "semantic",
+      "case": "ICT01",
+      "ms": 6.4724,
+      "top": "J35|J36|J31",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "tfidf",
+      "case": "AIR01",
+      "ms": 0.6168,
+      "top": "J13|J34|J11",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 2,
+      "method": "keyword",
+      "case": "COLD01",
+      "ms": 0.0624,
+      "top": "J04|J07|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "SER01",
+      "ms": 0.4319,
+      "top": "J25|J24|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "TRP01",
+      "ms": 43.0903,
+      "top": "J22|J21|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "ALT01",
+      "ms": 0.0847,
+      "top": "J01|J04|J07",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "LOG02",
+      "ms": 1.0972,
+      "top": "J10|J11|J30",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "SER01",
+      "ms": 45.726,
+      "top": "J25|J24|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "ICT01",
+      "ms": 38.9345,
+      "top": "J35|J10|J36",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "HOL01",
+      "ms": 0.0592,
+      "top": "J03|J27|J31",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "TRP01",
+      "ms": 0.7166,
+      "top": "J22|J21|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "ALT01",
+      "ms": 16.4733,
+      "top": "J01|J08|J04",
+      "expected": "J01|J08",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "SEC01",
+      "ms": 39.0662,
+      "top": "J40|J38|J37",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "MEC01",
+      "ms": 6.3703,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "LOG02",
+      "ms": 6.3816,
+      "top": "J10|J11|J35",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "COLD01",
+      "ms": 29.6577,
+      "top": "J04|J07|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "TOU01",
+      "ms": 0.0666,
+      "top": "J28|J29|J21",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "ICT02",
+      "ms": 39.8964,
+      "top": "J36|J35|J37",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "SER01",
+      "ms": 6.6653,
+      "top": "J25|J24|J26",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "AIR01",
+      "ms": 6.6116,
+      "top": "J13|J30|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "COLD01",
+      "ms": 6.7034,
+      "top": "J04|J07|J25",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "SER01",
+      "ms": 0.104,
+      "top": "J24|J25|J27",
+      "expected": "J24|J25",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "SEC01",
+      "ms": 5.7148,
+      "top": "J40|J38|J34",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "ICT02",
+      "ms": 0.0715,
+      "top": "J36|J35|J34",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "SER02",
+      "ms": 0.6575,
+      "top": "J32|J31|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "SEC02",
+      "ms": 0.0658,
+      "top": "J39|J40|J20",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "MEC01",
+      "ms": 0.0338,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "TRP01",
+      "ms": 4.9831,
+      "top": "J21|J22|J23",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "SEC02",
+      "ms": 0.7091,
+      "top": "J39|J40|J35",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "AIR01",
+      "ms": 40.3174,
+      "top": "J13|J29|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "LOG01",
+      "ms": 6.419,
+      "top": "J01|J05|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "HOL01",
+      "ms": 23.5187,
+      "top": "J03|J06|J19",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "SER02",
+      "ms": 42.9872,
+      "top": "J31|J32|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "COLD01",
+      "ms": 0.0653,
+      "top": "J04|J07|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "ICT02",
+      "ms": 5.1638,
+      "top": "J36|J34|J37",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "LOG02",
+      "ms": 0.0647,
+      "top": "J11|J10|J05",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "ICT01",
+      "ms": 0.0463,
+      "top": "J35|J36|J40",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "ALT01",
+      "ms": 4.7576,
+      "top": "J08|J05|J32",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "SER02",
+      "ms": 0.0776,
+      "top": "J32|J31|J33",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "TOU01",
+      "ms": 0.6787,
+      "top": "J28|J29|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "AIR02",
+      "ms": 0.1178,
+      "top": "J14|J13|J15",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "AIR02",
+      "ms": 18.884,
+      "top": "J14|J15|J08",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "MEC01",
+      "ms": 0.758,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "ALT01",
+      "ms": 0.4428,
+      "top": "J01|J04|J07",
+      "expected": "J01|J08",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "ICT02",
+      "ms": 0.3933,
+      "top": "J36|J35|J34",
+      "expected": "J36",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "SER02",
+      "ms": 6.1371,
+      "top": "J32|J05|J31",
+      "expected": "J31|J32",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 0.9197207891481876
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "LOG01",
+      "ms": 0.0861,
+      "top": "J01|J02|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "COLD01",
+      "ms": 0.5436,
+      "top": "J07|J04|J20",
+      "expected": "J04|J07",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "AIR01",
+      "ms": 0.4638,
+      "top": "J13|J34|J11",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "AIR01",
+      "ms": 0.0678,
+      "top": "J13|J11|J27",
+      "expected": "J13",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "LOG01",
+      "ms": 17.0301,
+      "top": "J01|J04|J05",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "ICT01",
+      "ms": 0.9333,
+      "top": "J35|J36|J37",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "ICT01",
+      "ms": 6.5226,
+      "top": "J35|J36|J31",
+      "expected": "J35",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "HOL01",
+      "ms": 6.3288,
+      "top": "J03|J15|J20",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "AIR02",
+      "ms": 8.4605,
+      "top": "J14|J08|J06",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "AIR02",
+      "ms": 0.8306,
+      "top": "J14|J08|J16",
+      "expected": "J14",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "TRP01",
+      "ms": 0.0951,
+      "top": "J22|J21|J02",
+      "expected": "J22",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "SEC02",
+      "ms": 40.3581,
+      "top": "J39|J40|J38",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "HOL01",
+      "ms": 0.7022,
+      "top": "J03|J32|J31",
+      "expected": "J03",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "LOG01",
+      "ms": 0.485,
+      "top": "J01|J05|J04",
+      "expected": "J01|J20",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 0.5,
+      "ndcg@3": 0.6131471927654584
+    },
+    {
+      "run": 3,
+      "method": "tfidf",
+      "case": "SEC01",
+      "ms": 0.3915,
+      "top": "J40|J38|J35",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "LOG02",
+      "ms": 40.0627,
+      "top": "J10|J11|J09",
+      "expected": "J10|J11",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "keyword",
+      "case": "SEC01",
+      "ms": 0.0694,
+      "top": "J38|J40|J21",
+      "expected": "J38|J40",
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "TOU01",
+      "ms": 38.8215,
+      "top": "J28|J29|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "TOU01",
+      "ms": 5.9546,
+      "top": "J29|J28|J30",
+      "expected": "J28",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 0.6309297535714575
+    },
+    {
+      "run": 3,
+      "method": "semantic",
+      "case": "SEC02",
+      "ms": 6.7816,
+      "top": "J39|J38|J40",
+      "expected": "J39",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    },
+    {
+      "run": 3,
+      "method": "hybrid",
+      "case": "MEC01",
+      "ms": 38.3682,
+      "top": "J17|J18|J19",
+      "expected": "J17",
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "ndcg@3": 1.0
+    }
+  ]
+}

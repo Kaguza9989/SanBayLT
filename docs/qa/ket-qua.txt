@@ -1,0 +1,82 @@
+﻿
+> frontend@1.0.0 test
+> playwright test
+
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\files.spec.ts:2:1 › CV PDF, skill confirmation, OCR warning and source (1.3s)
+  ok  2 tests\files.spec.ts:47:1 › No internet required for map and demo, PWA offline fallback excludes API (1.0s)
+  ok  3 tests\platform.spec.ts:13:1 › Profile without CV, explicit skills, roadmap, PDF print and persistence (2.9s)
+  ok  4 tests\platform.spec.ts:68:1 › Map, sector filter, zero results, job-specific transition and training (1.7s)
+  ok  5 tests\platform.spec.ts:85:1 › AeroShield compares notices and never visits the posted URL (554ms)
+  ok  6 tests\platform.spec.ts:111:1 › Four isolated presentation scenarios, live calculation and reset (2.4s)
+  ok  7 tests\platform.spec.ts:144:1 › Admin dashboard, filters, map layers and reports (1.8s)
+  ok  8 tests\platform.spec.ts:162:1 › Student account, mobile language, font size, theme persistence (1.5s)
+  ok  9 tests\platform.spec.ts:181:1 › Automated WCAG checks on core public screens (10.4s)
+  ok 10 tests\workspace.spec.ts:19:1 › Xác minh tổ chức, tin thực tập, đặt lớp và xác nhận đầu ra (3.2s)
+
+  10 passed (27.4s)
+.......................................................                  [100%]
+55 passed in 11.44s
+jobs []
+sources []
+home []
+career []
+courses []
+map []
+shield []
+simulation []
+demo []
+employer []
+school []
+dashboard []
+admin []
+login []
+register []
+graph []
+roadmap []
+budget []
+risk []
+city []
+waiting for server to start.... done
+server started
+
+> frontend@1.0.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 36ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1294ms
+  Running TypeScript ...
+  Finished TypeScript in 4.0s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/14) ...
+  Generating static pages using 15 workers (3/14) 
+  Generating static pages using 15 workers (6/14) 
+  Generating static pages using 15 workers (10/14) 
+✓ Generating static pages using 15 workers (14/14) in 517ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /career
+├ ○ /courses
+├ ○ /dashboard
+├ ○ /demo
+├ ○ /icon.svg
+├ ƒ /jobs
+├ ○ /map
+├ ○ /shield
+├ ○ /simulation
+├ ○ /sources
+└ ○ /workspace
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+AeroLink ready at http://localhost:3000 | http://localhost:3000/demo
