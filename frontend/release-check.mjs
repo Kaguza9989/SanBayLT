@@ -212,6 +212,14 @@ try {
       await page.keyboard.press("Escape");
     }
     await snap("home");
+    const robots = await page.evaluate(async () => {
+      const r = await fetch("/robots.txt");
+      return [r.status, r.headers.get("content-type"), await r.text()];
+    });
+    assert.equal(robots[0], 200);
+    assert.match(robots[1], /^text\/plain/);
+    assert.match(robots[2], /User-Agent: \*/i);
+    assert.match(robots[2], /Disallow: \/api\//i);
     const og = await page
       .locator('meta[property="og:image"]')
       .first()
