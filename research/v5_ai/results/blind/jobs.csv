@@ -1,0 +1,41 @@
+﻿id,title,sector,education,required,preferred,certificates
+J01,Nhân viên kho vận,Kho vận,THPT,"Quản lý vật tư, Làm việc theo quy trình, Kiểm kê hàng hóa, Quản lý tồn kho","Vận hành thiết bị, Bảo quản hàng hóa, Quét mã vạch, Hệ thống WMS",Nghiệp vụ kho
+J02,Nhân viên vận hành thiết bị,Kỹ thuật hàng không,THPT,"Vận hành thiết bị, Làm việc theo quy trình, An toàn lao động, Kiểm tra thiết bị","Quản lý vật tư, Bảo dưỡng thiết bị",An toàn thiết bị
+J03,Nhân viên chăm sóc cảnh quan,Thương mại và dịch vụ,THCS,"Vận hành thiết bị, Chăm sóc cây xanh, Cắt tỉa cảnh quan","Làm việc theo quy trình, An toàn lao động, Bảo dưỡng thiết bị",
+J04,Nhân viên bảo quản hàng hóa,Kho vận,THPT,"Kiểm soát chất lượng, Làm việc theo quy trình, Bảo quản hàng hóa, Kiểm soát nhiệt độ","Quản lý vật tư, Quản lý chuỗi lạnh",
+J05,Nhân viên dịch vụ hậu cần,Logistics,THPT,"Quản lý vật tư, Làm việc theo quy trình, Theo dõi đơn hàng, Giao nhận hàng","Vận hành thiết bị, Bảo quản hàng hóa, Làm việc nhóm",
+J06,Nhân viên xe nâng,Kho vận,THPT,"Vận hành thiết bị, An toàn lao động, Vận hành xe nâng","Quản lý vật tư, Bốc xếp",Vận hành xe nâng
+J07,Nhân viên kiểm soát kho lạnh,Kho vận,Trung cấp,"Bảo quản hàng hóa, Kiểm kê hàng hóa, Kiểm soát nhiệt độ, Quản lý chuỗi lạnh","Kiểm soát chất lượng, Hệ thống WMS",
+J08,Nhân viên đóng gói,Kho vận,THCS,"Làm việc theo quy trình, Đóng gói, Phân loại hàng hóa","Bảo quản hàng hóa, Quét mã vạch, Bốc xếp",
+J09,Điều phối viên logistics,Logistics,Cao đẳng,"Điều phối giao hàng, Lập kế hoạch vận tải, Theo dõi đơn hàng, Excel","Lập báo cáo, Tiếng Anh giao tiếp",
+J10,Nhân viên chứng từ hàng hóa,Logistics,Cao đẳng,"Đọc vận đơn, Chứng từ xuất nhập khẩu, Excel","Nghiệp vụ hải quan, Tiếng Anh giao tiếp",
+J11,Nhân viên khai báo hải quan,Logistics,Cao đẳng,"Đọc vận đơn, Chứng từ xuất nhập khẩu, Nghiệp vụ hải quan, Kiểm tra giấy tờ","Excel, Tiếng Anh giao tiếp",
+J12,Nhân viên theo dõi đơn hàng,Logistics,THPT,"Theo dõi đơn hàng, Tin học văn phòng, Giao tiếp","Điều phối giao hàng, Chăm sóc khách hàng",
+J13,Nhân viên phục vụ hành khách,Dịch vụ mặt đất,THPT,"Giao tiếp, Tiếng Anh giao tiếp, Hỗ trợ hành khách, Làm thủ tục bay","Chăm sóc khách hàng, Tiếng Anh hàng không, Xử lý khiếu nại",
+J14,Nhân viên hành lý,Dịch vụ mặt đất,THPT,"Làm việc theo quy trình, Bốc xếp, Xử lý hành lý, An toàn sân đỗ","Làm việc nhóm, Vận hành băng chuyền",Đào tạo an toàn sân đỗ
+J15,Nhân viên vệ sinh nhà ga,Dịch vụ mặt đất,THCS,"Làm việc theo quy trình, Vệ sinh công nghiệp, Khử khuẩn","An toàn lao động, Làm việc nhóm",
+J16,Nhân viên phục vụ sân đỗ,Dịch vụ mặt đất,THPT,"Làm việc theo quy trình, An toàn lao động, An toàn sân đỗ, Dẫn đỗ tàu bay","Làm việc nhóm, Tiếng Anh hàng không",Đào tạo an toàn sân đỗ
+J17,Kỹ thuật viên bảo trì điện,Kỹ thuật hàng không,Trung cấp,"Đọc bản vẽ kỹ thuật, Điện cơ bản, Chẩn đoán sự cố, Bảo trì điện","An toàn lao động, Sử dụng dụng cụ đo",An toàn thiết bị
+J18,Kỹ thuật viên cơ khí,Kỹ thuật hàng không,Trung cấp,"Đọc bản vẽ kỹ thuật, Cơ khí cơ bản, Sử dụng dụng cụ đo, Kiểm tra kết cấu","Bảo dưỡng thiết bị, Quản lý dụng cụ",
+J19,Kỹ thuật viên băng chuyền,Kỹ thuật hàng không,Trung cấp,"Vận hành thiết bị, Bảo dưỡng thiết bị, Vận hành băng chuyền, Điện cơ bản","Kiểm tra thiết bị, Chẩn đoán sự cố",An toàn thiết bị
+J20,Thủ kho dụng cụ kỹ thuật,Kỹ thuật hàng không,Trung cấp,"Quản lý vật tư, Kiểm kê hàng hóa, An toàn lao động, Quản lý dụng cụ","Kiểm soát chất lượng, Hệ thống WMS",
+J21,Tài xế xe trung chuyển,Vận tải,THPT,"Lái xe, An toàn giao thông, Sử dụng GPS, Ghi nhật ký hành trình","Giao tiếp, Lập tuyến đường",Giấy phép lái xe phù hợp
+J22,Nhân viên giao nhận,Vận tải,THCS,"An toàn giao thông, Sử dụng GPS, Giao nhận hàng","Theo dõi đơn hàng, Lập tuyến đường",
+J23,Điều phối viên vận tải,Vận tải,Trung cấp,"Lập kế hoạch vận tải, Excel, Lập tuyến đường, Sử dụng GPS","Xử lý tình huống, Quản lý thời gian",
+J24,Nhân viên phục vụ nhà hàng,Nhà hàng và khách sạn,THCS,"Giao tiếp, Phục vụ bàn, Vệ sinh an toàn thực phẩm","Chăm sóc khách hàng, Tiếng Anh giao tiếp",Kiến thức an toàn thực phẩm
+J25,Nhân viên pha chế,Nhà hàng và khách sạn,THPT,"Giao tiếp, Vệ sinh an toàn thực phẩm, Pha chế","Chăm sóc khách hàng, Sơ chế thực phẩm",Kiến thức an toàn thực phẩm
+J26,Nhân viên buồng phòng,Nhà hàng và khách sạn,THCS,"Làm việc theo quy trình, Khử khuẩn, Dọn phòng","Giao tiếp, Quản lý thời gian",
+J27,Nhân viên lễ tân,Nhà hàng và khách sạn,THPT,"Giao tiếp, Tiếng Anh giao tiếp, Quản lý đặt phòng, Nghiệp vụ lễ tân","Chăm sóc khách hàng, Xử lý khiếu nại",
+J28,Điều hành viên du lịch,Du lịch,Cao đẳng,"Giao tiếp, Xây dựng lịch trình, Điều hành tour","Tiếng Anh giao tiếp, Đặt vé",
+J29,Hướng dẫn viên du lịch,Du lịch,Cao đẳng,"Giao tiếp, Tiếng Anh giao tiếp, Thuyết minh du lịch","Xử lý tình huống, Xây dựng lịch trình",Thẻ hướng dẫn viên phù hợp
+J30,Tư vấn viên vé máy bay,Du lịch,THPT,"Tin học văn phòng, Giao tiếp, Đặt vé, Tư vấn dịch vụ","Tiếng Anh giao tiếp, Xử lý khiếu nại",
+J31,Nhân viên thu ngân,Thương mại và dịch vụ,THPT,"Giao tiếp, Sử dụng máy POS, Thu ngân","Tin học văn phòng, Xử lý khiếu nại",
+J32,Nhân viên bán lẻ,Thương mại và dịch vụ,THPT,"Giao tiếp, Bán hàng, Trưng bày hàng hóa","Sử dụng máy POS, Quản lý đổi trả",
+J33,Chuyên viên chăm sóc khách hàng,Thương mại và dịch vụ,Trung cấp,"Giao tiếp, Chăm sóc khách hàng, Xử lý tình huống, Xử lý khiếu nại","Tin học văn phòng, Tiếng Anh giao tiếp",
+J34,Kỹ thuật viên hỗ trợ CNTT,Công nghệ thông tin,Cao đẳng,"Quản trị mạng, Hỗ trợ kỹ thuật, Sửa chữa máy tính","Giao tiếp, Quản trị Linux",
+J35,Chuyên viên phân tích dữ liệu,Công nghệ thông tin,Đại học,"Excel, SQL, Python, Phân tích dữ liệu","Lập báo cáo, Trực quan hóa dữ liệu",
+J36,Lập trình viên web,Công nghệ thông tin,Cao đẳng,"Phát triển web, JavaScript, Git","SQL, Kiểm thử phần mềm",
+J37,Kỹ sư quản trị hệ thống,Công nghệ thông tin,Đại học,"Quản trị mạng, Cấu hình thiết bị mạng, Quản trị Linux","Giám sát an ninh mạng, Quản lý truy cập",
+J38,Chuyên viên giám sát an ninh mạng,An toàn thông tin,Đại học,"Quản trị mạng, Quản trị Linux, Giám sát an ninh mạng, Phân tích nhật ký","Ứng phó sự cố, Quản lý truy cập",
+J39,Chuyên viên bảo vệ dữ liệu,An toàn thông tin,Đại học,"Bảo vệ dữ liệu, Quản lý truy cập, Đánh giá rủi ro","Nhận diện email giả mạo, Kiểm toán tuân thủ",
+J40,Chuyên viên ứng phó sự cố,An toàn thông tin,Đại học,"Quản trị Linux, Phân tích nhật ký, Ứng phó sự cố, Bảo vệ dữ liệu","Quản trị mạng, Đánh giá rủi ro",

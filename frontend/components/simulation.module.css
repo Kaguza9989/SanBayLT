@@ -191,7 +191,7 @@
   transition: opacity 0.2s;
 }
 .results[aria-busy="true"] .content {
-  opacity: 0.64;
+  opacity: 0.88;
 }
 .pane {
   display: flex;
@@ -223,7 +223,8 @@
   background: var(--green);
   height: 100%;
   border-radius: inherit;
-  transition: width 0.35s ease-out;
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-arrive);
 }
 .budget .track > * {
   background: var(--blue);
@@ -434,5 +435,28 @@
   }
   .courseTable :is(td, th):first-child {
     min-width: 0;
+  }
+}
+
+.snapshot {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px var(--pad);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--bg);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.results[aria-busy="true"] .snapshot {
+  color: var(--blue);
+  background: var(--soft);
+}
+.kpis small {
+  min-height: 2.8em;
+}
+@media (max-width: 700px) {
+  .snapshot {
+    min-height: 58px;
   }
 }

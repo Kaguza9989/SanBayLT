@@ -1,4 +1,6 @@
 "use client";
+import { motion } from "framer-motion";
+import { useStill } from "@/lib/motion";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -12,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "./ui/button";
-import { Loading, Heading, Select, Tags, Upload, Metric } from "./common";
+import { Loading, Select, Tags, Upload, Metric } from "./common";
 import { api, useApp, useCatalog } from "@/lib/client";
 import {
   empty,
@@ -27,8 +29,20 @@ import {
   type User,
   type Plan,
 } from "@/lib/types";
-import { CareerCompare } from "./career-compare";
-import { SkillGraph } from "./skillgraph";
+import dynamic from "next/dynamic";
+import { setPlan } from "@/lib/active-plan";
+const Transition = dynamic(
+  () => import("./transition").then((m) => m.Transition),
+  { loading: () => <Loading /> },
+);
+const CareerCompare = dynamic(
+  () => import("./career-compare").then((m) => m.CareerCompare),
+  { loading: () => <Loading /> },
+);
+const SkillGraph = dynamic(
+  () => import("./skillgraph").then((m) => m.SkillGraph),
+  { loading: () => <Loading /> },
+);
 import styles from "./career.module.css";
 
 const examples: Profile[] = [
@@ -132,6 +146,8 @@ function Advisor({
     [result, show] = useState<Result>(),
     [busy, wait] = useState(false),
     [example, setExample] = useState(0);
+  const still = useStill();
+  const routes = useRef(new Map<string, Plan["mode"]>());
   const [mode, optimize] = useState<Plan["mode"]>("cost");
   const [free, write] = useState("");
   const [problem, fail] = useState("");
@@ -142,6 +158,7 @@ function Advisor({
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
   const update = (v: Partial<Profile>) => {
+    if (!demo) setPlan(null);
     fail("");
     if ("occupation" in v || "experience" in v) {
       reject([]);
@@ -175,6 +192,8 @@ function Advisor({
   };
   const pick = (i: number) => {
     reject([]);
+    if (!demo) setPlan(null);
+    routes.current.clear();
     setExample(i);
     onExample?.(i);
     set(demo ? { ...examples[i], target: "" } : examples[i]);
@@ -242,7 +261,10 @@ function Advisor({
       wait(false);
     }
   }
-  async function match(profile = p, m = mode) {
+  async function match(
+    profile = p,
+    m = routes.current.get(profile.target) ?? mode,
+  ) {
     const controller = new AbortController();
     pending.current = controller;
     wait(true);
@@ -272,8 +294,10 @@ function Advisor({
       }
       set(profile);
       onStage?.(2);
+      routes.current.set(r.target, m);
       optimize(m);
       show(r);
+      if (!demo) setPlan({ profile, result: r, rejected });
       if (!result)
         requestAnimationFrame(() => {
           const summary = document.getElementById("career-results");
@@ -287,33 +311,35 @@ function Advisor({
     }
   }
   const active = result?.matches.find((j) => j.id === result.target);
-  const heading = t("Tư vấn nghề với AI", "AI career guidance");
-  const saveButton = !demo && (!user || personal(user.role)) && (
-    <Button
-      disabled={busy || invalidMoney}
-      variant="outline"
-      onClick={() =>
-        !user &&
-        !(
-          p.occupation ||
-          p.experience ||
-          p.area ||
-          p.education ||
-          p.skills.length ||
-          p.interests ||
-          p.completed.length ||
-          p.target
-        )
-          ? login()
-          : save()
-      }
-    >
-      <Save />
-      {user
-        ? t("Lưu hồ sơ", "Save profile")
-        : t("Đăng nhập để lưu", "Sign in to save")}
-    </Button>
-  );
+
+  const saveButton = process.env.NEXT_PUBLIC_SAMPLE !== "1" &&
+    !demo &&
+    (!user || personal(user.role)) && (
+      <Button
+        disabled={busy || invalidMoney}
+        variant="outline"
+        onClick={() =>
+          !user &&
+          !(
+            p.occupation ||
+            p.experience ||
+            p.area ||
+            p.education ||
+            p.skills.length ||
+            p.interests ||
+            p.completed.length ||
+            p.target
+          )
+            ? login()
+            : save()
+        }
+      >
+        <Save />
+        {user
+          ? t("Lưu hồ sơ", "Save profile")
+          : t("Đăng nhập để lưu", "Sign in to save")}
+      </Button>
+    );
   if (result && active) {
     const plan = active.plan;
     const rank = result.matches.findIndex((j) => j.id === active.id) + 1;
@@ -322,7 +348,7 @@ function Advisor({
       <div className="stack">
         <div className="print-only">
           <h2>
-            AeroLink Đồng Nai · {t("Lộ trình nghề nghiệp", "Career roadmap")}
+            TerraWing Đồng Nai · {t("Lộ trình nghề nghiệp", "Career roadmap")}
           </h2>
           <p>
             {t(
@@ -346,6 +372,9 @@ function Advisor({
             {t("Sửa hồ sơ", "Edit profile")}
           </Button>
           <div className="row">
+            <a className="link" href="#shiftway">
+              Kiểm tra ca và thu nhập ↓
+            </a>
             {saveButton}
             {demo && (
               <Button disabled={busy} onClick={onManage}>
@@ -378,9 +407,18 @@ function Advisor({
                 "Swipe to explore other roles.",
               )}
             </small>
-            <div className="choices" style={{ maxHeight: "480px" }}>
+            <motion.div
+              layoutScroll
+              aria-busy={busy}
+              className="choices"
+              style={{ maxHeight: "480px" }}
+            >
               {result.matches.map((j, index) => (
-                <button
+                <motion.button
+                  layout={still ? false : "position"}
+                  transition={{
+                    layout: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+                  }}
                   key={j.id}
                   ref={(el) => {
                     if (el && j.id === active.id && el.parentElement) {
@@ -391,17 +429,22 @@ function Advisor({
                     }
                   }}
                   aria-pressed={j.id === active.id}
-                  disabled={busy}
-                  onClick={() => match({ ...p, target: j.id })}
+                  aria-disabled={busy}
+                  onClick={() => !busy && match({ ...p, target: j.id })}
                 >
                   <strong>
                     {index + 1}. {j.title}
                   </strong>
                   <small>{j.sector}</small>
                   <b>{number(j.score)} / 100</b>
-                </button>
+                  <span className={styles.gauge} aria-hidden="true">
+                    <span
+                      style={{ transform: "scaleX(" + j.score / 100 + ")" }}
+                    />
+                  </span>
+                </motion.button>
               ))}
-            </div>
+            </motion.div>
           </div>
           <div className="panel stack">
             <div className="between">
@@ -428,7 +471,7 @@ function Advisor({
                 )}
               </a>
             )}
-            <div className={styles.why}>
+            <div key={active.id} className={styles.why} aria-live="polite">
               <h3>{t("Vì sao gợi ý nghề này?", "Why this role?")}</h3>
               <p>
                 {t("Bạn đã xác nhận", "You confirmed")}{" "}
@@ -518,6 +561,46 @@ function Advisor({
                 label={t("Kỹ năng còn thiếu", "Skill gaps")}
                 value={active.missing.length}
               />
+            </div>
+            <div className={styles.scoreViz}>
+              <div className="between">
+                <h3>
+                  {t(
+                    "Cấu trúc điểm phù hợp theo tiêu chí",
+                    "Score contribution by criterion",
+                  )}
+                </h3>
+                <small>
+                  {t("Tổng", "Total")} {number(active.score)} / 100
+                </small>
+              </div>
+              <div className={styles.scoreBars}>
+                {Object.entries(active.components)
+                  .map(([k, v]) => ({
+                    key: k,
+                    label: criteria[k] || k,
+                    points: v * (result.weights[k] || 0) * 100,
+                    maxPoints: (result.weights[k] || 0) * 100,
+                  }))
+                  .filter((x) => x.maxPoints > 0)
+                  .sort((a, b) => b.maxPoints - a.maxPoints)
+                  .slice(0, 6)
+                  .map((item) => (
+                    <div key={item.key} className={styles.scoreRow}>
+                      <span>{item.label}</span>
+                      <span className={styles.scoreTrack}>
+                        <span
+                          style={{
+                            transform: `scaleX(${Math.min(1, item.points / Math.max(1, item.maxPoints))})`,
+                          }}
+                        />
+                      </span>
+                      <b>
+                        {item.points.toFixed(1)}/{item.maxPoints.toFixed(0)}
+                      </b>
+                    </div>
+                  ))}
+              </div>
             </div>
             <div className="grid2">
               <div className="stack">
@@ -757,10 +840,10 @@ function Advisor({
           {plan.courses.map((c, i) => (
             <article key={c.id} className={styles.step}>
               <span>{i + 1}</span>
-              <div className="stack">
-                <h3>
+              <details className={styles.course} open>
+                <summary>
                   {c.title} · {money(c.cost)}
-                </h3>
+                </summary>
                 <p>
                   {c.provider} · {c.area} · {c.weeks} {t("tuần", "weeks")} ·{" "}
                   {c.schedule}
@@ -774,7 +857,7 @@ function Advisor({
                     {c.prerequisites.join(", ")}
                   </small>
                 )}
-              </div>
+              </details>
               <Button
                 variant="outline"
                 disabled={busy}
@@ -839,22 +922,19 @@ function Advisor({
             )}
           </div>
         </section>
+        <Transition
+          key={JSON.stringify([active.id, mode, p.completed, result.skills])}
+          result={result}
+          demo={demo}
+          profile={p}
+          rejected={rejected}
+        />
       </div>
     );
   }
   return (
     <>
-      {!demo && (
-        <Heading
-          title={heading}
-          lead={t(
-            "Kể về công việc bạn từng làm. Bạn có thể bắt đầu ngay cả khi chưa có CV.",
-            "Tell us about your work. You can start without a CV.",
-          )}
-        >
-          {saveButton}
-        </Heading>
-      )}
+      {!demo && saveButton && <div className="row mb-4">{saveButton}</div>}
       <fieldset className="stack min-w-0" disabled={busy} aria-busy={busy}>
         <div className={"row " + styles.examples}>
           <span className="muted">
@@ -879,7 +959,7 @@ function Advisor({
           <section className="panel stack">
             <div className="between">
               <h2>{t("Kinh nghiệm của bạn", "Your experience")}</h2>
-              {!demo && (
+              {process.env.NEXT_PUBLIC_SAMPLE !== "1" && !demo && (
                 <Upload<CV>
                   cv
                   done={(v) => {
@@ -1103,8 +1183,13 @@ function Advisor({
             )}
             {hints && (
               <div className={styles.hints}>
-                {hints.map((h) => (
-                  <div key={h.skill} className={styles.hint}>
+                {hints.map((h, i) => (
+                  <div
+                    key={h.skill}
+                    className={styles.hint}
+                    data-excluded={rejected.includes(h.skill)}
+                    style={{ animationDelay: Math.min(i, 6) * 45 + "ms" }}
+                  >
                     <label>
                       <input
                         type="checkbox"
@@ -1121,7 +1206,12 @@ function Advisor({
                         </small>
                       </span>
                     </label>
-                    {!p.skills.includes(h.skill) && (
+                    {p.skills.includes(h.skill) ? (
+                      <span className={styles.confirmed}>
+                        <Check size={16} />
+                        {t("Đã xác nhận", "Confirmed")}
+                      </span>
+                    ) : (
                       <button
                         type="button"
                         className="link text-sm mt-2"

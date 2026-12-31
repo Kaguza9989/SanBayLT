@@ -179,7 +179,15 @@ export function Metric({
   return (
     <div className="metric">
       <span>{label}</span>
-      <strong>{value}</strong>
+      <strong
+        key={
+          typeof value === "string" || typeof value === "number"
+            ? value
+            : undefined
+        }
+      >
+        {value}
+      </strong>
       {hint && <small>{hint}</small>}
     </div>
   );

@@ -1,3 +1,11 @@
+# TerraWing Đồng Nai · DNTU SKYROOTS
+
+[Bộ hồ sơ dự thi V4.5](competition/README.md) · [Nghiên cứu mới](competition/THUC_NGHIEM.md) · [QA và vận hành](qa/v4.5/HANDOFF.md) · [Mười chương học](learning/01_KIEN_TRUC_HE_THONG.md) · [Khảo sát](field/README.md)
+
+---
+
+**Tài liệu các phiên bản trước được lưu để tra cứu**
+
 # Hồ sơ đề tài
 
 **AeroLink Đồng Nai** · Intelligent Workforce & Career Transition Platform

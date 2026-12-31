@@ -1,0 +1,9 @@
+﻿id,occupation,education,skills,certificates
+H01,Trồng trọt,THPT,"Đếm hàng, Theo dõi vật tư, Bảo quản nông sản",
+H02,Bán quán,THCS,"Giao tiếp, Thu tiền, Vệ sinh an toàn thực phẩm",
+H03,Phụ kho,THPT,"Đóng gói, Bốc xếp, Làm theo quy trình",
+H04,Thợ máy,Trung cấp,"Kiểm tra thiết bị, Vận hành thiết bị, An toàn lao động",
+H05,Giao hàng,THPT,"Lái xe, Luật giao thông, Định vị GPS, Ghi nhật ký hành trình",Giấy phép lái xe phù hợp
+H06,Nhân viên khách sạn,Cao đẳng,"Anh văn, Đặt phòng, Giao tiếp, Giải quyết vấn đề",
+H07,Sinh viên,THPT,"Excel, MySQL, Lập trình Python, Lập báo cáo",
+H08,Thợ mộc,THCS,"Đọc bản vẽ, Sử dụng dụng cụ đo, Đóng bàn ghế",

@@ -214,7 +214,7 @@ def safe(value: str | float) -> str | int | float:
 
 def report_rows(data: dict) -> list[list]:
     rows = [
-        ["AeroLink Đồng Nai", "Mô phỏng" if data["simulated"] else "Tổ chức tự khai"],
+        ["TerraWing Đồng Nai", "Mô phỏng" if data["simulated"] else "Tổ chức tự khai"],
         ["Địa bàn", "Ngành", "Học vấn", "Tên nghề", "Từ ngày", "Đến ngày"],
         [safe(value) for value in data["filters"].values()],
         [
@@ -300,7 +300,7 @@ def pdf(rows: list[list]) -> bytes:
             pdfmetrics.registerFont(TTFont("Aero", str(path)))
         output = BytesIO()
         doc = Canvas(output, pagesize=(842, 595))
-        doc.setTitle("AeroLink Đồng Nai")
+        doc.setTitle("TerraWing Đồng Nai")
         y = 0
         heading = False
         for index, row in enumerate(rows):
@@ -322,7 +322,7 @@ def pdf(rows: list[list]) -> bytes:
                 doc.rect(0, 545, 842, 50, stroke=0, fill=1)
                 doc.setFillColorRGB(1, 1, 1)
                 doc.setFont("Aero", 14)
-                doc.drawString(38, 564, "AeroLink   /   Đồng Nai    •    " + rows[0][1])
+                doc.drawString(38, 564, "TerraWing   /   Đồng Nai    •    " + rows[0][1])
                 doc.drawRightString(804, 564, str(doc.getPageNumber()))
                 y = 531
             if heading or index in (1, 3):
@@ -373,5 +373,5 @@ def export(
     return Response(
         content,
         media_type=mime,
-        headers={"Content-Disposition": f'attachment; filename="aerolink.{extension}"'},
+        headers={"Content-Disposition": f'attachment; filename="terrawing.{extension}"'},
     )

@@ -1,0 +1,8 @@
+# Nhật ký V5 · 31/12/2026
+
+- Đọc PROMPT 5, AGENTS, hướng dẫn Next cài tại dự án, README, hợp đồng, bàn giao, tiến độ và biên bản [V3](../v3/README.md), [V4](../v4/README.md), [V4.5](../v4.5/README.md), [V4.6](../v4.6/TEST_REPORT.md). Đầu phiên, README và HANDOFF gốc còn trỏ V4.5, PROGRESS và mã đã ở V4.6. Không thấy dịch vụ dự án lắng nghe.
+- Sao lưu 1.135 tệp thay đổi hoặc chưa theo dõi trên HEAD 909426a ở .runtime/v5/before-909426a.zip, 90.993.138 byte, CRC đạt. ZIP chỉ bảo toàn chênh lệch mã và tài liệu, không gồm cụm dữ liệu hoặc môi trường. Nếu cần đối chiếu hãy giải nén sang thư mục trống trên nền đúng commit, không ghi đè cây hiện tại.
+- Kiểm toán các nhánh AI và CV, thêm đối chứng TF-IDF và bộ chấm mù. Bổ sung điều kiện ca, tách lương thiếu và 0, loại chỗ học khi không học, bỏ lưu hồ sơ vào sessionStorage. Giữ bố cục V4.6. Chạy nghiên cứu ghép cặp, kiểm lại nghiệm, rà nguồn, điều chỉnh nội dung lịch sử và cảnh báo công bằng.
+- Đọc lại 17 trang tài liệu thi, tải lại và so bản lưu. Kiểm cấu hình, phụ thuộc và thử từ chối trên môi trường biệt lập. [Tổng hợp](SCIENTIFIC_VALIDATION.md).
+- Sửa các cảnh báo Ruff của test mới. Lượt đầu 49 Playwright đạt. Sau cập nhật chú thích, chạy [VERIFY](logs/verify.txt) gồm 146 pytest, 49 Playwright, smoke, Ruff, lint, typecheck và build. Chụp lại đủ 20 ảnh sau khi sửa script chọn giao diện tối di động. Staging đã chạy lại ở tiến trình tách biệt. [Kết quả và ngoại lệ](FINAL_TEST_REPORT.md).
+- Dừng QA và staging bằng STOP.bat. Bật lại bản chính, PostgreSQL tự phục hồi. Kiểm 6 địa chỉ chỉ đọc. Giữ dữ liệu, không commit, không push, không deploy, không đăng hoặc nộp bài. [Việc tiếp theo](HANDOFF.md).

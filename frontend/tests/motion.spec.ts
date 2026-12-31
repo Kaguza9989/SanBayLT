@@ -84,7 +84,7 @@ test("Navigation follows the selected page and demo keeps keyboard focus", async
   await expect(tabs.locator("[aria-pressed='true']")).toHaveText(/Ngân sách/);
   await expect(page.locator("ol [aria-current='step']")).toHaveText(/Phân bổ/);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await tabs.getByRole("button", { name: /AeroShield/ }).press("Enter");
+  await tabs.getByRole("button", { name: /TerraWing Shield/ }).press("Enter");
   await expect(page.locator("#story")).toBeFocused();
   await expect(page.locator("#story").locator("..")).toHaveCSS(
     "animation-name",

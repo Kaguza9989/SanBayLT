@@ -69,6 +69,30 @@ export function Impact({ data }: { data: Sim }) {
           {number(data.demand)} {t("vị trí", "openings")}
         </span>
       </div>
+      <div
+        className={s.delta}
+        role="group"
+        aria-label={t("Số suất học", "Training places")}
+      >
+        <div>
+          <span>{t("Tham lam", "Greedy")}</span>
+          <b className="readout" key={greedy.trained}>
+            {number(greedy.trained)}
+          </b>
+        </div>
+        <div>
+          <span>{alternative}</span>
+          <b className="readout" key={plan.trained}>
+            {number(plan.trained)}
+          </b>
+        </div>
+        <div>
+          <span>{t("Chênh lệch", "Difference")}</span>
+          <b className="readout" key={diff.trained}>
+            {signed(diff.trained)}
+          </b>
+        </div>
+      </div>
       <p className={s.conclusion}>
         {alternative}{" "}
         {diff.trained === 0

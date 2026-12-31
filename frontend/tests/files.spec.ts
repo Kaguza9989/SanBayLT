@@ -16,13 +16,11 @@ test("CV PDF, skill confirmation, OCR warning and source", async ({
   });
   await source.close();
   await page.goto("/career");
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "cv-mau.pdf",
-      mimeType: "application/pdf",
-      buffer: pdf,
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "cv-mau.pdf",
+    mimeType: "application/pdf",
+    buffer: pdf,
+  });
   await expect(page.getByLabel("Trình độ học vấn")).toHaveValue("THPT", {
     timeout: 27000,
   });
@@ -31,13 +29,11 @@ test("CV PDF, skill confirmation, OCR warning and source", async ({
   await skill.check();
   await expect(skill).toBeChecked();
   await page.goto("/shield");
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "thong-bao.png",
-      mimeType: "image/png",
-      buffer: png,
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "thong-bao.png",
+    mimeType: "image/png",
+    buffer: png,
+  });
   await expect(page.locator("textarea")).toHaveValue(/500/, { timeout: 27000 });
   await page.getByRole("button", { name: "Kiểm tra tin" }).click();
   await expect(
@@ -89,6 +85,10 @@ test("No internet required for map and demo, PWA offline fallback excludes API",
     await context.setOffline(true);
     await page.goto("/career");
     await expect(page.getByText("Chưa kết nối máy chủ")).toBeVisible();
+    await expect(page.locator('img[src="/192.png"]')).toHaveJSProperty(
+      "naturalWidth",
+      192,
+    );
     await context.setOffline(false);
   }
 });

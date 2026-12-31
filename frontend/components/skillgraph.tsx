@@ -1,5 +1,6 @@
 "use client";
 
+import { useInView } from "framer-motion";
 import { useApp, type Translate } from "@/lib/client";
 import type { GraphNode, Result } from "@/lib/types";
 import {
@@ -172,6 +173,7 @@ function link(a: Point, b: Point, compact: boolean) {
 export function SkillGraph({ graph }: { graph: Graph }) {
   const { t } = useApp();
   const viewport = useRef<HTMLDivElement>(null);
+  const visible = useInView(viewport, { amount: "some" });
   const [size, setSize] = useState(820);
   const [full, setFull] = useState(false);
   useEffect(() => {
@@ -202,7 +204,7 @@ export function SkillGraph({ graph }: { graph: Graph }) {
     nodes.map((n) => [n.id, n.label, n.missing]),
   ]);
   return (
-    <div ref={viewport} className={styles.host}>
+    <div ref={viewport} data-visible={visible} className={styles.host}>
       {nodes.length === 0 ? (
         <p>
           {t(
@@ -415,7 +417,7 @@ function Canvas({
             className={styles.connectors}
             aria-hidden="true"
           >
-            {edges.map((e) => {
+            {edges.map((e, index) => {
               const lit =
                 selection && (e.source === selection || e.target === selection);
               const color = lit
@@ -428,6 +430,12 @@ function Canvas({
                   key={e.source + "→" + e.target}
                   d={link(points[e.source], points[e.target], compact)}
                   stroke={color}
+                  style={{ animationDelay: Math.min(index, 12) * 30 + "ms" }}
+                  pathLength={
+                    e.label === "Ưu tiên" || e.label === "Tiên quyết"
+                      ? undefined
+                      : 1
+                  }
                   strokeWidth={lit ? 2.5 : 1.8}
                   opacity={selection && !lit ? 0.28 : 1}
                   strokeDasharray={

@@ -6,6 +6,7 @@ const presentation = new Set([
   "infer",
   "demo/match",
   "simulate",
+  "shiftway",
   "shield/sample",
   "demo/shield",
 ]);
@@ -19,6 +20,10 @@ export async function api<T>(
   if (demo && !presentation.has(path))
     throw Error("Chức năng này nằm ngoài bản trình diễn.");
   const multipart = body instanceof FormData;
+  if (process.env.NEXT_PUBLIC_SAMPLE === "1") {
+    if (multipart) throw Error("Tải hồ sơ chỉ có trên bản cục bộ.");
+    if (path === "me") return null as T;
+  }
   const timeout = AbortSignal.timeout(35_000);
   const response = await fetch("/api/" + path, {
     method,
@@ -32,7 +37,7 @@ export async function api<T>(
     throw Error(
       timeout.aborted
         ? "Máy chủ phản hồi quá lâu. Hãy thử lại."
-        : "Mất kết nối với AeroLink. Kiểm tra máy chủ cục bộ rồi thử lại.",
+        : "Mất kết nối với TerraWing. Kiểm tra kết nối rồi thử lại.",
     );
   });
   const data = await response.json().catch(() => {
@@ -73,7 +78,7 @@ export const AppContext = createContext<{
   notice: () => {},
 });
 export const useApp = () => useContext(AppContext);
-export function useData<T>(url: string, version = 0) {
+export function useData<T>(url: string, version = 0, keepPrevious = false) {
   const [state, set] = useState<{ key: string; data?: T; error?: string }>({
     key: "",
   });
@@ -90,7 +95,13 @@ export function useData<T>(url: string, version = 0) {
       });
     return () => ac.abort();
   }, [url, key]);
-  return state.key === key ? state : { data: undefined, error: undefined };
+  return state.key === key
+    ? { ...state, pending: false }
+    : {
+        data: keepPrevious ? state.data : undefined,
+        error: undefined,
+        pending: true,
+      };
 }
 export const useCatalog = (demo = false) =>
   useData<Catalog>("catalog" + (demo ? "?demo=true" : ""));

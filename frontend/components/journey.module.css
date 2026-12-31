@@ -1,0 +1,165 @@
+.journey {
+  scroll-margin-top: 4px;
+}
+.route {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: relative;
+  margin-top: 18px;
+}
+.route > svg {
+  position: absolute;
+  width: 100%;
+  height: 80px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2;
+  pointer-events: none;
+}
+.stop {
+  display: contents;
+}
+.stop button {
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  font-weight: 600;
+  padding: 25px 8px 0;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.stop:nth-of-type(even) button {
+  padding-top: 0;
+}
+.stop button span {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  background: var(--paper);
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  color: var(--blue);
+  transition:
+    background var(--quick),
+    color var(--quick);
+}
+.stop button[aria-pressed="true"] span {
+  background: var(--blue);
+  color: var(--paper);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 5px var(--soft);
+}
+.stop button[aria-pressed="true"],
+.stop button:hover {
+  color: var(--blue);
+}
+.stop button:hover span {
+  border-color: var(--blue);
+}
+.detail {
+  grid-row: 2;
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 26px;
+  border-left: 4px solid var(--signal);
+  background: var(--bg);
+  margin-top: 25px;
+  min-height: 118px;
+}
+.detail p {
+  max-width: 68ch;
+}
+.detail b {
+  display: block;
+  margin-bottom: 3px;
+}
+.detail a {
+  flex: none;
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .route {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .route > svg {
+    display: none;
+  }
+  .route:before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 23px;
+    bottom: 23px;
+    border-left: 2px dashed var(--cyan);
+  }
+  .stop {
+    display: block;
+    position: relative;
+  }
+  .stop button:nth-child(1) {
+    flex-direction: row;
+    width: 100%;
+    text-align: left;
+    padding: 5px 0;
+    font-size: 0.97rem;
+  }
+  .stop button span {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+  .detail {
+    margin: 8px 0 10px 54px;
+    display: block;
+    padding: 12px 15px;
+    font-size: 0.92rem;
+  }
+  .detail b {
+    display: none;
+  }
+  .detail a {
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 760px) {
+    .route[data-ready="true"]::before {
+      transform-origin: top;
+      animation: trace-mobile 0.8s var(--ease-arrive);
+    }
+  }
+  .route[data-ready="true"] path {
+    stroke-dasharray: 1;
+    animation: trace 1.2s var(--ease-arrive);
+  }
+  .detail {
+    animation: open-detail var(--settle) var(--ease-arrive);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes open-detail {
+  from {
+    opacity: 0.4;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes trace-mobile {
+  from {
+    transform: scaleY(0);
+  }
+}

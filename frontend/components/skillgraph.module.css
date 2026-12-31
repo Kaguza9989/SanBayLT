@@ -276,3 +276,24 @@
     display: flex !important;
   }
 }
+
+.connectors path {
+  transition:
+    stroke var(--quick),
+    opacity var(--quick);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .host .connectors path[pathLength] {
+    stroke-dasharray: 1;
+    animation: wire 0.55s var(--ease-arrive) backwards;
+    animation-play-state: paused;
+  }
+  .host[data-visible="true"] .connectors path[pathLength] {
+    animation-play-state: running;
+  }
+}
+@keyframes wire {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

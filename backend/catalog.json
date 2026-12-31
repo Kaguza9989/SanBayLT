@@ -218,7 +218,7 @@
       "capacity": 40,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C02",
@@ -243,7 +243,7 @@
       "capacity": 35,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C03",
@@ -270,7 +270,7 @@
       "capacity": 28,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C04",
@@ -299,7 +299,7 @@
       "capacity": 20,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C05",
@@ -327,7 +327,7 @@
       "capacity": 24,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C06",
@@ -354,7 +354,7 @@
       "capacity": 32,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C07",
@@ -379,7 +379,7 @@
       "capacity": 16,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C08",
@@ -404,7 +404,7 @@
       "capacity": 23,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C09",
@@ -426,7 +426,7 @@
       "capacity": 28,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C10",
@@ -452,7 +452,7 @@
       "capacity": 29,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C11",
@@ -476,7 +476,7 @@
       "capacity": 26,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C12",
@@ -498,7 +498,7 @@
       "capacity": 35,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C13",
@@ -522,7 +522,7 @@
       "capacity": 32,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C14",
@@ -541,7 +541,7 @@
       "capacity": 25,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C15",
@@ -566,7 +566,7 @@
       "capacity": 24,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C16",
@@ -594,7 +594,7 @@
       "capacity": 20,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C17",
@@ -616,7 +616,7 @@
       "capacity": 35,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C18",
@@ -641,7 +641,7 @@
       "capacity": 25,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C19",
@@ -670,7 +670,7 @@
       "capacity": 18,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C20",
@@ -694,7 +694,7 @@
       "capacity": 35,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C21",
@@ -718,7 +718,7 @@
       "capacity": 30,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C22",
@@ -742,7 +742,7 @@
       "capacity": 26,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C23",
@@ -766,7 +766,7 @@
       "capacity": 28,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C24",
@@ -790,7 +790,7 @@
       "capacity": 36,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C25",
@@ -815,7 +815,7 @@
       "capacity": 25,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C26",
@@ -839,7 +839,7 @@
       "capacity": 22,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C27",
@@ -864,7 +864,7 @@
       "capacity": 25,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C28",
@@ -889,7 +889,7 @@
       "capacity": 20,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C29",
@@ -914,7 +914,7 @@
       "capacity": 27,
       "schedule": "Cuối tuần",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C30",
@@ -937,7 +937,7 @@
       "capacity": 32,
       "schedule": "Ban ngày",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     },
     {
       "id": "C31",
@@ -966,7 +966,7 @@
       "capacity": 22,
       "schedule": "Buổi tối",
       "simulated": true,
-      "source": "AeroLink · Mô phỏng đào tạo"
+      "source": "TerraWing · Mô phỏng đào tạo"
     }
   ],
   "skills": [
@@ -1486,7 +1486,7 @@
       ],
       "demand": 68,
       "deadline": "2027-02-20",
-      "source": "AeroLink · Tin mô phỏng J01",
+      "source": "TerraWing · Tin mô phỏng J01",
       "verified": false,
       "simulated": true
     },
@@ -1515,7 +1515,7 @@
       ],
       "demand": 40,
       "deadline": "2027-03-20",
-      "source": "AeroLink · Tin mô phỏng J02",
+      "source": "TerraWing · Tin mô phỏng J02",
       "verified": false,
       "simulated": true
     },
@@ -1542,7 +1542,7 @@
       "certificates": [],
       "demand": 27,
       "deadline": "2027-04-20",
-      "source": "AeroLink · Tin mô phỏng J03",
+      "source": "TerraWing · Tin mô phỏng J03",
       "verified": false,
       "simulated": true
     },
@@ -1569,7 +1569,7 @@
       "certificates": [],
       "demand": 34,
       "deadline": "2027-05-20",
-      "source": "AeroLink · Tin mô phỏng J04",
+      "source": "TerraWing · Tin mô phỏng J04",
       "verified": false,
       "simulated": true
     },
@@ -1597,7 +1597,7 @@
       "certificates": [],
       "demand": 45,
       "deadline": "2027-06-20",
-      "source": "AeroLink · Tin mô phỏng J05",
+      "source": "TerraWing · Tin mô phỏng J05",
       "verified": false,
       "simulated": true
     },
@@ -1625,7 +1625,7 @@
       ],
       "demand": 28,
       "deadline": "2027-07-20",
-      "source": "AeroLink · Tin mô phỏng J06",
+      "source": "TerraWing · Tin mô phỏng J06",
       "verified": false,
       "simulated": true
     },
@@ -1652,7 +1652,7 @@
       "certificates": [],
       "demand": 21,
       "deadline": "2027-08-20",
-      "source": "AeroLink · Tin mô phỏng J07",
+      "source": "TerraWing · Tin mô phỏng J07",
       "verified": false,
       "simulated": true
     },
@@ -1679,7 +1679,7 @@
       "certificates": [],
       "demand": 46,
       "deadline": "2027-09-20",
-      "source": "AeroLink · Tin mô phỏng J08",
+      "source": "TerraWing · Tin mô phỏng J08",
       "verified": false,
       "simulated": true
     },
@@ -1706,7 +1706,7 @@
       "certificates": [],
       "demand": 39,
       "deadline": "2027-10-20",
-      "source": "AeroLink · Tin mô phỏng J09",
+      "source": "TerraWing · Tin mô phỏng J09",
       "verified": false,
       "simulated": true
     },
@@ -1732,7 +1732,7 @@
       "certificates": [],
       "demand": 31,
       "deadline": "2027-02-20",
-      "source": "AeroLink · Tin mô phỏng J10",
+      "source": "TerraWing · Tin mô phỏng J10",
       "verified": false,
       "simulated": true
     },
@@ -1759,7 +1759,7 @@
       "certificates": [],
       "demand": 20,
       "deadline": "2027-03-20",
-      "source": "AeroLink · Tin mô phỏng J11",
+      "source": "TerraWing · Tin mô phỏng J11",
       "verified": false,
       "simulated": true
     },
@@ -1785,7 +1785,7 @@
       "certificates": [],
       "demand": 34,
       "deadline": "2027-04-20",
-      "source": "AeroLink · Tin mô phỏng J12",
+      "source": "TerraWing · Tin mô phỏng J12",
       "verified": false,
       "simulated": true
     },
@@ -1813,7 +1813,7 @@
       "certificates": [],
       "demand": 74,
       "deadline": "2027-05-20",
-      "source": "AeroLink · Tin mô phỏng J13",
+      "source": "TerraWing · Tin mô phỏng J13",
       "verified": false,
       "simulated": true
     },
@@ -1842,7 +1842,7 @@
       ],
       "demand": 58,
       "deadline": "2027-06-20",
-      "source": "AeroLink · Tin mô phỏng J14",
+      "source": "TerraWing · Tin mô phỏng J14",
       "verified": false,
       "simulated": true
     },
@@ -1868,7 +1868,7 @@
       "certificates": [],
       "demand": 37,
       "deadline": "2027-07-20",
-      "source": "AeroLink · Tin mô phỏng J15",
+      "source": "TerraWing · Tin mô phỏng J15",
       "verified": false,
       "simulated": true
     },
@@ -1897,7 +1897,7 @@
       ],
       "demand": 33,
       "deadline": "2027-08-20",
-      "source": "AeroLink · Tin mô phỏng J16",
+      "source": "TerraWing · Tin mô phỏng J16",
       "verified": false,
       "simulated": true
     },
@@ -1926,7 +1926,7 @@
       ],
       "demand": 25,
       "deadline": "2027-09-20",
-      "source": "AeroLink · Tin mô phỏng J17",
+      "source": "TerraWing · Tin mô phỏng J17",
       "verified": false,
       "simulated": true
     },
@@ -1953,7 +1953,7 @@
       "certificates": [],
       "demand": 18,
       "deadline": "2027-10-20",
-      "source": "AeroLink · Tin mô phỏng J18",
+      "source": "TerraWing · Tin mô phỏng J18",
       "verified": false,
       "simulated": true
     },
@@ -1982,7 +1982,7 @@
       ],
       "demand": 20,
       "deadline": "2027-02-20",
-      "source": "AeroLink · Tin mô phỏng J19",
+      "source": "TerraWing · Tin mô phỏng J19",
       "verified": false,
       "simulated": true
     },
@@ -2009,7 +2009,7 @@
       "certificates": [],
       "demand": 16,
       "deadline": "2027-03-20",
-      "source": "AeroLink · Tin mô phỏng J20",
+      "source": "TerraWing · Tin mô phỏng J20",
       "verified": false,
       "simulated": true
     },
@@ -2038,7 +2038,7 @@
       ],
       "demand": 36,
       "deadline": "2027-04-20",
-      "source": "AeroLink · Tin mô phỏng J21",
+      "source": "TerraWing · Tin mô phỏng J21",
       "verified": false,
       "simulated": true
     },
@@ -2064,7 +2064,7 @@
       "certificates": [],
       "demand": 45,
       "deadline": "2027-05-20",
-      "source": "AeroLink · Tin mô phỏng J22",
+      "source": "TerraWing · Tin mô phỏng J22",
       "verified": false,
       "simulated": true
     },
@@ -2091,7 +2091,7 @@
       "certificates": [],
       "demand": 25,
       "deadline": "2027-06-20",
-      "source": "AeroLink · Tin mô phỏng J23",
+      "source": "TerraWing · Tin mô phỏng J23",
       "verified": false,
       "simulated": true
     },
@@ -2119,7 +2119,7 @@
       ],
       "demand": 37,
       "deadline": "2027-07-20",
-      "source": "AeroLink · Tin mô phỏng J24",
+      "source": "TerraWing · Tin mô phỏng J24",
       "verified": false,
       "simulated": true
     },
@@ -2147,7 +2147,7 @@
       ],
       "demand": 32,
       "deadline": "2027-08-20",
-      "source": "AeroLink · Tin mô phỏng J25",
+      "source": "TerraWing · Tin mô phỏng J25",
       "verified": false,
       "simulated": true
     },
@@ -2173,7 +2173,7 @@
       "certificates": [],
       "demand": 31,
       "deadline": "2027-09-20",
-      "source": "AeroLink · Tin mô phỏng J26",
+      "source": "TerraWing · Tin mô phỏng J26",
       "verified": false,
       "simulated": true
     },
@@ -2200,7 +2200,7 @@
       "certificates": [],
       "demand": 22,
       "deadline": "2027-10-20",
-      "source": "AeroLink · Tin mô phỏng J27",
+      "source": "TerraWing · Tin mô phỏng J27",
       "verified": false,
       "simulated": true
     },
@@ -2226,7 +2226,7 @@
       "certificates": [],
       "demand": 19,
       "deadline": "2027-02-20",
-      "source": "AeroLink · Tin mô phỏng J28",
+      "source": "TerraWing · Tin mô phỏng J28",
       "verified": false,
       "simulated": true
     },
@@ -2254,7 +2254,7 @@
       ],
       "demand": 20,
       "deadline": "2027-03-20",
-      "source": "AeroLink · Tin mô phỏng J29",
+      "source": "TerraWing · Tin mô phỏng J29",
       "verified": false,
       "simulated": true
     },
@@ -2281,7 +2281,7 @@
       "certificates": [],
       "demand": 24,
       "deadline": "2027-04-20",
-      "source": "AeroLink · Tin mô phỏng J30",
+      "source": "TerraWing · Tin mô phỏng J30",
       "verified": false,
       "simulated": true
     },
@@ -2307,7 +2307,7 @@
       "certificates": [],
       "demand": 27,
       "deadline": "2027-05-20",
-      "source": "AeroLink · Tin mô phỏng J31",
+      "source": "TerraWing · Tin mô phỏng J31",
       "verified": false,
       "simulated": true
     },
@@ -2333,7 +2333,7 @@
       "certificates": [],
       "demand": 29,
       "deadline": "2027-06-20",
-      "source": "AeroLink · Tin mô phỏng J32",
+      "source": "TerraWing · Tin mô phỏng J32",
       "verified": false,
       "simulated": true
     },
@@ -2360,7 +2360,7 @@
       "certificates": [],
       "demand": 34,
       "deadline": "2027-07-20",
-      "source": "AeroLink · Tin mô phỏng J33",
+      "source": "TerraWing · Tin mô phỏng J33",
       "verified": false,
       "simulated": true
     },
@@ -2386,7 +2386,7 @@
       "certificates": [],
       "demand": 18,
       "deadline": "2027-08-20",
-      "source": "AeroLink · Tin mô phỏng J34",
+      "source": "TerraWing · Tin mô phỏng J34",
       "verified": false,
       "simulated": true
     },
@@ -2413,7 +2413,7 @@
       "certificates": [],
       "demand": 12,
       "deadline": "2027-09-20",
-      "source": "AeroLink · Tin mô phỏng J35",
+      "source": "TerraWing · Tin mô phỏng J35",
       "verified": false,
       "simulated": true
     },
@@ -2439,7 +2439,7 @@
       "certificates": [],
       "demand": 15,
       "deadline": "2027-10-20",
-      "source": "AeroLink · Tin mô phỏng J36",
+      "source": "TerraWing · Tin mô phỏng J36",
       "verified": false,
       "simulated": true
     },
@@ -2465,7 +2465,7 @@
       "certificates": [],
       "demand": 12,
       "deadline": "2027-02-20",
-      "source": "AeroLink · Tin mô phỏng J37",
+      "source": "TerraWing · Tin mô phỏng J37",
       "verified": false,
       "simulated": true
     },
@@ -2492,7 +2492,7 @@
       "certificates": [],
       "demand": 10,
       "deadline": "2027-03-20",
-      "source": "AeroLink · Tin mô phỏng J38",
+      "source": "TerraWing · Tin mô phỏng J38",
       "verified": false,
       "simulated": true
     },
@@ -2518,7 +2518,7 @@
       "certificates": [],
       "demand": 8,
       "deadline": "2027-04-20",
-      "source": "AeroLink · Tin mô phỏng J39",
+      "source": "TerraWing · Tin mô phỏng J39",
       "verified": false,
       "simulated": true
     },
@@ -2545,7 +2545,7 @@
       "certificates": [],
       "demand": 9,
       "deadline": "2027-05-20",
-      "source": "AeroLink · Tin mô phỏng J40",
+      "source": "TerraWing · Tin mô phỏng J40",
       "verified": false,
       "simulated": true
     }

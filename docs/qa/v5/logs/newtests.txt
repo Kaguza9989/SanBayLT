@@ -1,0 +1,13 @@
+> frontend@1.0.0 test
+> playwright test validation-v5
+
+
+Running 3 tests using 1 worker
+
+(node:29556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\validation-v5.spec.ts:7:1 › Income Planner separates unknown, zero, tuition, grant and travel (10ms)
+  ok 2 tests\validation-v5.spec.ts:24:1 › Show non-service days and transfer requirements, distinguish blank from zero (2.1s)
+  ok 3 tests\validation-v5.spec.ts:45:1 › Career handoff stays in memory, disappears after discard or reload (4.0s)
+
+  3 passed (7.4s)

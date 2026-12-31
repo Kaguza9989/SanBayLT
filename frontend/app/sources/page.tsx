@@ -1,4 +1,5 @@
 "use client";
+import { Center } from "./center";
 import { useState } from "react";
 import { ArrowUpRight, Database, BookOpenCheck } from "lucide-react";
 import { useApp, useCatalog } from "@/lib/client";
@@ -36,6 +37,7 @@ export default function Sources() {
             Thực nghiệm và thí điểm ↓
           </a>
         </nav>
+        <Center />
         <LocalRecords />
         <Pathway />
         <Research />
@@ -76,7 +78,7 @@ export default function Sources() {
             <summary>{t("Vì sao chọn Long Thành?", "Why Long Thành?")}</summary>
             <p>
               {t(
-                "Đề án được Cổng thông tin Đồng Nai giới thiệu đặt mục tiêu hỗ trợ đào tạo và tìm việc cho khoảng 4.800 người đến năm 2030. Logistics và dịch vụ ngoài sân bay nằm trong phạm vi đề án. Đây là bối cảnh chọn bài toán. Mô phỏng của AeroLink không dùng chỉ tiêu này làm đầu vào hay kết quả.",
+                "Đề án được Cổng thông tin Đồng Nai giới thiệu đặt mục tiêu hỗ trợ đào tạo và tìm việc cho khoảng 4.800 người đến năm 2030. Logistics và dịch vụ ngoài sân bay nằm trong phạm vi đề án. Đây là bối cảnh chọn bài toán. Mô phỏng của TerraWing không dùng chỉ tiêu này làm đầu vào hay kết quả.",
                 "Đồng Nai describes a training and job search support target of about 4,800 people by 2030, including off-airport logistics and services. This is policy context only. The target does not enter the simulation.",
               )}
             </p>

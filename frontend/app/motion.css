@@ -14,9 +14,14 @@
     opacity: 0;
   }
 }
-@keyframes approach {
+@keyframes climb {
   from {
-    transform: scale(1.045);
+    transform: translate(-48px, 29px) rotate(1.5deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-25px);
   }
 }
 @keyframes draw-route {
@@ -55,10 +60,23 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .sky:before {
-    animation: approach 2.4s var(--ease-arrive);
+  .jet {
+    transform-origin: 1460px 280px;
+    animation: climb 2.2s cubic-bezier(0.18, 0.52, 0.24, 1);
+  }
+  .high-cloud {
+    animation: drift 4s ease-out;
+  }
+  .sky[data-paused] * {
+    animation-play-state: paused;
+  }
+  @media (min-width: 921px) {
+    .high-cloud use {
+      translate: 0 var(--depth, 0px);
+    }
   }
   .sky-line,
+  .sky-corridor,
   .sky-glint {
     stroke-dasharray: 1;
     animation: draw-route 1.8s cubic-bezier(0.36, 0.04, 0.38, 1) 0.16s backwards;
@@ -72,7 +90,7 @@
     transform-origin: center;
     animation: land 0.42s ease-out 0.73s backwards;
   }
-  .waypoint:last-child {
+  .waypoint + .waypoint {
     animation-delay: 1.25s;
   }
 
@@ -87,7 +105,7 @@
     animation-delay: 0.13s;
   }
   .hero-copy .row {
-    animation-delay: 0.195s;
+    animation: none;
   }
   .feature:not([data-offscreen]) {
     animation: arrive 0.48s var(--ease-arrive) backwards;
@@ -103,6 +121,7 @@
   }
 
   /* Let Next.js manage route state and scroll restoration. */
+  main.work > .career-intro > .heading,
   main.work > :is(.heading, .stack, .panel, fieldset),
   #confirm-skills,
   #training-plan,
@@ -169,5 +188,25 @@
   }
   .skeleton {
     animation: none;
+  }
+}
+
+[data-still="true"] *,
+[data-still="true"] *::before,
+[data-still="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .metric strong,
+  .readout {
+    animation: refresh var(--settle) var(--ease-arrive);
+  }
+}
+@keyframes refresh {
+  from {
+    opacity: 0.55;
+    translate: 0 4px;
   }
 }

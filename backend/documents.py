@@ -57,33 +57,48 @@ def ocr(file: UploadFile) -> dict:
     return {"text": decode(file, ("png", "jpg", "jpeg", "pdf"))}
 
 
-@router.post("/cv")
-def cv(file: UploadFile) -> dict:
-    text = decode(file, ("docx", "pdf"))
-    normalized = fold(text)
+def _credentials(text: str) -> tuple[str, list[str]]:
+    """Skip negative, future and incomplete claims, even for acronym matches."""
+    uncertain = re.compile(
+        r"\b(?:(?<!hang )khong|ko|chua|no|not|dang hoc|dang thi|dang cho|"
+        r"muon hoc|du dinh|du kien|muc tieu|sap thi|on thi|het han|bo hoc|sinh vien)\b"
+    )
+    clauses = [fold(v) for v in re.split(r"[.!?;\n]", text)]
+    education_parts = [
+        part
+        for v in re.split(r"[,;.?!\n]", text)
+        if (part := fold(v)) and not uncertain.search(part)
+    ]
     education = next(
         (
             e
             for e in ["Sau đại học", "Đại học", "Cao đẳng", "Trung cấp", "THPT", "THCS"]
-            if re.search(r"\b" + re.escape(fold(e)) + r"\b", normalized)
+            if any(f" {fold(e)} " in f" {part} " for part in education_parts)
         ),
         "",
     )
     qualifications = CATALOG["certificates"] + ["TOEIC", "IELTS", "MOS", "ICDL"]
-    lines = text.splitlines()
+    lines = [line for line in clauses if line and not uncertain.search(line)]
     certificates = [
         cert
         for cert in qualifications
         if any(
-            fold(cert) in fold(line)
+            f" {fold(cert)} " in f" {line} "
             and (
-                "chung chi" in fold(line)
-                or "giay phep" in fold(line)
+                "chung chi" in line
+                or "giay phep" in line
                 or cert in ("TOEIC", "IELTS", "MOS", "ICDL")
             )
             for line in lines
         )
     ]
+    return education, certificates
+
+
+@router.post("/cv")
+def cv(file: UploadFile) -> dict:
+    text = decode(file, ("docx", "pdf"))
+    education, certificates = _credentials(text)
     sections = re.split(
         r"kinh nghiệm(?: làm việc)?[\s:]*", text, 1, flags=re.IGNORECASE
     )

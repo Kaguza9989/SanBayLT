@@ -1,0 +1,8 @@
+.env*
+*.log
+*.db
+__pycache__
+*.pyc
+tests
+node_modules
+.next

@@ -179,7 +179,7 @@ test("Document preview cleanup and desktop preferences, menu and fullscreen", as
   await expect
     .poll(() => page.evaluate(() => !!document.fullscreenElement))
     .toBeTruthy();
-  await button(page, "Toàn màn hình").click();
+  await button(page, "Thoát toàn màn hình").click();
   await expect
     .poll(() => page.evaluate(() => !!document.fullscreenElement))
     .toBeFalsy();

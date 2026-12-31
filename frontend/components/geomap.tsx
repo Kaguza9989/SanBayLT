@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as LMap, LatLngTuple } from "leaflet";
 import type { Area } from "@/lib/types";
+import { useStill } from "@/lib/motion";
 import { useApp } from "@/lib/client";
 import motion from "./geomap.module.css";
 type Point = Area & {
@@ -51,6 +52,8 @@ export function GeoMap({
     lastFocus = useRef<string | undefined>(undefined),
     [map, set] = useState<LMap>(),
     { t } = useApp();
+  const still = useStill();
+  const shown = useRef(false);
   const [error, err] = useState(false);
   useEffect(() => {
     let active = true,
@@ -58,8 +61,11 @@ export function GeoMap({
       obs: ResizeObserver | undefined;
     import("leaflet").then(async (L) => {
       if (!active || !ref.current) return;
+      const canCanvas =
+        typeof document !== "undefined" &&
+        Boolean(document.createElement("canvas").getContext?.("2d"));
       const instance = L.map(ref.current, {
-        preferCanvas: true,
+        preferCanvas: canCanvas,
         // Remove the old popup immediately. CSS handles the new selection.
         fadeAnimation: false,
         zoomSnap: 0.15,
@@ -110,16 +116,22 @@ export function GeoMap({
       cleanup = () => {};
     import("leaflet").then((L) => {
       if (!active) return;
+      // A new selection supersedes a pan. Leaflet removes its panes on unmount,
+      // so stop only here while the instance is still attached.
+      map.stop();
+      const renderer = L.svg({ padding: 0.35 }).addTo(map);
+      const entering = !shown.current && !still;
       const group = L.layerGroup().addTo(map);
       cleanup = () => {
         group.remove();
+        renderer.remove();
       };
       const max = Math.max(1, ...points.map((p) => p.value || 0));
       const bounds = L.latLngBounds([]);
       // Filters can rebuild the layer without changing the selected job.
       const highlight = focus && focus !== lastFocus.current;
       let chosen: ReturnType<typeof L.circleMarker> | undefined;
-      for (const p of points) {
+      for (const [i, p] of points.entries()) {
         const a: LatLngTuple = [p.lat, p.lng];
         bounds.extend(a);
         const fraction = (p.value || 0) / max;
@@ -141,6 +153,8 @@ export function GeoMap({
               interactive: false,
             }).addTo(group);
         const dot = L.circleMarker(a, {
+          renderer,
+          className: entering ? motion.dot : "",
           radius: activeMarker ? 11 : heat ? 7 + fraction * 12 : 7,
           color: activeMarker ? "#0b2658" : "#fff",
           weight: activeMarker ? 4 : 2,
@@ -152,7 +166,8 @@ export function GeoMap({
         name.textContent = p.name + (heat ? " · " + p.value : "");
         text.append(name, document.createElement("br"), p.detail || "");
         dot.bindPopup(text, {
-          className: activeMarker && highlight ? motion.arrival : "",
+          autoPan: !activeMarker,
+          className: !still ? motion.arrival : "",
         });
         if (heat || p.color === "#d86a19") {
           const label = document.createElement("span");
@@ -165,14 +180,22 @@ export function GeoMap({
         }
         if (p.id) dot.on("click", () => select?.(p.id!));
         dot.addTo(group);
+        if (entering)
+          dot
+            .getElement()
+            ?.setAttribute(
+              "style",
+              "animation-delay:" + Math.min(i, 12) * 28 + "ms",
+            );
         if (activeMarker) chosen = dot;
       }
-      if (bounds.isValid())
+      if (bounds.isValid() && (!chosen || !shown.current))
         map.fitBounds(bounds, {
           padding: [32, 40],
           maxZoom: 13,
           animate: false,
         });
+      shown.current ||= bounds.isValid();
       lastFocus.current = chosen ? focus : undefined;
       if (chosen) {
         if (highlight) {
@@ -183,7 +206,13 @@ export function GeoMap({
           }).addTo(group);
         }
         chosen.bringToFront();
-        map.panTo(chosen.getLatLng(), { animate: false });
+        const center = map.unproject(
+          map.project(chosen.getLatLng()).subtract([0, 42]),
+        );
+        map.panTo(center, {
+          animate: !still && Boolean(highlight),
+          duration: 0.36,
+        });
         chosen.openPopup();
       }
     });
@@ -191,7 +220,7 @@ export function GeoMap({
       active = false;
       cleanup();
     };
-  }, [map, points, select, focus, heat]);
+  }, [map, points, select, focus, heat, still]);
   return (
     <div>
       {error && (

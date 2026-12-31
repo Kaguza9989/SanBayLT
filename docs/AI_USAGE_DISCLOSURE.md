@@ -1,3 +1,11 @@
+# TerraWing Đồng Nai · giải trình hiện hành
+
+[Thông tin đã xác nhận và vai trò dự kiến](competition/DOI_VA_AI.md) · [Bảng kê đóng góp cần xác nhận](learning/10_DONG_GOP_CUA_CON_NGUOI_VA_AI.md).
+
+---
+
+**Tài liệu các phiên bản trước được lưu để tra cứu**
+
 # Khai báo sử dụng AI và đóng góp của đội
 
 V3 bổ sung hỗ trợ của Codex trong đọc nguồn công khai, chuẩn hóa bản ghi, thiết kế tình huống và nhãn nội bộ, sửa API và giao diện, viết phiếu, công cụ tổng hợp, báo cáo, kiểm thử và tự chấm. Không có khảo sát hay đánh giá chuyên gia do AI thay mặt. Đội phải kiểm tra nguồn, công thức, quyền sử dụng, ghi rõ đóng góp thật và chịu trách nhiệm nội dung.

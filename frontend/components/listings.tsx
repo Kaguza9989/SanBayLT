@@ -17,9 +17,13 @@ import {
   education,
   money,
 } from "@/lib/types";
+import dynamic from "next/dynamic";
 import { Heading, Select, Loading, Tags } from "./common";
 import { Button } from "./ui/button";
-import { GeoMap } from "./geomap";
+const GeoMap = dynamic(() => import("./geomap").then((m) => m.GeoMap), {
+  ssr: false,
+  loading: () => <Loading />,
+});
 const normalize = (s: string) =>
   s
     .toLowerCase()

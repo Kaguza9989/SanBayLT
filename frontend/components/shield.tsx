@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowUpRight,
   FileCheck2,
@@ -25,6 +25,7 @@ export function Shield({ demo = false }: { demo?: boolean }) {
   );
 }
 function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
+  const result = useRef<HTMLElement>(null);
   const { t, notice } = useApp();
   const [text, write] = useState(demo ? sample.text : ""),
     [url, set] = useState(""),
@@ -48,6 +49,11 @@ function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
     wait(true);
     try {
       show(await api<Report>(demo ? "demo/shield" : "shield", { text, url }));
+      requestAnimationFrame(() => {
+        result.current?.focus({ preventScroll: true });
+        if (window.innerWidth <= 920)
+          result.current?.scrollIntoView({ block: "start" });
+      });
     } catch (e) {
       notice((e as Error).message);
     } finally {
@@ -81,7 +87,7 @@ function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
     <>
       {!demo && (
         <Heading
-          title="AeroShield"
+          title="TerraWing Shield"
           lead={t(
             "Kiểm tra nội dung tuyển dụng trước khi chia sẻ thông tin hoặc nộp hồ sơ.",
             "Check recruitment notices before sharing your information.",
@@ -139,12 +145,19 @@ function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
               }}
             />
           </label>
-          {!demo && <Upload<{ text: string }> done={(v) => input(v.text)} />}
+          {process.env.NEXT_PUBLIC_SAMPLE !== "1" && !demo && (
+            <Upload<{ text: string }> done={(v) => input(v.text)} />
+          )}
           <small>
-            {t(
-              "Kiểm tra tại máy, không truy cập URL đã nhập. Chỉ dùng ảnh PNG, JPG hoặc PDF tối đa 5 MB và không chứa dữ liệu nhạy cảm.",
-              "Local checks only. URLs are never opened. Use PNG, JPEG or PDF up to 5 MB, without sensitive information.",
-            )}
+            {process.env.NEXT_PUBLIC_SAMPLE === "1"
+              ? t(
+                  "Máy chủ đối chiếu văn bản và đường dẫn mẫu, không mở URL. Không nhập thông tin cá nhân.",
+                  "The server checks sample text and links without opening URLs. Do not enter personal information.",
+                )
+              : t(
+                  "Kiểm tra tại máy, không truy cập URL đã nhập. Chỉ dùng ảnh PNG, JPG hoặc PDF tối đa 5 MB và không chứa dữ liệu nhạy cảm.",
+                  "Local checks only. URLs are never opened. Use PNG, JPEG or PDF up to 5 MB, without sensitive information.",
+                )}
           </small>
           <Button
             size="lg"
@@ -152,15 +165,26 @@ function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
             onClick={check}
           >
             <ShieldCheck />
-            {t("Kiểm tra tin", "Check notice")}
+            {busy
+              ? t("Đang đối chiếu…", "Checking…")
+              : t("Kiểm tra tin", "Check notice")}
           </Button>
         </section>
-        <section className="panel stack" aria-live="polite">
+        <section
+          className="panel stack shield-report"
+          ref={result}
+          tabIndex={-1}
+          aria-live="polite"
+          aria-busy={busy}
+        >
           {!report ? (
             <>
               <span className="art" style={{ backgroundPosition: "100% 0" }} />
               <h2>
-                {t("AeroShield đối chiếu gì?", "What does AeroShield check?")}
+                {t(
+                  "TerraWing Shield đối chiếu gì?",
+                  "What does TerraWing Shield check?",
+                )}
               </h2>
               <p>
                 {t(
@@ -190,7 +214,7 @@ function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
                 )}
                 <h2>{status[report.status]}</h2>
               </div>
-              <p className="whitespace-pre-wrap">
+              <p className="whitespace-pre-wrap excerpt">
                 {highlight(text)} {highlight(url)}
               </p>
               {report.findings.map((f, i) => (
@@ -201,7 +225,8 @@ function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
                 </div>
               ))}
               {report.reference && (
-                <div className="stack">
+                <div className="stack reference">
+                  <h3>{t("Nguồn đối chiếu", "Reference source")}</h3>
                   {demo ? (
                     <strong>{report.reference.title}</strong>
                   ) : (

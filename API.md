@@ -68,3 +68,6 @@ Tin cần `title`, `sector`, `area`, `salary`, `education`, `required`, `demand`
 
 Lỗi nghiệp vụ trả `{"detail":"..." }`. Mã 401 yêu cầu đăng nhập lại, 403 thiếu quyền hoặc sai nguồn, 404 không có bản ghi được phép truy cập, 409 dữ liệu xung đột, 413 vượt kích thước, 415 sai loại tệp, 422 sai dữ liệu, 429 yêu cầu quá dày hoặc tài nguyên đang bận, 503 thiếu phông PDF. Trình duyệt cần dùng cùng tên địa chỉ xuyên suốt phiên, tránh đổi qua lại giữa `localhost` và `127.0.0.1`.
 
+
+## TerraWing V4.5
+Xem [hợp đồng](CONTRACT.md) cho POST /api/shiftway. Không dùng bảng hồ sơ cá nhân và không công bố microdata khảo sát.

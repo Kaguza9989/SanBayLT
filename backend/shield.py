@@ -1,6 +1,7 @@
 """Local comparison of notices. Never fetch input or present a domain as a guarantee."""
 
 import re
+from datetime import date
 from decimal import Decimal
 from unicodedata import normalize
 from urllib.parse import urlsplit
@@ -26,13 +27,13 @@ TAMPERED = (
 HISTORIC = {
     "title": "VIAGS Nội Bài · Hành lý · Đã hết hạn, chỉ tham khảo nghiên cứu",
     "url": "https://www.viags.vn/tuyen-dung/nhan-vien-phuc-vu-hanh-ly-viags-noi-bai",
-    "text": "VIAGS Nội Bài, nhân viên phục vụ hành lý. Từ THPT, đăng ký trực tuyến đến 28/09/2026. Liên hệ 0243 886 5002.",
+    "text": "VIAGS Nội Bài, nhân viên phục vụ hành lý. Từ THPT, đăng ký trực tuyến đến 30/12/2026. Liên hệ 0243 886 5002.",
     "simulated": False,
     "source": "VIAGS",
-    "deadline": "2026-09-28",
+    "deadline": "2026-12-30",
     "retrieved": "2026-12-30",
-    "updated": "2026-12-30",
-    "verification": "Đã đối chiếu trích đoạn công khai trên tên miền VIAGS. Không xác minh qua nhà tuyển dụng.",
+    "updated": "2026-12-31",
+    "verification": "Đã đọc mục yêu cầu và hạn đăng ký trên trang VIAGS ngày 31/12/2026. Đây là tóm tắt lịch sử. Chưa xác minh qua nhà tuyển dụng.",
 }
 MONEY = re.compile(
     r"\b(?:đặt cọc|cọc tiền|đóng cọc|nộp cọc|tiền cọc|đóng phí|phí giữ chỗ|thu phí|nộp phí|"
@@ -213,10 +214,10 @@ def check(text: str, url: str = "", *, sample_only: bool = False) -> dict:
                     licence[0],
                     "Bản tham chiếu không nêu điều kiện giấy phép lái xe.",
                 )
-        expected_date = "20/03/2027" if reference is SAMPLE else "28/09/2026"
-        for date in DEADLINE.finditer(text):
-            if f"{int(date[1]):02}/{int(date[2]):02}/{date[3]}" != expected_date:
-                issue("Ngày khác hạn đăng ký", date[0], expected_date)
+        expected_date = date.fromisoformat(reference["deadline"]).strftime("%d/%m/%Y")
+        for found in DEADLINE.finditer(text):
+            if f"{int(found[1]):02}/{int(found[2]):02}/{found[3]}" != expected_date:
+                issue("Ngày khác hạn đăng ký", found[0], expected_date)
         for condition in EXPERIENCE.finditer(text):
             if not NEGATION.search(
                 text[max(0, condition.start() - 55) : condition.start()]

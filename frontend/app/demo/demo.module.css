@@ -16,7 +16,12 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: 14px;
-  gap: 10px;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: var(--bg);
 }
 .tabs button {
   position: relative;
@@ -25,9 +30,8 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  min-height: 48px;
+  border-radius: 8px 8px 0 0;
   font-weight: 600;
 }
 .tabs b {
@@ -40,25 +44,32 @@
   border-radius: 8px;
 }
 .tabs button[aria-pressed="true"] {
-  background: linear-gradient(110deg, #074cc5, #095dde);
+  background: #064ebd;
   color: white;
   border-color: #095dde;
 }
 .tabMark {
   position: absolute;
-  inset: auto 24% -1px;
+  inset: auto 16% 0;
   height: 3px;
   border-radius: 4px;
-  background: #65f0da;
+  background: var(--signal);
   pointer-events: none;
 }
 .banner {
   margin-bottom: 16px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: clamp(17px, 1.5vw, 25px) clamp(18px, 2vw, 32px);
   background:
-    linear-gradient(90deg, #061d40 0%, #0e3564f2 46%, #1236631c 96%),
-    url(/terminal.webp) center 36% / cover;
+    linear-gradient(
+      90deg,
+      #061d40 0%,
+      #0a3565 45%,
+      #113661ba 62%,
+      #12366308 95%
+    ),
+    var(--terminal) right 31% / min(100%, 1000px) auto no-repeat,
+    #0a3565;
 }
 .banner span {
   display: flex;
@@ -76,8 +87,8 @@
 }
 .banner p {
   color: #e3f0ff;
-  max-width: min(65%, 55em);
-  font-size: 0.9rem;
+  max-width: min(61%, 55em);
+  font-size: 0.99rem;
 }
 .steps {
   display: flex;
@@ -180,7 +191,7 @@
   .banner {
     background:
       linear-gradient(100deg, #062044ee, #113869cf),
-      url(/terminal.webp) right center/cover;
+      var(--terminal) right center/cover;
   }
   .banner span {
     font-size: 0.76rem;
@@ -216,5 +227,173 @@
   .header,
   .banner {
     display: none;
+  }
+}
+
+.tabs small {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.tabs [aria-pressed="true"] small {
+  color: white;
+}
+.tabs button:hover:not([aria-pressed="true"]) {
+  background: var(--soft);
+}
+.header button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--soft);
+}
+.showcase :global(.scene) {
+  scroll-margin-top: 60px;
+}
+@media (min-width: 921px) {
+  .showcase {
+    font-size: 1rem;
+  }
+  .showcase :global(.panel) :is(label, small) {
+    font-size: 0.9rem;
+  }
+  .showcase :global(.panel) :is(input, textarea, select) {
+    font-size: 1rem;
+  }
+  .showcase :global(.panel) textarea {
+    min-height: 100px;
+  }
+  .steps li {
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 760px) {
+  .tabs {
+    position: relative;
+    gap: 4px;
+  }
+  .tabs button {
+    border-radius: 7px;
+    justify-content: start;
+  }
+  .tabs small {
+    display: none;
+  }
+  .header :global(.wrap) {
+    width: 94%;
+  }
+  .header :global(.logo) svg {
+    width: 27px;
+  }
+  .header :global(.logo) span {
+    font-size: 1.1rem;
+  }
+  .header button:global(.small) {
+    padding-inline: 7px;
+  }
+  .banner p {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 400px) {
+  .header button:global(.small) svg {
+    display: none;
+  }
+}
+@media (min-width: 921px) {
+  :global([data-projector="true"]) .showcase {
+    width: min(93%, 1560px);
+    font-size: 1.08rem;
+  }
+  :global([data-projector="true"]) .showcase :is(button, label, small, td, th) {
+    font-size: 1rem;
+  }
+  :global([data-projector="true"]) .showcase :is(input, textarea, select) {
+    font-size: 1.08rem;
+  }
+}
+
+.banner p {
+  text-wrap: pretty;
+}
+@media (min-width: 921px) and (max-height: 810px) {
+  .showcase:global(.work) {
+    padding-top: 8px;
+  }
+  .banner {
+    padding-block: 14px;
+  }
+  .steps {
+    margin: 13px 0;
+  }
+  .showcase :global(.panel) textarea {
+    min-height: 92px;
+  }
+}
+@media (min-width: 921px) {
+  .header button:global(.ghost)[aria-pressed] {
+    width: auto;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .header button:global(.ghost)[aria-pressed]::after {
+    content: attr(title);
+    font-size: 0.83rem;
+  }
+}
+
+.showcase > :global(.scene) > :global(.skeleton) {
+  min-height: max(500px, 64svh);
+}
+.storyLauncher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--blue) 28%, var(--line));
+  box-shadow: var(--shadow-sm);
+}
+.launcherCopy {
+  display: grid;
+  gap: 4px;
+  max-width: 68ch;
+}
+.launcherKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--green);
+}
+@media (max-width: 760px) {
+  .projectorLabel {
+    display: none;
+  }
+  .storyLauncher {
+    padding: 12px 14px;
+  }
+}
+:global([data-projector="true"]) .showcase {
+  --line: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+:global([data-projector="true"]) .demoFootNote {
+  opacity: 0.85;
+}
+@media (min-width: 921px) {
+  :global([data-projector="true"]) .showcase {
+    width: min(94%, 1600px);
+    font-size: 1.12rem;
+  }
+  :global([data-projector="true"]) .showcase h1 {
+    font-size: clamp(1.85rem, 2.8vw, 2.75rem);
+  }
+  :global([data-projector="true"]) .showcase :is(button, label, td, th) {
+    font-size: 1.04rem;
+  }
+  :global([data-projector="true"]) .showcase :is(input, textarea, select) {
+    font-size: 1.1rem;
   }
 }

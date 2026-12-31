@@ -57,7 +57,10 @@ def main() -> None:
     assert plan["vs_greedy"]["trained"] == plan["trained"] - greedy["trained"]
     assert all(0 <= m["skill_fit_pct"] <= 100 for m in plan["methods"])
     print({k: plan[k] for k in ("status", "population", "trained", "spent")})
-    print("AeroLink smoke OK")
+    get("/shiftway")
+    cases = get("/api/shiftway", {})
+    assert cases[0]["work"]["back"] is None and cases[3]["work"]["back"]
+    print("TerraWing smoke OK")
 
 
 if __name__ == "__main__":

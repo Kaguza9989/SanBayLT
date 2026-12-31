@@ -56,3 +56,6 @@ Ví dụ cấu trúc, các số 0 dùng để mô tả kiểu dữ liệu. Giá 
 4. **Đặt lại** khôi phục tham số ban đầu của kịch bản trình diễn hoặc của màn hình mô phỏng. Các thay đổi chỉ tồn tại trong trang hiện hành.
 
 Trên giao diện tiếng Anh, các tên ngành, nhóm kỹ năng, khóa học và địa danh giữ tiếng Việt để đối chiếu với danh mục. Tiền và số lượng dùng định dạng Việt Nam. Các số tổng hợp chỉ hỗ trợ phân tích kịch bản, chưa được hiệu chỉnh theo nhu cầu vận hành ngoài thực địa.
+
+## TerraWing V4.5
+Kịch bản 90 giây mới không thay đổi các mô phỏng ngành cũ. Xem [mô hình lịch](docs/learning/04_GIAI_THICH_SHIFTWAY.md) và [giải thích ngân sách](docs/learning/03_GIAI_THICH_THUAT_TOAN_TOI_UU.md).

@@ -1,3 +1,11 @@
+# TerraWing Đồng Nai · hướng dẫn hiện hành
+
+Mở [demo](http://localhost:3000/demo), chọn **Phát hành trình 90 giây**. Xem [khôi phục khi gặp lỗi](docs/learning/07_HUONG_DAN_DEMO.md) và [lời nói 5 phút](docs/competition/THUYET_TRINH.md).
+
+---
+
+**Tài liệu các phiên bản trước được lưu để tra cứu**
+
 # Trình diễn trước hội đồng
 
 Xem [lời thoại 90 giây và các trường hợp dự phòng](docs/DEMO_SCRIPT.md).

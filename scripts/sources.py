@@ -29,5 +29,5 @@ for line in text.splitlines():
 if not rows:
     raise ValueError("No source records")
 (root / "frontend/lib/sources.json").write_text(
-    json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
 )

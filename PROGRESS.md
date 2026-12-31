@@ -1,6 +1,63 @@
-# Tiến độ AeroLink Đồng Nai
+# Tiến độ TerraWing Đồng Nai · V6 · 31/12/2026
 
-**Mới nhất · V3** — [Bàn giao](HANDOFF.md) · [Minh chứng](docs/VALIDATION_REPORT.md) · [Kiểm thử](docs/qa/v3/README.md) · [Thuyết minh](docs/HO_SO_NHAP.pdf). Xem các giai đoạn 0–7 cuối tệp. Các mốc bên trên thuộc phiên trước.
+DNTU SKYROOTS · [Bàn giao](docs/qa/v6/HANDOFF.md) · [Nhật ký phát hành](docs/qa/v6/PROGRESS.md) · [Kiểm tra](docs/qa/v6/PRODUCTION_TESTS.md) · [Khôi phục](docs/qa/v6/ROLLBACK_GUIDE.md).
+
+Bản public tách khỏi dữ liệu, tài khoản và tải tệp cục bộ. Đã kiểm tra trên QA 55433 và staging 3100/8110. Xem báo cáo V6 để biết trạng thái phát hành. Nội dung dưới đây là lịch sử của các phiên trước.
+
+---
+
+# Tiến độ TerraWing Đồng Nai · V5
+
+**V5 · Kiểm định khoa học và mức sẵn sàng dự thi · 31/12/2026** · DNTU SKYROOTS. [Bàn giao và chỉ mục 15 báo cáo](docs/qa/v5/HANDOFF.md) · [Kết luận](docs/qa/v5/SCIENTIFIC_VALIDATION.md) · [Kiểm thử](docs/qa/v5/FINAL_TEST_REPORT.md) · [Thể lệ](docs/qa/v5/COMPETITION_COMPLIANCE.md).
+
+- [Website](http://localhost:3000) · [Demo](http://localhost:3000/demo) · [ShiftWay](http://localhost:3000/shiftway). Dùng START.bat, STOP.bat, sau khi dừng dùng VERIFY.bat để tự kiểm. Bản chính khởi động lại, PostgreSQL 55432 tự phục hồi lúc 10:50:08. Sáu GET đạt lúc 10:51. Giữ DB và khóa. Không commit, push hay triển khai.
+- V5 giữ bố cục V4.6, sửa AI và đọc CV, điều kiện chuyển tuyến, lịch bận và nghỉ, xử lý không học, lương chưa biết, lưu tạm hồ sơ và nguồn lịch sử. [Nhật ký và sao lưu](docs/qa/v5/PROGRESS.md). VERIFY đạt Ruff, 146 pytest, lint, build 16/16, TypeScript, smoke, 49 Playwright. 20 ảnh sáng/tối. Staging cục bộ đạt. [Cảnh báo Pillow](docs/qa/v5/SECURITY_REVIEW.md) còn mở.
+- [Thực nghiệm](docs/qa/v5/EXPERIMENT_RESULTS.md) tại 500 hồ sơ mô phỏng, lịch phối hợp tăng trung bình 41,33 suất so với gốc. Không chứng minh thêm việc làm. CP-SAT hòa ưu tiên gói rẻ về số suất ở 510/510 cặp. [Cần rà công bằng](docs/qa/v5/SENSITIVITY_ANALYSIS.md). Không có nhãn độc lập, khảo sát cư dân hoặc bằng chứng triển khai thực địa. Chưa xác nhận mẫu và URL nộp.
+
+## Lịch sử trước V5
+
+<!-- end-v5 -->
+
+**31/12/2026 · Mốc trước là TerraWing Đồng Nai V4.6 (Design Excellence) của DNTU SKYROOTS.** [Mở trang chủ](http://localhost:3000) · [Trình diễn 90 giây](http://localhost:3000/demo) · [ShiftWay](http://localhost:3000/shiftway) · [Bàn giao V4.6](docs/qa/v4.6/HANDOFF.md) · [So sánh ảnh](docs/qa/v4.6/compare.html) · [Video MP4](docs/qa/v4.6/TerraWing-V4.6-Demo.mp4).
+
+## V4.6 · Design Excellence · 31/12/2026
+
+Sao lưu an toàn 1.022 tệp V4.5 chưa commit tại `.runtime/v46/backup-v45-before.zip` (CRC `bad=None`) và giữ nguyên toàn bộ thuật toán nghiên cứu, lược đồ CSDL, API contract và `.runtime/pgdata`.
+
+- **Art Direction & Design System:** Thiết lập bảng màu nguyên bản *Cánh đồng → Chuyển đổi → Đường băng → Cánh bay* (`#f6f7f2` phù sa ấm, `#0a7256` xanh ruộng đồng, `#0a56c2` xanh cánh bay, `#ea6c15` cam tín hiệu đường băng; chế độ tối buồng lái `#07131f`), hệ 6 màu biểu đồ an toàn tương phản, đưa **ShiftWay** lên thanh điều hướng chính. [DESIGN_SYSTEM.md](docs/qa/v4.6/DESIGN_SYSTEM.md).
+- **Trang chủ & Câu chuyện 8 chặng (`/`):** Bổ sung lớp ruộng bậc thang nối đường băng vào hero SVG, 2 CTA rõ (*Khám phá lộ trình chuyển nghề*, *Xem demo 90 giây*), xây dựng `StoryArc` đủ 8 chặng `01 → 08` truy nguồn thực nghiệm, thay 4 ô ảnh trống bằng 7 thẻ hệ sinh thái với huy hiệu vector sắc nét ở cả hai chế độ màu.
+- **ShiftWay & Biểu đồ dữ liệu:** Nâng cấp bản đồ hành lang ShiftWay thích ứng sáng/tối, thêm nhãn giờ động tại từng điểm đón/đổi xe, thanh dòng thời gian ca (`ShiftBar`), thẻ so sánh Trước/Sau `A ↔ D`, 3 tình huống thử nhanh cho giám khảo; thêm biểu đồ dòng tiền 12 tháng + mốc hòa vốn (90%/100%/110%) và cơ cấu chi phí ở *Thu nhập*, biểu đồ 3 thuật toán & phân rã nguyên nhân chưa tiếp cận ở *Policy Lab*, biểu đồ đóng góp điểm tại `/career`, thanh thiếu hụt kỹ năng tại `/dashboard`, nối liền hồ sơ `/career` → `/shiftway` qua `sessionStorage` và tự động dự phòng SVG khi tắt Canvas/WebGL.
+- **Chế độ trình diễn 90 giây (`/demo`):** Thêm nút **Máy chiếu** độc lập (chữ lớn tương phản cao, phím `P`), khung khởi động 6 nhịp, thanh tiến độ 90 giây, phím tắt `←/→/Space/1–6/R/F/P`, tự chuyển *Thao tác trực tiếp* và giữ nguyên giá trị slider khi chuyển bước.
+- **Kiểm thử & Hiệu năng đo thực tế (trên QA cổng 55433):**
+  - Ruff **0 lỗi**, Pytest **96/96** (11,73 s), ESLint **0 lỗi/0 cảnh báo**, TypeScript **0 lỗi**, Next.js 16.5.3 production build **16/16**, Smoke **OK**.
+  - Playwright **46/46 đạt** (1,8 phút), gồm toàn bộ 43 bài V4.5 nguyên gốc và 3 bài V4.6 mới (`v46-design.spec.ts`), **0 vi phạm axe WCAG 2.0/2.1 A & AA** ở cả sáng và tối.
+  - Quét responsive 8 cỡ (360–1920 px) × 2 màu × 6 trang: **96/96 đạt**, 0 tràn ngang, 0 lỗi console.
+  - **Lighthouse 13.9.1 (30 lượt = 5 trang × Mobile & Desktop × 3 lượt):** Toàn bộ **30/30 lượt đạt 100/100/100/100** (Perf / A11y / Best Practices / SEO). Đặc biệt `/career` di động tăng từ **89 → 100** (LCP 3,771 s → **0,904 s**, CLS 0,052 → **0,00009**), `/` di động LCP giảm từ 1,654 s → **1,056 s**.
+  - Đã ghi và kiểm tra `docs/qa/v4.6/TerraWing-V4.6-Demo.mp4` (H.264 1440×900, 25 fps, 23,8 s).
+- **Phần chưa xác nhận & giới hạn giữ nguyên:** Chưa có khảo sát người dân thực địa, chưa xác nhận lịch xe/tin tuyển/học phí thực tế từ đối tác, chưa đo tốc độ/trợ năng trên điện thoại vật lý (Safari/Android) và chưa triển khai công khai. Không commit, push hay deploy.
+
+---
+
+# Lưu trữ mốc TerraWing Đồng Nai · V4.5
+
+**31/12/2026 · Bản hiện hành là TerraWing Đồng Nai V4.5 của DNTU SKYROOTS.** [Mở demo](http://localhost:3000/demo) · [Bàn giao và khôi phục](docs/qa/v4.5/HANDOFF.md) · [Kiểm thử](docs/qa/v4.5/README.md) · [Học và tự kiểm chứng](docs/learning/README.md) · [Bộ dự thi](docs/competition/README.md).
+
+## 09:35 ngày 31/12/2026 · Đã tiếp tục sau gián đoạn
+
+Phần mềm do một thành viên phụ trách với AI coding agent. Cây làm việc trên nhánh main chứa cả V4 và V4.5 chưa commit, HEAD 909426a. Đã lưu bản thay đổi trước nâng cấp và khi tiếp quản ở .runtime/v45. Giữ cụm PostgreSQL và khóa hiện hữu. Không khôi phục ZIP cũ đè lên thư mục này.
+
+- Từ V4 đã đồng bộ thương hiệu hiển thị, giữ định danh kỹ thuật. Nối tư vấn và so kỹ năng trước/sau → chi phí, ba kịch bản thu nhập → ShiftWay kiểm cả chiều về → Policy Lab → Passport. Có [demo 90 giây](http://localhost:3000/demo), [sổ minh chứng](http://localhost:3000/sources#proof), [hồ sơ thực địa](docs/field/README.md) và [ba PDF](output/pdf).
+- [Thực nghiệm](docs/competition/THUC_NGHIEM.md) trên 30 bộ hồ sơ mô phỏng, mỗi bộ 120 người. Tái tính khớp 8 trường của 360 dòng. Giữ quỹ 68 triệu đồng, số suất CP-SAT trung bình từ 30,70 lên 36 khi phối hợp lịch. Bằng cách ưu tiên gói rẻ về số suất ở mọi cặp. Chưa tính chi phí dời lịch. Chưa có xác nhận từ thực địa hoặc nhãn độc lập.
+- Sau sửa selector chuyển động ở trang tư vấn, Ruff, ESLint, TypeScript, build 16/16, smoke, 96 pytest và 43 Playwright đạt. PostgreSQL QA 55433 tự phục hồi sau gián đoạn. [Bộ ảnh hai chế độ màu](docs/qa/v4.5/compare.html) có 176 trạng thái tại 8 cỡ. Lighthouse di động trang tư vấn trung vị 89, dưới mục tiêu 90. Chưa thử trên điện thoại thật.
+- Bản staging giới hạn đã qua kiểm tra cục bộ. Đã dừng staging, QA và chạy lại START.bat. [Kiểm tra bản chính chỉ đọc](docs/qa/v4.5/logs/health.txt) đạt 6/6. Dùng STOP.bat để dừng, VERIFY.bat để kiểm riêng sau khi dừng, START.bat để mở lại. Xem [khôi phục demo](docs/learning/07_HUONG_DAN_DEMO.md).
+- Tiếp theo cần xác nhận mẫu, đường nộp, quy tắc tương tác và đóng góp thực tế theo [checklist](docs/competition/V4.5_COMPLIANCE.md). Bản public chưa được xác minh trên hạ tầng thật. Không commit, push, triển khai, đăng bài hay gửi hồ sơ.
+
+## Lưu trữ các mốc AeroLink V3 và V4
+
+**31/12/2026 · Mốc cũ V4.** [Mở demo](http://localhost:3000/demo) · [Bàn giao và kiểm thử](docs/qa/v4/README.md) · [Đối chiếu](docs/qa/v4/compare.html). Xem các mốc V4 cuối tệp. Phần V3 dưới đây là lịch sử.
+
+
+**Mốc cũ · V3** — [Bàn giao](HANDOFF.md) · [Minh chứng](docs/VALIDATION_REPORT.md) · [Kiểm thử](docs/qa/v3/README.md) · [Thuyết minh](docs/HO_SO_NHAP.pdf). Xem các giai đoạn 0–7 cuối tệp. Các mốc bên trên thuộc phiên trước.
 
 **30/12/2026 · Bản trình diễn cục bộ trên Windows x64.** [Trang chủ](http://localhost:3000) · [Bốn tình huống demo](http://localhost:3000/demo) · [Kiểm tra API và CSDL](http://localhost:3000/api/health)
 
@@ -134,3 +191,43 @@ Chưa tìm được mẫu hồ sơ và liên kết đăng ký chính thức tron
 - Bản đồ có vòng sáng 680 ms khi đổi điểm việc làm và hộp thông tin mở trong 220 ms. Khi bật giảm chuyển động, hai hiệu ứng đều tắt. Đã khắc phục hai hộp cùng tồn tại lúc chuyển việc nhanh bằng cách tắt fadeAnimation của Leaflet. Bài kiểm thử mới tại frontend/tests/map-motion.spec.ts kiểm tra chuột, bàn phím, giảm chuyển động và đóng hộp.
 - QA biệt lập ở .runtime/web-skills-2305/Preview, SQLite tạm, web 3111 và API 8211, không dùng cơ sở dữ liệu chính. Build production 14/14 trang tĩnh, ESLint và TypeScript đạt, pytest 76/76 trong 18,93 giây. Playwright đạt 34/34 trong 1,6 phút. Sau khi có thêm bài về độ dài thanh nghiên cứu, nhóm chuyển động đạt 5/5, trong đó 4 bài đã có trong lượt 34. Cấu hình thử đổi cổng sang 8212 không hợp lệ vì Next đã lưu đường dẫn 8211 lúc build. Kết quả lấy từ lượt chạy đúng cổng trong preview-browser.txt và motion2.txt.
 - Kiểm tra trực quan trang chủ và bản đồ trên Chromium 1366 × 820 sáng và 390 × 844 tối. Lưu trong .runtime/web-skills-2305 gồm hero-light.png, hero-dark.png, preview-light.png, preview-dark.png, video thực tế AeroLink-motion.mp4 và gói 36 skill AeroLink-web-skills.zip. Chưa đo tốc độ khung hình trên điện thoại vật lý. Không cập nhật gói dự thi V3.
+
+## Chuyển động AeroLink · Kiểm tra trên PostgreSQL cục bộ ngày 30/12/2026
+
+- Trang chủ dùng đường bay SVG vẽ một lần, mở cảnh sân bay trong 2,4 giây, tiêu đề và hành động lần lượt hiện lên. Dùng Framer Motion cho chỉ mục điều hướng và kịch bản demo, CSS cho bước tiến độ, hộp thoại, thẻ, tiêu đề hồ sơ nguồn và thanh minh chứng. IntersectionObserver trì hoãn chuyển động ngoài màn hình. Không thêm phụ thuộc npm. Khi giảm chuyển động, giữ thông tin và trạng thái cuối, tắt hiệu ứng không thiết yếu và cuộn mượt.
+- Đã loại bỏ nháy nền sáng và thẻ khi React tiếp quản. Đã sửa nét bay mờ trên điện thoại tối và điểm sáng bị cắt ở 1920 × 768. Đối chiếu khung hình ở 160, 980, 1450, 2500 ms và khi bật giảm chuyển động. Ảnh ghép cục bộ ở `.runtime/motion-check/stages.jpg`. Đã ghi video trình duyệt `.runtime/motion-check/AeroLink-preview.mp4` 1440 × 900, 17,04 giây, cắt bớt khoảng chờ tải. FFmpeg giải mã trọn tệp không báo lỗi.
+- Trên CSDL QA riêng cổng 55433, build production Next.js 14/14, npm.cmd run lint, npm.cmd run typecheck, Ruff, pip check, scripts/smoke.py đều đạt. Pytest 76/76 trong 17,40 giây. Lượt kiểm tra chuyển động ban đầu có 1 lỗi trên 4 bài do popup Leaflet cũ còn trong DOM. Sau sửa và bổ sung bài biểu đồ, chạy npm.cmd test --prefix frontend đạt 35/35 trong 1,5 phút, kể cả 5 bài bản đồ và chuyển động, kiểm tra tự động WCAG, bàn phím và hoạt động ngoại tuyến. Nhật ký ở `.runtime/motion-check` gồm build3.txt, types3.txt, lint3.txt, backend3.txt, smoke3.txt và suite.txt.
+- Script visual và visual-states kiểm tra 156 ảnh trang và 120 ảnh theo trạng thái ở sáu độ rộng từ 360 đến 1920 px. Đã xem mẫu ảnh sáng và tối. Sau bản sửa Leaflet, kiểm tra thêm 48 ảnh của trang chủ, demo, nguồn và bản đồ. Không phát hiện tràn ngang toàn trang. Bốn ảnh ghép do lượt kiểm tra bổ sung ghi vào docs/qa/competition đã được tách sang `.runtime/motion-check/verified/contact` và khôi phục ảnh gốc, đối chiếu khớp từng byte. Chưa đo tốc độ khung hình trên thiết bị thật hoặc kiểm tra trên Safari và Firefox.
+- Đã STOP.bat cụm QA và START.bat bản chính. Chỉ các cổng dự án 3000, 8100, 55432 lắng nghe trên 127.0.0.1. API trả ok, trang chủ, /demo, /map và /sources trả HTTP 200. Đã giữ dữ liệu chính, khóa cục bộ và bản đóng gói V3. Mã và bộ skill được ghi nhận ở 909426a trong lúc phiên khác đồng bộ Git.
+
+## Cập nhật Vercel · 30/12/2026
+
+- Hai dự án production đều READY, có metadata aeroSource trùng commit 909426a69f5533bd3358054c41f4e351398d7d9b. Trang [AeroLink](https://aerolink-dntu.vercel.app) chạy dpl_3wmPScHv4RvHJQhAUnX1koiwwvdD, API chạy dpl_36rv7tYQR3F2nqEsLGamGnxiESdE. Truy cập công khai GET /, /demo, /map, /sources, /api/catalog, /api/health và CSS trả 200. CSS đã có draw-route và prefers-reduced-motion. Đã thu hồi cả hai khóa tự tạo bởi vercel curl khi xem trước.
+- Bản trình diễn dùng LSA và danh mục mô phỏng, tách khỏi dữ liệu, tài khoản và tải CV cục bộ. Chuẩn bị thư mục .runtime/vercel-909426a từ mã Git và cấu hình công khai của đợt trước, thêm rejected vào bộ xử lý match. Dự án Vercel chưa liên kết GitHub tự động.
+- Kiểm thử cục bộ trên bản sao cấu hình demo tại 3137 và 8237. Build, typecheck đạt, lint có một cảnh báo window.location.assign của nút mở demo. Lượt đầu 10/11 Playwright vì bài kiểm tra liên kết đối chiếu giả định thứ hạng đầu thuộc nhóm kho vận. Sau khi chọn Nhân viên kho vận trong bản kiểm thử riêng cho LSA, đạt 11/11. Không thay đổi xếp hạng hoặc bài gốc trong kho. Đã xem public-dark.png và public-light.png. Pytest của kho đạt 76/76. Chỉ kiểm tra đọc trên production.
+
+## V4 · 31/12/2026 · Đối chứng
+
+Nguồn 909426a, giữ hai nhật ký sửa dở và sao lưu giao diện ở .runtime/v4. Đã đọc hướng dẫn dự án, hợp đồng, tài liệu Next.js cục bộ và rà 36 SKILL.md. QA riêng PostgreSQL 55433. Ảnh trước sửa ở docs/qa/v4/before, ảnh PNG riêng trong .runtime/v4/before. Hướng thiết kế dùng Be Vietnam Pro, xanh navy, đường bay cyan và mốc cam. Tách máy bay bằng clip SVG, giữ nguyên ảnh gốc, thêm hành trình năm bước. Chưa sửa nghiệp vụ.
+
+### V4 · Vòng 1
+
+Đã tạo Airport và Journey, cập nhật điều hướng, chuyển động theo dữ liệu tư vấn, đồ thị và lộ trình, biểu đồ phân bổ, dashboard, Leaflet, AeroShield và chế độ trình chiếu. Thanh phân bổ dùng scaleX với nhãn số cuối cùng từ phản hồi, không đếm qua các số trung gian. Giữ nguyên API và dữ liệu nghiên cứu. Đang chạy build và chuẩn bị quan sát trên Chromium.
+
+### V4 · Vòng 2
+
+Build 14/14, lint và pytest 76/76. Đã chụp 180 ảnh trên Chromium. Đã xem ảnh sáng, tối và khung video. Nhóm kiểm tra đầu đạt 14/17. Trace chỉ ra map.stop() chạy sau khi Leaflet đã gỡ khung, gây lỗi đặt lại demo và báo cáo trống. Ở 1920 × 768, điểm cam vượt mép trên. Đã chuyển lệnh dừng pan sang lúc tạo lớp mới, tăng chiều cao tối thiểu, làm mềm đường nối mây, thu gọn demo ở màn hình thấp và điều chỉnh khoảng cách chữ trên tablet. Đang xác nhận lại.
+
+### V4 · Vòng 3
+
+Đã xác nhận sửa lỗi thoát Leaflet và mốc bay. Video nháp 18 giây chạy qua A–D, đặt lại và bản đồ, không có lỗi JavaScript. Kiểm tra lại 2/3 bài lỗi đã đạt, một bài chạy tiếp đến axe và phát hiện nhãn biểu đồ không khớp. Đã dùng chữ hiện có cho tên truy cập, bổ sung chi phí cho trình đọc. Lighthouse 13.9.1 mô phỏng di động lần đầu cho trang chủ 91 điểm, LCP 3,46 s và demo 89 điểm, LCP 3,23 s, CLS 0,1155. Trace chỉ ra ảnh 189 KB và chân trang demo bị đẩy xuống khi nhận danh mục. Đã dành chỗ cho nội dung demo và ưu tiên ảnh 1200 px qua trình tối ưu cục bộ của Next.js. Đang đo lại.
+
+### V4 · Hoàn tất và mở bản cục bộ ngày 31/12/2026
+
+[Biên bản](docs/qa/v4/README.md) · [Ảnh đối chiếu](docs/qa/v4/compare.html) · [Video MP4](docs/qa/v4/AeroLink-V4.mp4) · [Hiệu năng](docs/qa/v4/PERFORMANCE.md) · [Skill](docs/qa/v4/SKILLS.md) · [Log](docs/qa/v4/tests.txt)
+
+- Vòng cuối đã trì hoãn ảnh dải khám phá, giữ bản ảnh gốc cho màn hình rộng, chỉnh banner máy chiếu và đường nối trên điện thoại. Kiểm tra lại nhóm bổ sung 5/5 gồm bài axe đã lỗi. Build 14/14, lint, typecheck, smoke, pytest 76/76 trong 15,73 giây và Playwright 39/39 trong 1,7 phút trên QA. Gồm 9 bài chuyển động và bản đồ. Không thay đổi kiểm thử cũ.
+- Đối chứng 204 ảnh. Sau sửa 276 ảnh trang và trạng thái, 48 ảnh bổ sung, sáu cỡ, sáng và tối. Không phát hiện tràn ngang toàn trang, lỗi console hoặc hydration trong lượt cuối. Xem mẫu ảnh và khung hình. Kiểm tra 85 cặp ảnh trên compare.html và giải mã MP4 H.264 1440 × 900, 25 fps, 93,16 giây. Video ghi từ Chromium đã chặn mạng ngoài, không có thuyết minh.
+- Ba lượt Lighthouse di động cho mỗi trang trên bản cuối đều 100/100, trung vị LCP 1,655 s cho cả hai. CLS 0,00069 trên / và 0,00017 trên /demo. Thử rAF riêng trên desktop đạt 58,8 và 59,6 Hz. CPU chậm 4 lần còn 47,1 và 50,6 Hz, thấp hơn đối chứng 53 và 51,5 Hz. Chưa có INP thực địa, chưa thử thiết bị thật hoặc trình duyệt khác.
+- Đã dừng QA bằng STOP.bat với AEROLINK_QA=1, gỡ biến QA và chạy START.bat. PostgreSQL chính phát hiện phiên trước dừng bất thường, tự phục hồi và sẵn sàng lúc 08:13:55 theo .runtime/pg.log. Giữ cụm cũ và khóa cục bộ. Health trả ok, /, /demo, /map, /simulation trả 200. Chỉ lắng nghe 127.0.0.1 tại 3000, 8100, 55432. Không chạy tích hợp trên cụm chính.
+- Mã V4 ở thư mục làm việc, chưa commit. Không push, không deploy, không ghi đè bản công khai hoặc ZIP V3. Không sửa backend, thuật toán và nghiên cứu. Tệp tạm, log gốc và công cụ đo ở .runtime/v4. Lần tiếp theo dùng hướng dẫn QA ở README, tránh ghi đè ảnh V3 và V4.

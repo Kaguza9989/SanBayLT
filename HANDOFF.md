@@ -1,4 +1,39 @@
-# Bàn giao AeroLink Đồng Nai · V3
+# Bàn giao TerraWing Đồng Nai · V6 · 31/12/2026
+
+DNTU SKYROOTS · [Bàn giao](docs/qa/v6/HANDOFF.md) · [Nhật ký phát hành](docs/qa/v6/PROGRESS.md) · [Kiểm tra](docs/qa/v6/PRODUCTION_TESTS.md) · [Khôi phục](docs/qa/v6/ROLLBACK_GUIDE.md).
+
+Bản public tách khỏi dữ liệu, tài khoản và tải tệp cục bộ. Đã kiểm tra trên QA 55433 và staging 3100/8110. Xem báo cáo V6 để biết trạng thái phát hành. Nội dung dưới đây là lịch sử của các phiên trước.
+
+---
+
+# Bàn giao TerraWing Đồng Nai · V5
+
+**V5 · Kiểm định khoa học và mức sẵn sàng dự thi · 31/12/2026** · DNTU SKYROOTS. [Bàn giao và chỉ mục 15 báo cáo](docs/qa/v5/HANDOFF.md) · [Kết luận](docs/qa/v5/SCIENTIFIC_VALIDATION.md) · [Kiểm thử](docs/qa/v5/FINAL_TEST_REPORT.md) · [Thể lệ](docs/qa/v5/COMPETITION_COMPLIANCE.md).
+
+- [Website](http://localhost:3000) · [Demo](http://localhost:3000/demo) · [ShiftWay](http://localhost:3000/shiftway). Dùng START.bat, STOP.bat, sau khi dừng dùng VERIFY.bat để tự kiểm. Bản chính khởi động lại, PostgreSQL 55432 tự phục hồi lúc 10:50:08. Sáu GET đạt lúc 10:51. Giữ DB và khóa. Không commit, push hay triển khai.
+- V5 giữ bố cục V4.6, sửa AI và đọc CV, điều kiện chuyển tuyến, lịch bận và nghỉ, xử lý không học, lương chưa biết, lưu tạm hồ sơ và nguồn lịch sử. [Nhật ký và sao lưu](docs/qa/v5/PROGRESS.md). VERIFY đạt Ruff, 146 pytest, lint, build 16/16, TypeScript, smoke, 49 Playwright. 20 ảnh sáng/tối. Staging cục bộ đạt. [Cảnh báo Pillow](docs/qa/v5/SECURITY_REVIEW.md) còn mở.
+- [Thực nghiệm](docs/qa/v5/EXPERIMENT_RESULTS.md) tại 500 hồ sơ mô phỏng, lịch phối hợp tăng trung bình 41,33 suất so với gốc. Không chứng minh thêm việc làm. CP-SAT hòa ưu tiên gói rẻ về số suất ở 510/510 cặp. [Cần rà công bằng](docs/qa/v5/SENSITIVITY_ANALYSIS.md). Không có nhãn độc lập, khảo sát cư dân hoặc bằng chứng triển khai thực địa. Chưa xác nhận mẫu và URL nộp.
+
+## Lịch sử trước V5
+
+<!-- end-v5 -->
+
+**31/12/2026 · Mốc trước là TerraWing Đồng Nai V4.5 của DNTU SKYROOTS.** [Mở demo](http://localhost:3000/demo) · [Bàn giao và khôi phục](docs/qa/v4.5/HANDOFF.md) · [Kiểm thử](docs/qa/v4.5/README.md) · [Học và tự kiểm chứng](docs/learning/README.md) · [Bộ dự thi](docs/competition/README.md).
+
+## 09:35 ngày 31/12/2026 · Đã tiếp tục sau gián đoạn
+
+Phần mềm do một thành viên phụ trách với AI coding agent. Cây làm việc trên nhánh main chứa cả V4 và V4.5 chưa commit, HEAD 909426a. Đã lưu bản thay đổi trước nâng cấp và khi tiếp quản ở .runtime/v45. Giữ cụm PostgreSQL và khóa hiện hữu. Không khôi phục ZIP cũ đè lên thư mục này.
+
+- Từ V4 đã đồng bộ thương hiệu hiển thị, giữ định danh kỹ thuật. Nối tư vấn và so kỹ năng trước/sau → chi phí, ba kịch bản thu nhập → ShiftWay kiểm cả chiều về → Policy Lab → Passport. Có [demo 90 giây](http://localhost:3000/demo), [sổ minh chứng](http://localhost:3000/sources#proof), [hồ sơ thực địa](docs/field/README.md) và [ba PDF](output/pdf).
+- [Thực nghiệm](docs/competition/THUC_NGHIEM.md) trên 30 bộ hồ sơ mô phỏng, mỗi bộ 120 người. Tái tính khớp 8 trường của 360 dòng. Giữ quỹ 68 triệu đồng, số suất CP-SAT trung bình từ 30,70 lên 36 khi phối hợp lịch. Bằng cách ưu tiên gói rẻ về số suất ở mọi cặp. Chưa tính chi phí dời lịch. Chưa có xác nhận từ thực địa hoặc nhãn độc lập.
+- Sau sửa selector chuyển động ở trang tư vấn, Ruff, ESLint, TypeScript, build 16/16, smoke, 96 pytest và 43 Playwright đạt. PostgreSQL QA 55433 tự phục hồi sau gián đoạn. [Bộ ảnh hai chế độ màu](docs/qa/v4.5/compare.html) có 176 trạng thái tại 8 cỡ. Lighthouse di động trang tư vấn trung vị 89, dưới mục tiêu 90. Chưa thử trên điện thoại thật.
+- Bản staging giới hạn đã qua kiểm tra cục bộ. Đã dừng staging, QA và chạy lại START.bat. [Kiểm tra bản chính chỉ đọc](docs/qa/v4.5/logs/health.txt) đạt 6/6. Dùng STOP.bat để dừng, VERIFY.bat để kiểm riêng sau khi dừng, START.bat để mở lại. Xem [khôi phục demo](docs/learning/07_HUONG_DAN_DEMO.md).
+- Tiếp theo cần xác nhận mẫu, đường nộp, quy tắc tương tác và đóng góp thực tế theo [checklist](docs/competition/V4.5_COMPLIANCE.md). Bản public chưa được xác minh trên hạ tầng thật. Không commit, push, triển khai, đăng bài hay gửi hồ sơ.
+
+## Lưu trữ các mốc AeroLink V3 và V4
+
+**31/12/2026 · Mốc cũ V4.** [Mở demo](http://localhost:3000/demo) · [Bàn giao và kiểm thử](docs/qa/v4/README.md) · [Đối chiếu](docs/qa/v4/compare.html). Xem các mốc V4 cuối tệp. Phần V3 dưới đây là lịch sử.
+
 
 Mục tiêu của DNTU AIRSHIFT (tên dự kiến) là chứng minh một đường chuyển nghề có thể tra cứu ở Đồng Nai và so sánh cách phân bổ suất học theo thể lệ sơ khảo. Đọc từ mốc cuối để tiếp quản, tra lệnh trong [README](README.md). Chỉ làm trong C:\SanBayLT, giữ .runtime, .models và thay đổi chưa commit. Không đẩy mã, triển khai hoặc nộp bài khi chưa có yêu cầu mới.
 
@@ -107,3 +142,36 @@ Trong lúc làm, main và origin/main được cập nhật tới 95c7f36, một
 
 ### Hoàn tất kiểm thử skill và bản đồ · 30/12/2026
 Bản sao Preview đã qua build, lint, typecheck, pytest 76/76, Playwright 34/34 và kiểm tra bổ sung nhóm chuyển động 5/5 gồm một bài mới. Đã xem ảnh hai chế độ màu và video chuyển động. Xem PROGRESS.md và .agents/WEB_SKILLS.md. Video và gói skill riêng ở .runtime/web-skills-2305. Không đổi thư viện, PostgreSQL, khóa, gói V3 hoặc dịch vụ chính. Chưa commit hoặc đẩy các thay đổi giao diện và skill.
+
+### Giai đoạn 5 · Kết thúc kiểm tra chuyển động trên bản chính
+
+Đã xác nhận main và origin/main cùng ở 909426a, gồm giao diện, skill và bài kiểm thử. Kết quả chạy trong dự án gốc trên PostgreSQL QA 55433 đã ghi ở cuối PROGRESS.md. Build 14/14, lint, typecheck, Ruff, pip check, smoke, pytest 76/76, Playwright 35/35 đạt. Đã đối chiếu ảnh sáng và tối, giảm chuyển động, thẻ khi tải và điểm trên bản đồ. 276 ảnh QA ban đầu cùng 48 ảnh bổ sung được lưu dưới `.runtime/motion-check`, giữ nguyên kho ảnh cũ. Xem `.runtime/motion-check/AeroLink-preview.mp4` hoặc mở http://localhost:3000 và http://localhost:3000/demo. Đã dừng QA và khôi phục bản chính trên 3000, 8100, 55432. Không có thay đổi thuật toán hay dữ liệu nghiên cứu. Chưa thử trên điện thoại thật. Hai mục nhật ký kết thúc được bổ sung sau khi quan sát thấy 909426a.
+
+### Vercel · 30/12/2026
+Đã cập nhật [web](https://aerolink-dntu.vercel.app) và API lên nguồn 909426a qua CLI. Dùng hai thư mục độc lập .runtime/vercel-909426a/service và frontend cho bản công khai. Không triển khai nguyên thư mục gốc. Giữ cảnh báo dữ liệu mẫu, giới hạn tải tệp, danh mục riêng, chuyển tiếp API và trường rejected khi cập nhật. Hai dự án chưa tự triển khai khi push. Bản trước là dpl_8GNKPryjsFG2xhu92gUnb1dgmr4v cho web và dpl_3DbgCS38ho62UPsxkhv6QBdAKnpS cho API. Xem PROGRESS.md để biết kết quả và giới hạn.
+
+## V4 · 31/12/2026 · Đối chứng
+
+Nguồn 909426a, giữ hai nhật ký sửa dở và sao lưu giao diện ở .runtime/v4. Đã đọc hướng dẫn dự án, hợp đồng, tài liệu Next.js cục bộ và rà 36 SKILL.md. QA riêng PostgreSQL 55433. Ảnh trước sửa ở docs/qa/v4/before, ảnh PNG riêng trong .runtime/v4/before. Hướng thiết kế dùng Be Vietnam Pro, xanh navy, đường bay cyan và mốc cam. Tách máy bay bằng clip SVG, giữ nguyên ảnh gốc, thêm hành trình năm bước. Chưa sửa nghiệp vụ.
+
+### V4 · Vòng 1
+
+Đã tạo Airport và Journey, cập nhật điều hướng, chuyển động theo dữ liệu tư vấn, đồ thị và lộ trình, biểu đồ phân bổ, dashboard, Leaflet, AeroShield và chế độ trình chiếu. Thanh phân bổ dùng scaleX với nhãn số cuối cùng từ phản hồi, không đếm qua các số trung gian. Giữ nguyên API và dữ liệu nghiên cứu. Đang chạy build và chuẩn bị quan sát trên Chromium.
+
+### V4 · Vòng 2
+
+Build 14/14, lint và pytest 76/76. Đã chụp 180 ảnh trên Chromium. Đã xem ảnh sáng, tối và khung video. Nhóm kiểm tra đầu đạt 14/17. Trace chỉ ra map.stop() chạy sau khi Leaflet đã gỡ khung, gây lỗi đặt lại demo và báo cáo trống. Ở 1920 × 768, điểm cam vượt mép trên. Đã chuyển lệnh dừng pan sang lúc tạo lớp mới, tăng chiều cao tối thiểu, làm mềm đường nối mây, thu gọn demo ở màn hình thấp và điều chỉnh khoảng cách chữ trên tablet. Đang xác nhận lại.
+
+### V4 · Vòng 3
+
+Đã xác nhận sửa lỗi thoát Leaflet và mốc bay. Video nháp 18 giây chạy qua A–D, đặt lại và bản đồ, không có lỗi JavaScript. Kiểm tra lại 2/3 bài lỗi đã đạt, một bài chạy tiếp đến axe và phát hiện nhãn biểu đồ không khớp. Đã dùng chữ hiện có cho tên truy cập, bổ sung chi phí cho trình đọc. Lighthouse 13.9.1 mô phỏng di động lần đầu cho trang chủ 91 điểm, LCP 3,46 s và demo 89 điểm, LCP 3,23 s, CLS 0,1155. Trace chỉ ra ảnh 189 KB và chân trang demo bị đẩy xuống khi nhận danh mục. Đã dành chỗ cho nội dung demo và ưu tiên ảnh 1200 px qua trình tối ưu cục bộ của Next.js. Đang đo lại.
+
+### V4 · Hoàn tất và mở bản cục bộ ngày 31/12/2026
+
+[Biên bản](docs/qa/v4/README.md) · [Ảnh đối chiếu](docs/qa/v4/compare.html) · [Video MP4](docs/qa/v4/AeroLink-V4.mp4) · [Hiệu năng](docs/qa/v4/PERFORMANCE.md) · [Skill](docs/qa/v4/SKILLS.md) · [Log](docs/qa/v4/tests.txt)
+
+- Vòng cuối đã trì hoãn ảnh dải khám phá, giữ bản ảnh gốc cho màn hình rộng, chỉnh banner máy chiếu và đường nối trên điện thoại. Kiểm tra lại nhóm bổ sung 5/5 gồm bài axe đã lỗi. Build 14/14, lint, typecheck, smoke, pytest 76/76 trong 15,73 giây và Playwright 39/39 trong 1,7 phút trên QA. Gồm 9 bài chuyển động và bản đồ. Không thay đổi kiểm thử cũ.
+- Đối chứng 204 ảnh. Sau sửa 276 ảnh trang và trạng thái, 48 ảnh bổ sung, sáu cỡ, sáng và tối. Không phát hiện tràn ngang toàn trang, lỗi console hoặc hydration trong lượt cuối. Xem mẫu ảnh và khung hình. Kiểm tra 85 cặp ảnh trên compare.html và giải mã MP4 H.264 1440 × 900, 25 fps, 93,16 giây. Video ghi từ Chromium đã chặn mạng ngoài, không có thuyết minh.
+- Ba lượt Lighthouse di động cho mỗi trang trên bản cuối đều 100/100, trung vị LCP 1,655 s cho cả hai. CLS 0,00069 trên / và 0,00017 trên /demo. Thử rAF riêng trên desktop đạt 58,8 và 59,6 Hz. CPU chậm 4 lần còn 47,1 và 50,6 Hz, thấp hơn đối chứng 53 và 51,5 Hz. Chưa có INP thực địa, chưa thử thiết bị thật hoặc trình duyệt khác.
+- Đã dừng QA bằng STOP.bat với AEROLINK_QA=1, gỡ biến QA và chạy START.bat. PostgreSQL chính phát hiện phiên trước dừng bất thường, tự phục hồi và sẵn sàng lúc 08:13:55 theo .runtime/pg.log. Giữ cụm cũ và khóa cục bộ. Health trả ok, /, /demo, /map, /simulation trả 200. Chỉ lắng nghe 127.0.0.1 tại 3000, 8100, 55432. Không chạy tích hợp trên cụm chính.
+- Mã V4 ở thư mục làm việc, chưa commit. Không push, không deploy, không ghi đè bản công khai hoặc ZIP V3. Không sửa backend, thuật toán và nghiên cứu. Tệp tạm, log gốc và công cụ đo ở .runtime/v4. Lần tiếp theo dùng hướng dẫn QA ở README, tránh ghi đè ảnh V3 và V4.

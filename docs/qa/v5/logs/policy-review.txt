@@ -1,0 +1,16 @@
+﻿Checked records: 1530
+Paired cases with shared return: 510
+CP optimal count and cost agree with independent sort: 510
+n=500 joint, pooled over seeds, method / grant % / eligible / selected
+cheap 25 2606 2606
+cheap 50 2684 1894
+cheap 75 2631 0
+cheap 100 2630 0
+cp 25 2606 2606
+cp 50 2684 1894
+cp 75 2631 0
+cp 100 2630 0
+fifo 25 2606 744
+fifo 50 2684 721
+fifo 75 2631 712
+fifo 100 2630 697

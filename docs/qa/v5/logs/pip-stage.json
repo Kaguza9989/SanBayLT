@@ -1,0 +1,1 @@
+{"dependencies": [{"name": "fastapi", "version": "0.170.4", "vulns": []}, {"name": "networkx", "version": "3.7", "vulns": []}, {"name": "numpy", "version": "2.6.0", "vulns": []}, {"name": "scikit-learn", "version": "1.10.0", "vulns": []}, {"name": "ortools", "version": "9.15.6755", "vulns": []}, {"name": "pydantic", "version": "2.14.4", "vulns": []}], "fixes": []}

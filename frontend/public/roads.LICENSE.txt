@@ -1,0 +1,14 @@
+TerraWing Đồng Nai · roads.json
+
+Dữ liệu bản đồ © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+
+Bản trích đường, sông và khu vực sân bay qua Overpass được cung cấp theo
+Open Database License (ODbL) 1.0. Bản trích chỉ giữ loại đối tượng và dãy
+tọa độ làm tròn đến 5 chữ số sau dấu thập phân. Có thể tải dữ liệu máy đọc
+được tại /roads.json trên cùng máy chủ. Ghi công và giấy phép này áp dụng
+cho bản trích, không xác nhận độ chính xác các điểm mô phỏng trong ứng dụng.
+
+Map data © OpenStreetMap contributors. This extract is available at
+/roads.json on this host under the Open Database License (ODbL) 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/

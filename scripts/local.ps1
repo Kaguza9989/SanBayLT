@@ -5,10 +5,14 @@ Set-Location -LiteralPath $root
 $run=Join-Path $root '.runtime'
 $installState=$run
 $pgPort=55432
-if($env:AEROLINK_QA -eq '1'){
+$stage=$env:AEROLINK_STAGING -eq '1'
+if($stage){
+ if($env:AEROLINK_QA -eq '1'){throw 'Choose QA or staging, never both.'}
+ $run=Join-Path $run 'stage45'
+}elseif($env:AEROLINK_QA -eq '1'){
  $run=Join-Path $run 'competition-qa'
  $pgPort=55433
- Write-Host 'AeroLink QA | isolated synthetic database on 55433'
+ Write-Host 'TerraWing QA | isolated synthetic database on 55433'
 }
 $pgBin=Join-Path $PSScriptRoot 'node_modules\@embedded-postgres\windows-x64\native\bin'
 $python=Join-Path $root '.venv\Scripts\python.exe'
@@ -54,7 +58,30 @@ if($Action -eq 'stop'){
    Assert-Success 'pg_ctl'
   }elseif($LASTEXITCODE -ne 3){throw 'Cannot verify PostgreSQL status.'}
  }
- Write-Host 'AeroLink stopped.'
+ Write-Host 'TerraWing stopped.'
+ exit 0
+}
+if($stage){
+ if((Get-ProjectProcess 'api') -or (Get-ProjectProcess 'web')){throw 'Stop staging before rebuilding.'}
+ & $python scripts\prepare_stage.py
+ Assert-Success 'Stage sources'
+ $env:BACKEND_URL='http://127.0.0.1:8110'
+ $env:SITE_URL='http://localhost:3100'
+ $env:AEROLINK_ORIGINS='http://localhost:3100,http://127.0.0.1:3100'
+ $env:NEXT_PUBLIC_SAMPLE='1'
+ $env:OPENBLAS_NUM_THREADS='1'
+ $env:OMP_NUM_THREADS='1'
+ if(!(Test-Path "$run\frontend\node_modules\next\dist\bin\next")){
+  npm.cmd ci --prefix "$run\frontend" --no-audit --no-fund
+  Assert-Success 'Stage npm'
+ }
+ npm.cmd run build --prefix "$run\frontend"
+ Assert-Success 'Stage build'
+ Start-ProjectProcess 'api' $python '-m uvicorn api.index:app --host 127.0.0.1 --port 8110 --no-access-log' "$run\service" 8110
+ Wait-ProjectUrl 'http://127.0.0.1:8110/api/health' 'api'
+ Start-ProjectProcess 'web' (Get-Command node.exe).Source 'node_modules/next/dist/bin/next start -p 3100 -H 127.0.0.1' "$run\frontend" 3100
+ Wait-ProjectUrl 'http://127.0.0.1:3100' 'web'
+ Write-Host 'TerraWing staging ready at http://localhost:3100'
  exit 0
 }
 if(!(Test-Path $pgctl)){npm.cmd ci --prefix scripts --ignore-scripts;Assert-Success 'PostgreSQL binaries'}
@@ -112,4 +139,4 @@ if(!(Get-ProjectProcess 'web')){
 }
 Start-ProjectProcess 'web' (Get-Command node.exe).Source 'node_modules/next/dist/bin/next start -p 3000 -H 127.0.0.1' "$root\frontend" 3000
 Wait-ProjectUrl 'http://127.0.0.1:3000' 'web'
-Write-Host 'AeroLink ready at http://localhost:3000 | http://localhost:3000/demo'
+Write-Host 'TerraWing ready at http://localhost:3000 | http://localhost:3000/demo'

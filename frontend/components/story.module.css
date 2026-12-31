@@ -1,0 +1,364 @@
+.storyShell {
+  position: relative;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(44px, 5vw, 76px);
+}
+
+.progressTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 40;
+  pointer-events: none;
+  background: transparent;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--green), var(--blue), var(--signal));
+}
+
+.header {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin-bottom: clamp(24px, 3vw, 38px);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--mint);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+
+.header h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+  line-height: 1.24;
+  letter-spacing: -0.038em;
+}
+
+.header p {
+  font-size: clamp(0.95rem, 1.12vw, 1.06rem);
+  line-height: 1.65;
+}
+
+.chapterNav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: clamp(22px, 2.8vw, 34px);
+  scrollbar-width: thin;
+}
+
+.chapterNav a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition:
+    border-color var(--quick),
+    color var(--quick),
+    background-color var(--quick);
+}
+
+.chapterNav a b {
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+  font-size: 0.78rem;
+}
+
+.chapterNav a:hover,
+.chapterNav a:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--soft);
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+.chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 96px;
+  transition:
+    border-color var(--settle),
+    transform var(--settle);
+}
+
+.chapter:hover {
+  border-color: color-mix(in srgb, var(--blue) 42%, var(--line));
+}
+
+.chapter[data-wide="true"] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+
+.chapterBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chapterMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepNum {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: var(--soft);
+  color: var(--blue);
+  flex: none;
+}
+
+.chapter[data-tone="terra"] .stepNum {
+  background: var(--mint);
+  color: var(--green);
+}
+
+.chapter[data-tone="signal"] .stepNum {
+  background: var(--peach);
+  color: var(--orange);
+}
+
+.chapterStage {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.chapter h3 {
+  font-size: clamp(1.12rem, 1.45vw, 1.38rem);
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+}
+
+.chapter p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.diagram {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagram > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.statChip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.statChip strong {
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.barList {
+  display: grid;
+  gap: 9px;
+}
+
+.barItem {
+  display: grid;
+  gap: 5px;
+  font-size: 0.83rem;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.barTrack {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  transition: transform 0.65s var(--ease-arrive);
+}
+
+.shiftCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shiftCard {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+  font-size: 0.84rem;
+}
+
+.shiftCard[data-state="blocked"] {
+  border-left: 4px solid var(--red);
+}
+
+.shiftCard[data-state="ok"] {
+  border-left: 4px solid var(--green);
+}
+
+.shiftCard b {
+  font-size: 0.92rem;
+}
+
+.shiftCard[data-state="blocked"] b {
+  color: var(--red);
+}
+
+.shiftCard[data-state="ok"] b {
+  color: var(--green);
+}
+
+.chapterFoot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.sourceNote {
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+
+.arcBanner {
+  margin-top: clamp(20px, 2.5vw, 30px);
+  padding: clamp(18px, 2.2vw, 26px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    115deg,
+    var(--runway) 0%,
+    #113757 62%,
+    #0e4c44 100%
+  );
+  color: #f0f6fb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.arcBanner h3 {
+  color: #ffffff;
+  font-size: clamp(1.12rem, 1.55vw, 1.42rem);
+}
+
+.arcBanner p {
+  color: #cfe1f0;
+  max-width: 58ch;
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 960px) {
+  .chapters,
+  .chapter[data-wide="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .shiftCompare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chapter {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressTrack {
+    display: none;
+  }
+  .barFill,
+  .chapter {
+    transition: none;
+  }
+}

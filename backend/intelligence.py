@@ -106,7 +106,7 @@ BRIDGES = {
         ],
     ),
     "Bán lẻ": (
-        ["bán hàng", "tạp hóa", "kinh doanh nhỏ", "bán lẻ", "bán quán", "retail"],
+        ["buôn bán nhỏ", "tiểu thương", "bán hàng", "tạp hóa", "kinh doanh nhỏ", "bán lẻ", "bán quán", "retail"],
         [
             "Giao tiếp",
             "Chăm sóc khách hàng",
@@ -124,6 +124,14 @@ BRIDGES = {
             "An toàn lao động",
         ],
     ),
+    "Lao động phổ thông": (
+        ["lao động phổ thông", "bốc xếp", "phụ kho"],
+        ["Đóng gói", "An toàn lao động", "Làm việc theo quy trình"],
+    ),
+    "Lao động tự do": (
+        ["lao động tự do", "làm thuê", "làm tự do"],
+        ["Quản lý thời gian", "Giao tiếp", "Làm việc nhóm"],
+    ),
     "Giao vận": (
         ["tài xế", "giao hàng", "lái xe", "giao nhận", "shipper"],
         ["Sử dụng GPS", "Lập tuyến đường", "Giao tiếp", "Quản lý thời gian"],
@@ -133,7 +141,7 @@ BRIDGES = {
         ["Tin học văn phòng", "Git", "Python", "SQL"],
     ),
     "Dịch vụ": (
-        ["nhà hàng", "phục vụ", "lễ tân", "khách sạn"],
+        ["dịch vụ", "nhà hàng", "phục vụ", "lễ tân", "khách sạn"],
         ["Giao tiếp", "Xử lý tình huống", "Làm việc nhóm", "Chăm sóc khách hàng"],
     ),
 }
@@ -161,13 +169,23 @@ def _clauses(text: str) -> list[str]:
 def _mentions(text: str) -> tuple[list[str], set[str]]:
     found: dict[str, None] = {}
     denied: set[str] = set()
-    for clean in _clauses(text):
+    # Keep comma-separated skill lists together, including after a colon.
+    # "Chưa biết: Excel, SQL và Python" is one denial, not three claims.
+    for clean in _clauses(text.replace(",", " ").replace(":", " ")):
+        denied_end: int | None = None
         for term in TERMS.finditer(clean):
-            if NEGATIVE.search(clean[max(0, term.start() - 50) : term.start()]):
+            continued = denied_end is not None and clean[
+                denied_end : term.start()
+            ].strip() in {"", "va", "hay", "hoac", "lan", "cung nhu"}
+            start = max(denied_end or 0, term.start() - 50)
+            if continued or NEGATIVE.search(clean[start : term.start()]):
                 denied.add(ALIASES[term.group()])
+                denied_end = term.end()
             else:
                 found[ALIASES[term.group()]] = None
-    return list(found), denied
+                denied_end = None
+    # Ambiguous or contradictory statements need explicit user confirmation.
+    return [skill for skill in found if skill not in denied], denied
 
 
 def extract(text: str) -> list[str]:
@@ -213,7 +231,7 @@ class SemanticEncoder:
         self.session: Any = None
         self._latest: tuple[tuple[str, ...], np.ndarray] | None = None
         self._index_lock = threading.Lock()
-        self.model = "LSA · AeroLink"
+        self.model = "LSA · TerraWing"
         if not os.getenv("AEROLINK_LSA") and all(
             verified(MODEL_DIR / Path(name).name, digest)
             for name, digest in FILES.items()
@@ -559,10 +577,31 @@ def known_traits(profile: Record, courses: list[Record]) -> tuple[list[str], lis
     return canonical(skills), list(dict.fromkeys(certs))
 
 
+def _positive_clauses(text: str) -> list[str]:
+    """Only positive preferences can earn interest or availability points."""
+    return [
+        f" {clause} "
+        for clause in _clauses(text.replace(":", " "))
+        if not re.search(
+            r"\b(?:(?<!hang )khong|ko|chua|tranh|ngoai tru|no|not|never)\b", clause
+        )
+    ]
+
+
 def interests_for(text: str, jobs: list[Record]) -> list[str]:
-    clean = f" {fold(text)} "
+    clean = "|".join(_positive_clauses(text))
     terms = {j["sector"] for j in jobs} | {j["title"] for j in jobs}
     return sorted(term for term in terms if f" {fold(term)} " in clean)
+
+
+def _available_for(schedule: str, clauses: list[str]) -> bool:
+    slot = fold(schedule)
+    return bool(slot) and any(
+        f" {slot} " in clause
+        or clause.strip() == "ca ngay"
+        and slot in ("ban ngay", "buoi sang", "buoi chieu")
+        for clause in clauses
+    )
 
 
 def employer_evidence(job: Record, have: set[str], education: str) -> Record:
@@ -596,17 +635,12 @@ def recommendation(
 ) -> Record:
     salary = profile.get("salary", 0)
     budget = profile.get("budget", 0)
-    available = fold(profile.get("availability", ""))
+    available = profile.get("availability", "").strip()
+    windows = _positive_clauses(available)
     conflicts = [
         c["title"]
         for c in plan["courses"]
-        if available
-        and not (
-            available == "ca ngay"
-            and fold(c["schedule"]) in ("ban ngay", "buoi sang", "buoi chieu")
-        )
-        and fold(c["schedule"]) not in available
-        and available not in fold(c["schedule"])
+        if available and not _available_for(c["schedule"], windows)
     ]
     required = job["required"]
     preferred = job["preferred"]
@@ -636,6 +670,10 @@ def recommendation(
         component = dict.fromkeys(component, 0.0)
     score = round(100 * sum(WEIGHTS[k] * value for k, value in component.items()), 1)
     reasons = []
+    if not signals:
+        reasons.append(
+            "Chưa đủ thông tin để phân hạng. Hãy bổ sung kỹ năng hoặc ngành quan tâm."
+        )
     if job["matched"]:
         reasons.append(
             "Kỹ năng bắt buộc đã khai báo gồm " + ", ".join(job["matched"]) + "."
@@ -715,11 +753,10 @@ def match(
     )
     engine = encoder()
     similarities = engine.similarities(query, jobs)
-    signals = bool(
-        query
-        or any(s in skills for j in jobs for s in j["required"] + j["preferred"])
-        or origin
-        or any(profile.get(k) for k in ("salary", "budget", "availability"))
+    # Cost, location or availability alone do not establish a career match.
+    # Keep all jobs browsable, but show the UI's insufficient-information state.
+    signals = bool(query) or any(
+        s in skills for j in jobs for s in canonical(j["required"] + j["preferred"])
     )
     planner = Planner(courses, skills, certs)
     options = {}

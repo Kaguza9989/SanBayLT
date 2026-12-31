@@ -12,7 +12,7 @@
     "published": null,
     "updated": "2026-11-26",
     "deadline": null,
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "unknown",
     "category": "historical",
     "locator": "Bản tin 19–25/11 · tìm tên đơn vị"
@@ -30,7 +30,7 @@
     "published": null,
     "updated": "2026-11-26",
     "deadline": null,
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "unknown",
     "category": "historical",
     "locator": "Bản tin 19–25/11 · tìm tên đơn vị"
@@ -48,7 +48,7 @@
     "published": null,
     "updated": "2026-11-26",
     "deadline": null,
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "unknown",
     "category": "historical",
     "locator": "Bản tin 19–25/11 · tìm tên đơn vị"
@@ -66,7 +66,7 @@
     "published": null,
     "updated": "2026-11-26",
     "deadline": null,
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "unknown",
     "category": "historical",
     "locator": "Bản tin 19–25/11 · tìm tên đơn vị"
@@ -84,7 +84,7 @@
     "published": null,
     "updated": "2026-07-03",
     "deadline": "2026-07-25",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "expired",
     "category": "historical",
     "locator": "NTD16417 · yêu cầu công việc"
@@ -102,7 +102,7 @@
     "published": null,
     "updated": "2026-07-13",
     "deadline": "2026-07-20",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "expired",
     "category": "historical",
     "locator": "NTD10736 · yêu cầu công việc"
@@ -120,7 +120,7 @@
     "published": null,
     "updated": null,
     "deadline": null,
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "unknown",
     "category": "documented",
     "locator": "Nội dung và hình thức đào tạo"
@@ -138,7 +138,7 @@
     "published": null,
     "updated": null,
     "deadline": null,
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "status": "unknown",
     "category": "documented",
     "locator": "Khóa 22 · mã ngành và kỹ năng"
@@ -146,19 +146,19 @@
   {
     "id": "CX01",
     "type": "job",
-    "title": "Đợt tuyển lao động 2026 · chưa rõ vị trí",
+    "title": "ACV · Đợt tuyển kỹ thuật tháng 11/2026",
     "provider": "Cảng HKQT Long Thành · trang ACV",
     "location": "Long Thành, Đồng Nai",
-    "skills": null,
-    "conditions": "Chỉ đọc được tiêu đề qua kết quả tìm kiếm. Trang chặn truy cập, chưa đọc thông báo đính kèm.",
-    "price": null,
+    "skills": "Ba chức danh về bảo trì thiết bị, sửa chữa công trình và vận hành thiết bị kỹ thuật. Chưa rõ số chỗ.",
+    "conditions": "Tùy chức danh có yêu cầu về ngành học, trình độ, tiếng Anh và tin học. Đọc phụ lục từng dòng. Hạn theo thông báo này đã qua, cần hỏi lại đơn vị về đợt khác.",
+    "price": "Tối thiểu 17 triệu đồng/tháng theo thông báo cũ, chỉ trong đợt này. Chưa rõ mức thực nhận.",
     "url": "https://acv.vn/vi/bai-viet/thong-bao-tiep-tuc-tuyen-dung-lao-dong-nam-2026-cang-hkqt-long-thanh",
-    "published": null,
+    "published": "2026-11-11",
     "updated": null,
-    "deadline": null,
-    "checked": "2026-12-30",
-    "status": "unknown",
-    "category": "unverified",
-    "locator": "Kết quả tìm kiếm ACV đề ngày 11/11/2026, chưa đối chiếu bản gốc"
+    "deadline": "2026-11-20",
+    "checked": "2026-12-31",
+    "status": "expired",
+    "category": "historical",
+    "locator": "Thông báo ký 10/11/2026 · mục I.2 trang 1, IV.2 trang 3 và phụ lục trang 4–5 của PDF nhúng"
   }
 ]

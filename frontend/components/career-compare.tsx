@@ -58,7 +58,33 @@ export function CareerCompare({
                     <br />
                     {j.area}
                   </td>
-                  <td>{number(j.score)}</td>
+                  <td>
+                    <div style={{ display: "grid", gap: 4, minWidth: 74 }}>
+                      <strong>{number(j.score)}</strong>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          display: "block",
+                          height: 6,
+                          borderRadius: 4,
+                          background: "var(--line)",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <span
+                          style={{
+                            display: "block",
+                            height: "100%",
+                            width: Math.min(100, Math.max(0, j.score)) + "%",
+                            background:
+                              j.id === active.id
+                                ? "var(--chart-1)"
+                                : "var(--chart-2)",
+                          }}
+                        />
+                      </span>
+                    </div>
+                  </td>
                   <td>
                     {[
                       ...j.missing,

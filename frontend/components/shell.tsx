@@ -1,4 +1,6 @@
 "use client";
+import { setPlan } from "@/lib/active-plan";
+import { localDemo } from "@/lib/local-demo";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -30,16 +32,18 @@ import { motion, MotionConfig } from "framer-motion";
 export function Logo() {
   return (
     <Link prefetch={false} href="/" className="logo">
-      <svg viewBox="0 0 48 48" aria-hidden>
+      <svg viewBox="0 0 52 48" aria-hidden="true">
         <path
-          fill="currentColor"
-          d="M2 41 20 8Q24 1 28 8L43 41H33L23 18 13 41Z"
+          fill="#0864e8"
+          d="M2 19C20 19 30 10 51 3 44 16 33 22 20 24l-8 1z"
         />
-        <path d="M2 34C21 34 29 24 46 13 37 27 25 37 2 39Z" fill="#03baab" />
-        <circle fill="#ff8127" cx="36" cy="8" r="4.5" />
+        <path fill="#00a78d" d="M6 27Q29 27 41 19C34 30 19 35 6 27Z" />
+        <path fill="#0864e8" d="M19 34q7-1 13-4L19 46H9Z" />
+        <path fill="#00a78d" d="M35 29Q33 40 22 46l6-8z" />
+        <circle fill="#f88828" cx="14" cy="10" r="6" />
       </svg>
       <span>
-        Aero<b>Link</b>
+        Terra<b>Wing</b>
         <small>ĐỒNG NAI</small>
       </span>
     </Link>
@@ -119,14 +123,28 @@ function SessionShell({
       return () => clearTimeout(id);
     }
   }, [message]);
+  useEffect(() => {
+    if (path !== "/") return;
+    const header = document.querySelector(".site");
+    const raise = () =>
+      header?.toggleAttribute("data-raised", window.scrollY > 12);
+    raise();
+    window.addEventListener("scroll", raise, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", raise);
+      header?.removeAttribute("data-raised");
+    };
+  }, [path]);
   const [draft, keep] = useState<Profile>();
   const links = [
     ["/", t("Trang chủ", "Home")],
-    ["/jobs", t("Việc làm", "Jobs")],
     ["/career", t("Tư vấn AI", "AI guidance")],
+    ["/shiftway", "ShiftWay"],
+    ["/jobs", t("Việc làm", "Jobs")],
     ["/courses", t("Đào tạo", "Training")],
-    ["/shield", "AeroShield"],
+    ["/shield", "TerraWing Shield"],
   ];
+  const sample = process.env.NEXT_PUBLIC_SAMPLE === "1";
   const more = [
     ["/sources", t("Nguồn dữ liệu", "Data sources")],
     ["/map", t("Bản đồ việc làm", "Job map")],
@@ -134,7 +152,7 @@ function SessionShell({
     ["/workspace", t("Cổng tổ chức", "Organizations")],
     ["/dashboard", t("Phân tích nhân lực", "Workforce insights")],
     ["/demo", t("Trình diễn", "Demo")],
-  ];
+  ].filter(([url]) => !sample || !["/workspace", "/dashboard"].includes(url));
   const close = () => {
     open("");
     keep(undefined);
@@ -168,7 +186,9 @@ function SessionShell({
       </Button>
     </div>
   );
-  const authButton = (
+  const authButton = sample ? (
+    <Button onClick={() => router.push("/demo")}>Demo</Button>
+  ) : (
     <Button onClick={() => open(user ? "account" : "login")}>
       {user ? (
         <>
@@ -197,6 +217,7 @@ function SessionShell({
         undefined,
         remove ? "DELETE" : "POST",
       );
+      setPlan(null);
       setUser(null);
       close();
       router.replace("/");
@@ -215,6 +236,7 @@ function SessionShell({
         en,
         login: (r, d) => {
           if (demo) return;
+          if (sample) return notice("Tài khoản chỉ có ở bản cục bộ.");
           if (d) keep(d);
           open(r ? "register" : "login");
         },
@@ -244,7 +266,10 @@ function SessionShell({
                         aria-hidden="true"
                         className="nav-indicator"
                         layoutId="primary-nav"
-                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{
+                          duration: 0.32,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                       />
                     )}
                   </Link>
@@ -305,8 +330,8 @@ function SessionShell({
               <Logo />
               <p>
                 {t(
-                  "Bản thử nghiệm sinh viên · Dữ liệu minh họa, không dùng để tuyển dụng.",
-                  "Student prototype · Illustrative data only. Vietnamese source records.",
+                  "DNTU SKYROOTS · Dữ liệu minh họa, không dùng để tuyển dụng.",
+                  "DNTU SKYROOTS · Illustrative data only. Vietnamese source records.",
                 )}
               </p>
               <Link prefetch={false} href="/sources">
@@ -365,7 +390,7 @@ function SessionShell({
             </Button>
           </Modal>
         )}
-        {(modal === "login" || modal === "register") && (
+        {!sample && (modal === "login" || modal === "register") && (
           <Auth draft={draft} register={modal === "register"} close={close} />
         )}
         {message && (
@@ -420,6 +445,7 @@ function Auth({
           notice((e as Error).message);
         }
       }
+      setPlan(null);
       setUser(u);
       close();
       router.push(
@@ -519,12 +545,7 @@ function Auth({
                 size="sm"
                 variant="outline"
                 key={k}
-                onClick={() =>
-                  submit({
-                    email: k + "@aerolink.test",
-                    password: "AeroLink!2026",
-                  })
-                }
+                onClick={() => submit(localDemo(k))}
               >
                 {t(roles[k][0], roles[k][1])}
               </Button>

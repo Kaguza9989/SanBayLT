@@ -59,8 +59,13 @@ for (const width of [360, 768, 1366]) {
         "href",
         /^https:\/\/dtec\.lilama2\.edu\.vn/,
       );
-      await page.getByRole("button", { name: /Chưa đối chiếu/ }).click();
+      await page.getByRole("button", { name: /Tin lịch sử/ }).click();
+      await page.getByRole("button", { name: /CX01/ }).click();
       await expect(record).toContainText("ACV");
+      await expect(record).toContainText("Đã hết hạn");
+      await expect(record).toContainText("20/11/2026");
+      await page.getByRole("button", { name: /Chưa đối chiếu/ }).click();
+      await expect(page.getByText("Không có hồ sơ khớp.")).toBeVisible();
       const panel = page.getByRole("main").locator("#research");
       await expect(panel).toContainText("CP-SAT");
       for (const label of ["Suất đào tạo", "Gợi ý nghề", "Thí điểm đề xuất"]) {

@@ -1,0 +1,6 @@
+fastapi==0.170.4
+networkx==3.7
+numpy==2.6.0
+scikit-learn==1.10.0
+ortools==9.15.6755
+pydantic==2.14.4

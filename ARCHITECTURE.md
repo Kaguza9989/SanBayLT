@@ -33,3 +33,6 @@ flowchart LR
 ## Hạ tầng
 
 Bản Windows dùng PostgreSQL trong thư mục riêng. SQLite chỉ là cấu hình nhẹ nếu chạy Uvicorn thủ công mà thiếu DATABASE_URL. Docker Compose có mạng riêng, kiểm tra sức khỏe và chỉ ánh xạ web vào 127.0.0.1. Cần một DB riêng cho mỗi môi trường. Xem [quyết định](DECISIONS.md) và [bảo mật](SECURITY.md).
+
+## TerraWing V4.5
+[Transition](frontend/components/transition.tsx) được dùng lại trong kết quả nghề, /shiftway và /demo. Thu nhập và Passport xử lý cục bộ, lịch và phân bổ do [shiftway.py](backend/shiftway.py) tính, không phụ thuộc DB. [Kiến trúc học tập](docs/learning/01_KIEN_TRUC_HE_THONG.md) và [staging](docs/qa/v4.5/HANDOFF.md).

@@ -118,7 +118,9 @@ for (const [width, height] of [
           await page.evaluate(() => document.documentElement.scrollWidth),
         ).toBeLessThanOrEqual(width);
         if (admin) {
-          await page.getByRole("button", { name: /C\s*AeroShield/ }).click();
+          await page
+            .getByRole("button", { name: /C\s*TerraWing Shield/ })
+            .click();
           await button(page, "Kiểm tra tin").click();
           await expect(
             page.getByRole("heading", { name: "Có dấu hiệu rủi ro" }),
@@ -148,6 +150,7 @@ for (const [width, height] of [
                 "/api/shield/sample",
                 "/api/demo/shield",
                 "/api/simulate",
+                "/api/shiftway",
               ].includes(path),
           ),
         ).toEqual([]);

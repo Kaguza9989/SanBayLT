@@ -1,0 +1,731 @@
+{
+  "python": "3.12.10",
+  "ortools": "9.15.6755",
+  "seeds": [
+    5001,
+    5002,
+    5003,
+    5004,
+    5005,
+    5006,
+    5007,
+    5008,
+    5009,
+    5010,
+    5011,
+    5012,
+    5013,
+    5014,
+    5015,
+    5016,
+    5017,
+    5018,
+    5019,
+    5020,
+    5021,
+    5022,
+    5023,
+    5024,
+    5025,
+    5026,
+    5027,
+    5028,
+    5029,
+    5030
+  ],
+  "synthetic": true,
+  "times": {
+    "lesson": [
+      [
+        410,
+        750,
+        1020,
+        1050
+      ],
+      [
+        690,
+        990,
+        1220,
+        1270
+      ]
+    ],
+    "work": [
+      [
+        300,
+        365,
+        750,
+        780,
+        990,
+        1260
+      ],
+      [
+        370,
+        450,
+        905,
+        1050,
+        1315
+      ]
+    ]
+  },
+  "scenario": {
+    "lesson": 1080,
+    "duration": 120,
+    "start": 840,
+    "end": 1320,
+    "delay": 30,
+    "shuttle": 30,
+    "walk": 8,
+    "buffer": 10,
+    "fare": 12000,
+    "service": true,
+    "holiday": false,
+    "conflict": false,
+    "transfer": 5,
+    "budget": 16000000,
+    "seats": 8,
+    "bus": 5,
+    "cap": 6,
+    "tuition": 2500000,
+    "weeks": 12
+  },
+  "configs": {
+    "100": {
+      "original": {
+        "budget": 40000000,
+        "seats": 50,
+        "bus": 30,
+        "cap": 20,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 0,
+        "shuttle": 0
+      },
+      "joint": {
+        "budget": 40000000,
+        "seats": 50,
+        "bus": 30,
+        "cap": 20,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      }
+    },
+    "500": {
+      "original": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 0,
+        "shuttle": 0
+      },
+      "joint": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "budget_low": {
+        "budget": 140000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "budget_high": {
+        "budget": 260000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "tuition_low": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 1875000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "tuition_high": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 3125000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "fare_low": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 6000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "fare_high": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 18000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "shuttle_low": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 0
+      },
+      "shuttle_high": {
+        "budget": 200000000,
+        "seats": 250,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 60
+      },
+      "seats_low": {
+        "budget": 200000000,
+        "seats": 125,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      },
+      "seats_high": {
+        "budget": 200000000,
+        "seats": 375,
+        "bus": 150,
+        "cap": 100,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      }
+    },
+    "1000": {
+      "original": {
+        "budget": 400000000,
+        "seats": 500,
+        "bus": 300,
+        "cap": 200,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 0,
+        "shuttle": 0
+      },
+      "joint": {
+        "budget": 400000000,
+        "seats": 500,
+        "bus": 300,
+        "cap": 200,
+        "tuition": 2500000,
+        "fare": 12000,
+        "delay": 30,
+        "shuttle": 30
+      }
+    }
+  },
+  "multi": {
+    "population": 1000,
+    "budget": 1000000000,
+    "tuition_pct": 100,
+    "capacity_pct": 100,
+    "duration_pct": 100,
+    "completion_pct": 85,
+    "course_count": 20,
+    "sector_demand": {},
+    "scenario": "base"
+  },
+  "demand_pct": [
+    50,
+    100,
+    150
+  ],
+  "courses": [
+    {
+      "id": "it",
+      "skill": "it",
+      "prerequisites": [
+        "digital",
+        "english"
+      ],
+      "cost": 260,
+      "capacity": 115,
+      "start": 7,
+      "weeks": 7,
+      "shift": 1,
+      "provider": "A"
+    },
+    {
+      "id": "security",
+      "skill": "security",
+      "prerequisites": [
+        "digital",
+        "quality"
+      ],
+      "cost": 320,
+      "capacity": 65,
+      "start": 7,
+      "weeks": 9,
+      "shift": 1,
+      "provider": "A"
+    },
+    {
+      "id": "logistics",
+      "skill": "logistics",
+      "prerequisites": [
+        "digital",
+        "stock"
+      ],
+      "cost": 165,
+      "capacity": 110,
+      "start": 6,
+      "weeks": 5,
+      "shift": 1,
+      "provider": "B"
+    },
+    {
+      "id": "engineering",
+      "skill": "engineering",
+      "prerequisites": [
+        "safety",
+        "quality"
+      ],
+      "cost": 325,
+      "capacity": 105,
+      "start": 7,
+      "weeks": 10,
+      "shift": 1,
+      "provider": "C"
+    },
+    {
+      "id": "ground",
+      "skill": "ground",
+      "prerequisites": [
+        "english",
+        "safety"
+      ],
+      "cost": 225,
+      "capacity": 125,
+      "start": 8,
+      "weeks": 7,
+      "shift": 1,
+      "provider": "C"
+    },
+    {
+      "id": "warehouse",
+      "skill": "warehouse",
+      "prerequisites": [
+        "stock",
+        "safety"
+      ],
+      "cost": 175,
+      "capacity": 105,
+      "start": 6,
+      "weeks": 5,
+      "shift": 1,
+      "provider": "B"
+    },
+    {
+      "id": "transport",
+      "skill": "transport",
+      "prerequisites": [
+        "safety",
+        "digital"
+      ],
+      "cost": 195,
+      "capacity": 95,
+      "start": 6,
+      "weeks": 6,
+      "shift": 1,
+      "provider": "C"
+    },
+    {
+      "id": "hospitality",
+      "skill": "hospitality",
+      "prerequisites": [
+        "service",
+        "english"
+      ],
+      "cost": 180,
+      "capacity": 95,
+      "start": 7,
+      "weeks": 5,
+      "shift": 1,
+      "provider": "D"
+    },
+    {
+      "id": "tourism",
+      "skill": "tourism",
+      "prerequisites": [
+        "service",
+        "english"
+      ],
+      "cost": 205,
+      "capacity": 90,
+      "start": 8,
+      "weeks": 6,
+      "shift": 1,
+      "provider": "D"
+    },
+    {
+      "id": "services",
+      "skill": "services",
+      "prerequisites": [
+        "service",
+        "digital"
+      ],
+      "cost": 170,
+      "capacity": 90,
+      "start": 6,
+      "weeks": 4,
+      "shift": 1,
+      "provider": "D"
+    },
+    {
+      "id": "safety",
+      "skill": "safety",
+      "prerequisites": [],
+      "cost": 55,
+      "capacity": 125,
+      "start": 0,
+      "weeks": 3,
+      "shift": 1,
+      "provider": "C"
+    },
+    {
+      "id": "digital",
+      "skill": "digital",
+      "prerequisites": [],
+      "cost": 65,
+      "capacity": 150,
+      "start": 3,
+      "weeks": 3,
+      "shift": 1,
+      "provider": "A"
+    },
+    {
+      "id": "stock",
+      "skill": "stock",
+      "prerequisites": [],
+      "cost": 75,
+      "capacity": 105,
+      "start": 0,
+      "weeks": 3,
+      "shift": 1,
+      "provider": "B"
+    },
+    {
+      "id": "english",
+      "skill": "english",
+      "prerequisites": [],
+      "cost": 115,
+      "capacity": 165,
+      "start": 0,
+      "weeks": 6,
+      "shift": 2,
+      "provider": "D"
+    },
+    {
+      "id": "service",
+      "skill": "service",
+      "prerequisites": [],
+      "cost": 50,
+      "capacity": 120,
+      "start": 0,
+      "weeks": 2,
+      "shift": 1,
+      "provider": "D"
+    },
+    {
+      "id": "quality",
+      "skill": "quality",
+      "prerequisites": [],
+      "cost": 85,
+      "capacity": 85,
+      "start": 3,
+      "weeks": 4,
+      "shift": 1,
+      "provider": "A"
+    },
+    {
+      "id": "logistics_pm",
+      "skill": "logistics",
+      "prerequisites": [
+        "digital",
+        "stock"
+      ],
+      "cost": 190,
+      "capacity": 75,
+      "start": 7,
+      "weeks": 4,
+      "shift": 2,
+      "provider": "A"
+    },
+    {
+      "id": "warehouse_pm",
+      "skill": "warehouse",
+      "prerequisites": [
+        "stock",
+        "safety"
+      ],
+      "cost": 185,
+      "capacity": 65,
+      "start": 7,
+      "weeks": 4,
+      "shift": 2,
+      "provider": "C"
+    },
+    {
+      "id": "ground_pm",
+      "skill": "ground",
+      "prerequisites": [
+        "english",
+        "safety"
+      ],
+      "cost": 240,
+      "capacity": 85,
+      "start": 7,
+      "weeks": 6,
+      "shift": 2,
+      "provider": "B"
+    },
+    {
+      "id": "it_pm",
+      "skill": "it",
+      "prerequisites": [
+        "digital",
+        "english"
+      ],
+      "cost": 275,
+      "capacity": 50,
+      "start": 8,
+      "weeks": 6,
+      "shift": 2,
+      "provider": "B"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "it",
+      "name": "Công nghệ thông tin",
+      "demand": 125,
+      "skill": "Hỗ trợ hệ thống",
+      "prerequisites": [
+        "digital",
+        "english"
+      ],
+      "distribution": [
+        10,
+        18,
+        8,
+        16,
+        10,
+        8,
+        30
+      ]
+    },
+    {
+      "id": "security",
+      "name": "An toàn thông tin",
+      "demand": 75,
+      "skill": "Giám sát an toàn mạng",
+      "prerequisites": [
+        "digital",
+        "quality"
+      ],
+      "distribution": [
+        8,
+        18,
+        5,
+        13,
+        12,
+        7,
+        37
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics",
+      "demand": 80,
+      "skill": "Điều phối vận tải",
+      "prerequisites": [
+        "digital",
+        "stock"
+      ],
+      "distribution": [
+        25,
+        24,
+        12,
+        17,
+        11,
+        7,
+        4
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "Kỹ thuật hàng không",
+      "demand": 130,
+      "skill": "Kiểm tra thiết bị",
+      "prerequisites": [
+        "safety",
+        "quality"
+      ],
+      "distribution": [
+        30,
+        22,
+        18,
+        8,
+        8,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "ground",
+      "name": "Dịch vụ mặt đất",
+      "demand": 210,
+      "skill": "Phục vụ hành khách",
+      "prerequisites": [
+        "english",
+        "safety"
+      ],
+      "distribution": [
+        36,
+        25,
+        16,
+        6,
+        8,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "warehouse",
+      "name": "Kho vận",
+      "demand": 145,
+      "skill": "Vận hành kho",
+      "prerequisites": [
+        "stock",
+        "safety"
+      ],
+      "distribution": [
+        19,
+        20,
+        8,
+        16,
+        17,
+        14,
+        6
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "Vận tải",
+      "demand": 115,
+      "skill": "Quản lý đội xe",
+      "prerequisites": [
+        "safety",
+        "digital"
+      ],
+      "distribution": [
+        17,
+        18,
+        13,
+        21,
+        12,
+        12,
+        7
+      ]
+    },
+    {
+      "id": "hospitality",
+      "name": "Nhà hàng và khách sạn",
+      "demand": 95,
+      "skill": "Nghiệp vụ lễ tân",
+      "prerequisites": [
+        "service",
+        "english"
+      ],
+      "distribution": [
+        16,
+        24,
+        14,
+        12,
+        9,
+        6,
+        19
+      ]
+    },
+    {
+      "id": "tourism",
+      "name": "Du lịch",
+      "demand": 90,
+      "skill": "Điều hành tour",
+      "prerequisites": [
+        "service",
+        "english"
+      ],
+      "distribution": [
+        12,
+        24,
+        9,
+        13,
+        8,
+        9,
+        25
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Thương mại và dịch vụ",
+      "demand": 130,
+      "skill": "Nghiệp vụ bán lẻ",
+      "prerequisites": [
+        "service",
+        "digital"
+      ],
+      "distribution": [
+        18,
+        20,
+        10,
+        12,
+        16,
+        10,
+        14
+      ]
+    }
+  ]
+}

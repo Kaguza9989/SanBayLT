@@ -1,0 +1,1150 @@
+{
+  "params": {
+    "lesson": 1080,
+    "duration": 120,
+    "start": 840,
+    "end": 1320,
+    "delay": 30,
+    "shuttle": 30,
+    "walk": 8,
+    "buffer": 10,
+    "fare": 12000,
+    "service": true,
+    "budget": 16000000,
+    "seats": 8,
+    "bus": 5,
+    "cap": 6,
+    "tuition": 2500000,
+    "weeks": 12
+  },
+  "inputs": [
+    [
+      0,
+      0,
+      0,
+      0,
+      true,
+      75
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      true,
+      75
+    ],
+    [
+      0,
+      0,
+      -30,
+      -30,
+      true,
+      25
+    ],
+    [
+      1,
+      0,
+      -30,
+      0,
+      true,
+      25
+    ],
+    [
+      0,
+      15,
+      -30,
+      -30,
+      true,
+      50
+    ],
+    [
+      1,
+      -15,
+      30,
+      0,
+      false,
+      100
+    ],
+    [
+      0,
+      -15,
+      30,
+      -30,
+      true,
+      50
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      true,
+      75
+    ],
+    [
+      0,
+      -15,
+      0,
+      -30,
+      false,
+      75
+    ],
+    [
+      1,
+      0,
+      0,
+      15,
+      true,
+      75
+    ],
+    [
+      0,
+      15,
+      30,
+      -30,
+      true,
+      75
+    ],
+    [
+      1,
+      -15,
+      0,
+      -30,
+      true,
+      25
+    ]
+  ],
+  "A": {
+    "sample": {
+      "lesson": {
+        "start": 1080,
+        "end": 1200,
+        "out": [
+          1012,
+          1020,
+          1030,
+          1035,
+          1055,
+          1060
+        ],
+        "back": [
+          1215,
+          1220,
+          1240,
+          1245,
+          1255,
+          1263
+        ],
+        "reason": ""
+      },
+      "work": {
+        "start": 840,
+        "end": 1320,
+        "out": [
+          772,
+          780,
+          790,
+          795,
+          815,
+          820
+        ],
+        "back": null,
+        "reason": "Lỡ lượt về"
+      }
+    },
+    "candidates": [
+      {
+        "person": 1,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 2,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 3,
+        "zone": 0,
+        "cost": 841000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout750",
+          "Caback1315"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 4,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout750",
+          "Caback1315"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 5,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout750",
+          "Caback1315"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 6,
+        "zone": 1,
+        "cost": 3364000,
+        "trips": [],
+        "reason": "Điều kiện đầu vào",
+        "reachable": false
+      },
+      {
+        "person": 7,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [],
+        "reason": "Học · Lỡ lượt đi",
+        "reachable": false
+      },
+      {
+        "person": 8,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 9,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Caout780",
+          "Caback1315"
+        ],
+        "reason": "Điều kiện đầu vào",
+        "reachable": false
+      },
+      {
+        "person": 10,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 11,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 12,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Caout780",
+          "Caback1315"
+        ],
+        "reason": "Học · Lỡ lượt đi",
+        "reachable": false
+      }
+    ],
+    "runs": [
+      {
+        "method": "fifo",
+        "status": "ORDER",
+        "total": 12,
+        "trained": 3,
+        "reachable": 3,
+        "eligible": 3,
+        "both": 3,
+        "remaining": 12636000,
+        "average": 1121333,
+        "ids": [
+          3,
+          4,
+          5
+        ],
+        "excluded": {
+          "Ca · Lỡ lượt về": 5,
+          "Điều kiện đầu vào": 2,
+          "Học · Lỡ lượt đi": 2
+        },
+        "ms": 0.07
+      },
+      {
+        "method": "cheap",
+        "status": "HEURISTIC",
+        "total": 12,
+        "trained": 3,
+        "reachable": 3,
+        "eligible": 3,
+        "both": 3,
+        "remaining": 12636000,
+        "average": 1121333,
+        "ids": [
+          3,
+          4,
+          5
+        ],
+        "excluded": {
+          "Ca · Lỡ lượt về": 5,
+          "Điều kiện đầu vào": 2,
+          "Học · Lỡ lượt đi": 2
+        },
+        "ms": 0.024
+      },
+      {
+        "method": "cp",
+        "status": "OPTIMAL",
+        "total": 12,
+        "trained": 3,
+        "reachable": 3,
+        "eligible": 3,
+        "both": 3,
+        "remaining": 12636000,
+        "average": 1121333,
+        "ids": [
+          3,
+          4,
+          5
+        ],
+        "excluded": {
+          "Ca · Lỡ lượt về": 5,
+          "Điều kiện đầu vào": 2,
+          "Học · Lỡ lượt đi": 2
+        },
+        "ms": 3.71
+      }
+    ]
+  },
+  "B": {
+    "sample": {
+      "lesson": {
+        "start": 1110,
+        "end": 1230,
+        "out": [
+          1042,
+          1050,
+          1060,
+          1065,
+          1085,
+          1090
+        ],
+        "back": [
+          1265,
+          1270,
+          1290,
+          1295,
+          1305,
+          1313
+        ],
+        "reason": ""
+      },
+      "work": {
+        "start": 840,
+        "end": 1320,
+        "out": [
+          772,
+          780,
+          790,
+          795,
+          815,
+          820
+        ],
+        "back": null,
+        "reason": "Lỡ lượt về"
+      }
+    },
+    "candidates": [
+      {
+        "person": 1,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 2,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 3,
+        "zone": 0,
+        "cost": 841000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout750",
+          "Caback1315"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 4,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout750",
+          "Caback1315"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 5,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout750",
+          "Caback1315"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 6,
+        "zone": 1,
+        "cost": 3364000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Điều kiện đầu vào",
+        "reachable": false
+      },
+      {
+        "person": 7,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 8,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 9,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1315"
+        ],
+        "reason": "Điều kiện đầu vào",
+        "reachable": true
+      },
+      {
+        "person": 10,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 11,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270"
+        ],
+        "reason": "Ca · Lỡ lượt về",
+        "reachable": false
+      },
+      {
+        "person": 12,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1315"
+        ],
+        "reason": "",
+        "reachable": true
+      }
+    ],
+    "runs": [
+      {
+        "method": "fifo",
+        "status": "ORDER",
+        "total": 12,
+        "trained": 4,
+        "reachable": 5,
+        "eligible": 4,
+        "both": 4,
+        "remaining": 11795000,
+        "average": 1051250,
+        "ids": [
+          3,
+          4,
+          5,
+          12
+        ],
+        "excluded": {
+          "Ca · Lỡ lượt về": 6,
+          "Điều kiện đầu vào": 2
+        },
+        "ms": 0.031
+      },
+      {
+        "method": "cheap",
+        "status": "HEURISTIC",
+        "total": 12,
+        "trained": 4,
+        "reachable": 5,
+        "eligible": 4,
+        "both": 4,
+        "remaining": 11795000,
+        "average": 1051250,
+        "ids": [
+          3,
+          4,
+          5,
+          12
+        ],
+        "excluded": {
+          "Ca · Lỡ lượt về": 6,
+          "Điều kiện đầu vào": 2
+        },
+        "ms": 0.023
+      },
+      {
+        "method": "cp",
+        "status": "OPTIMAL",
+        "total": 12,
+        "trained": 4,
+        "reachable": 5,
+        "eligible": 4,
+        "both": 4,
+        "remaining": 11795000,
+        "average": 1051250,
+        "ids": [
+          3,
+          4,
+          5,
+          12
+        ],
+        "excluded": {
+          "Ca · Lỡ lượt về": 6,
+          "Điều kiện đầu vào": 2
+        },
+        "ms": 0.634
+      }
+    ]
+  },
+  "C": {
+    "sample": {
+      "lesson": {
+        "start": 1080,
+        "end": 1200,
+        "out": [
+          1012,
+          1020,
+          1030,
+          1035,
+          1055,
+          1060
+        ],
+        "back": [
+          1215,
+          1220,
+          1240,
+          1245,
+          1255,
+          1263
+        ],
+        "reason": ""
+      },
+      "work": {
+        "start": 840,
+        "end": 1320,
+        "out": [
+          772,
+          780,
+          790,
+          795,
+          815,
+          820
+        ],
+        "back": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "reason": ""
+      }
+    },
+    "candidates": [
+      {
+        "person": 1,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 2,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 3,
+        "zone": 0,
+        "cost": 841000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout750",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 4,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout750",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 5,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout750",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 6,
+        "zone": 1,
+        "cost": 3364000,
+        "trips": [],
+        "reason": "Điều kiện đầu vào",
+        "reachable": false
+      },
+      {
+        "person": 7,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "Học · Lỡ lượt đi",
+        "reachable": false
+      },
+      {
+        "person": 8,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 9,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "Điều kiện đầu vào",
+        "reachable": false
+      },
+      {
+        "person": 10,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 11,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 12,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "Học · Lỡ lượt đi",
+        "reachable": false
+      }
+    ],
+    "runs": [
+      {
+        "method": "fifo",
+        "status": "ORDER",
+        "total": 12,
+        "trained": 5,
+        "reachable": 8,
+        "eligible": 8,
+        "both": 5,
+        "remaining": 7590000,
+        "average": 1682000,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "excluded": {
+          "Điều kiện đầu vào": 2,
+          "Học · Lỡ lượt đi": 2,
+          "Ghế xe": 3
+        },
+        "ms": 0.042
+      },
+      {
+        "method": "cheap",
+        "status": "HEURISTIC",
+        "total": 12,
+        "trained": 5,
+        "reachable": 8,
+        "eligible": 8,
+        "both": 5,
+        "remaining": 7590000,
+        "average": 1682000,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "excluded": {
+          "Điều kiện đầu vào": 2,
+          "Học · Lỡ lượt đi": 2,
+          "Ghế xe": 3
+        },
+        "ms": 0.034
+      },
+      {
+        "method": "cp",
+        "status": "OPTIMAL",
+        "total": 12,
+        "trained": 5,
+        "reachable": 8,
+        "eligible": 8,
+        "both": 5,
+        "remaining": 7590000,
+        "average": 1682000,
+        "ids": [
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "excluded": {
+          "Điều kiện đầu vào": 2,
+          "Học · Lỡ lượt đi": 2,
+          "Ghế xe": 3
+        },
+        "ms": 0.876
+      }
+    ]
+  },
+  "D": {
+    "sample": {
+      "lesson": {
+        "start": 1110,
+        "end": 1230,
+        "out": [
+          1042,
+          1050,
+          1060,
+          1065,
+          1085,
+          1090
+        ],
+        "back": [
+          1265,
+          1270,
+          1290,
+          1295,
+          1305,
+          1313
+        ],
+        "reason": ""
+      },
+      "work": {
+        "start": 840,
+        "end": 1320,
+        "out": [
+          772,
+          780,
+          790,
+          795,
+          815,
+          820
+        ],
+        "back": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "reason": ""
+      }
+    },
+    "candidates": [
+      {
+        "person": 1,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 2,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 3,
+        "zone": 0,
+        "cost": 841000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout750",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 4,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout750",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 5,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout750",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 6,
+        "zone": 1,
+        "cost": 3364000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220"
+        ],
+        "reason": "Điều kiện đầu vào",
+        "reachable": false
+      },
+      {
+        "person": 7,
+        "zone": 0,
+        "cost": 1682000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 8,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 9,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "Điều kiện đầu vào",
+        "reachable": true
+      },
+      {
+        "person": 10,
+        "zone": 1,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 11,
+        "zone": 0,
+        "cost": 2523000,
+        "trips": [
+          "Họcout1050",
+          "Họcback1270",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      },
+      {
+        "person": 12,
+        "zone": 1,
+        "cost": 841000,
+        "trips": [
+          "Họcout1020",
+          "Họcback1220",
+          "Caout780",
+          "Caback1345"
+        ],
+        "reason": "",
+        "reachable": true
+      }
+    ],
+    "runs": [
+      {
+        "method": "fifo",
+        "status": "ORDER",
+        "total": 12,
+        "trained": 5,
+        "reachable": 11,
+        "eligible": 10,
+        "both": 5,
+        "remaining": 7590000,
+        "average": 1682000,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "excluded": {
+          "Điều kiện đầu vào": 2,
+          "Ghế xe": 5
+        },
+        "ms": 0.046
+      },
+      {
+        "method": "cheap",
+        "status": "HEURISTIC",
+        "total": 12,
+        "trained": 5,
+        "reachable": 11,
+        "eligible": 10,
+        "both": 5,
+        "remaining": 10113000,
+        "average": 1177400,
+        "ids": [
+          3,
+          4,
+          5,
+          7,
+          12
+        ],
+        "excluded": {
+          "Điều kiện đầu vào": 2,
+          "Ghế xe": 5
+        },
+        "ms": 0.039
+      },
+      {
+        "method": "cp",
+        "status": "OPTIMAL",
+        "total": 12,
+        "trained": 5,
+        "reachable": 11,
+        "eligible": 10,
+        "both": 5,
+        "remaining": 10113000,
+        "average": 1177400,
+        "ids": [
+          3,
+          4,
+          5,
+          7,
+          12
+        ],
+        "excluded": {
+          "Điều kiện đầu vào": 2,
+          "Ghế xe": 5
+        },
+        "ms": 1.188
+      }
+    ]
+  }
+}

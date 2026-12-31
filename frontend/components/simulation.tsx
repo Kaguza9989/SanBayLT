@@ -20,8 +20,12 @@ import { api, useApp } from "@/lib/client";
 import { money, number, type Sim, type Stat } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Loading, Modal } from "./common";
+import dynamic from "next/dynamic";
 import { AllocationChart, methodName } from "./charts";
-import { GeoMap } from "./geomap";
+const GeoMap = dynamic(() => import("./geomap").then((m) => m.GeoMap), {
+  ssr: false,
+  loading: () => <Loading />,
+});
 import s from "./simulation.module.css";
 import { Impact } from "./impact";
 
@@ -383,14 +387,18 @@ function Summary({ data, settings }: { data: Result; settings: Settings }) {
     <div className={s.kpis} aria-live="polite" aria-atomic>
       <div>
         <span>{t("Có thể đào tạo", "Can train")}</span>
-        <strong>{number(data.trained)}</strong>
+        <strong className="readout" key={data.trained}>
+          {number(data.trained)}
+        </strong>
         <small>
           {t("trong", "of")} {number(data.population)} {t("người", "people")}
         </small>
       </div>
       <div>
         <span>{t("Vị trí dự kiến đáp ứng", "Openings covered")}</span>
-        <strong>{number(data.expected)}</strong>
+        <strong className="readout" key={data.expected}>
+          {number(data.expected)}
+        </strong>
         <small>
           {data.delta_expected === 0 ? (
             <>
@@ -406,14 +414,16 @@ function Summary({ data, settings }: { data: Result; settings: Settings }) {
       </div>
       <div>
         <span>{t("Đáp ứng nhu cầu", "Demand coverage")}</span>
-        <strong>{data.demand ? number(data.coverage_pct) + "%" : "—"}</strong>
+        <strong className="readout" key={data.coverage_pct}>
+          {data.demand ? number(data.coverage_pct) + "%" : "—"}
+        </strong>
         <small>
           {number(data.demand)} {t("vị trí", "openings")}
         </small>
       </div>
       <div>
         <span>{t("Chi phí bình quân", "Average cost")}</span>
-        <strong>
+        <strong className="readout" key={data.avg_cost}>
           {data.trained ? number(data.avg_cost / 1_000_000) : "—"}
         </strong>
         <small>{t("triệu đồng/người", "M VND per person")}</small>
@@ -463,7 +473,7 @@ function Comparison({ data }: { data: Result }) {
           </span>
         </div>
         <div className={s.track}>
-          <div style={{ width: utilization + "%" }} />
+          <div style={{ transform: "scaleX(" + utilization / 100 + ")" }} />
         </div>
         <div className="between">
           <small>
@@ -691,7 +701,8 @@ function Sectors({ data }: { data: Result }) {
               <span className={s.track}>
                 <span
                   style={{
-                    width: (v.demand ? (v.expected / v.demand) * 100 : 0) + "%",
+                    transform:
+                      "scaleX(" + (v.demand ? v.expected / v.demand : 0) + ")",
                   }}
                 />
               </span>
@@ -768,7 +779,12 @@ function Courses({ data }: { data: Result }) {
                     {c.seats} / {c.capacity}
                     <span className={s.track}>
                       <span
-                        style={{ width: (c.seats / c.capacity) * 100 + "%" }}
+                        style={{
+                          transform:
+                            "scaleX(" +
+                            (c.capacity ? c.seats / c.capacity : 0) +
+                            ")",
+                        }}
                       />
                     </span>
                   </td>
@@ -938,14 +954,14 @@ function Workspace({ demo, city }: { demo: boolean; city: boolean }) {
             <Loading />
           ) : (
             <>
-              {busy && (
-                <p className="note" role="status">
-                  {t(
-                    "Đang tính lại. Các số bên dưới thuộc lần chạy trước.",
-                    "Updating. Values below are from the previous run.",
-                  )}
-                </p>
-              )}
+              <p className={s.snapshot} role="status">
+                {busy
+                  ? t(
+                      "Đang tính lại. Các số bên dưới thuộc lần chạy trước.",
+                      "Updating. Values below are from the previous run.",
+                    )
+                  : t("Kết quả mô phỏng gần nhất", "Latest simulation results")}
+              </p>
               <Summary data={data} settings={snapshot.settings} />
               <div
                 className={s.navigation}

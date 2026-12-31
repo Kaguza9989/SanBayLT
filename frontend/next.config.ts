@@ -1,4 +1,15 @@
 import type { NextConfig } from "next";
+const backend = process.env.BACKEND_URL;
+if (
+  process.env.VERCEL === "1" &&
+  (process.env.NEXT_PUBLIC_SAMPLE !== "1" ||
+    !backend?.startsWith("https://") ||
+    !process.env.SITE_URL?.startsWith("https://"))
+) {
+  throw new Error(
+    "Set public sample mode and both HTTPS origins before deploying.",
+  );
+}
 const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
@@ -6,8 +17,7 @@ const config: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination:
-          (process.env.BACKEND_URL || "http://127.0.0.1:8100") + "/api/:path*",
+        destination: (backend || "http://127.0.0.1:8100") + "/api/:path*",
       },
     ];
   },
@@ -26,7 +36,10 @@ const config: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*",
+              "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'" +
+              (process.env.NODE_ENV === "development"
+                ? " ws://localhost:* ws://127.0.0.1:*"
+                : ""),
           },
         ],
       },

@@ -1,3 +1,11 @@
+# TerraWing Đồng Nai · hồ sơ hiện hành
+
+[Bản thảo V4.5](competition/THUYET_MINH.html) · [Thư mục dự thi](competition/README.md). Chờ mẫu chính thức.
+
+---
+
+**Tài liệu các phiên bản trước được lưu để tra cứu**
+
 # Bản thuyết minh ý tưởng
 
 [Bản thuyết minh nháp 7 trang](HO_SO_NHAP.pdf) · [Số liệu kiểm định](VALIDATION_REPORT.md) · [Thể lệ và các việc đội cần xác nhận](COMPETITION_REVIEW_V3.md). Cơ cấu nhóm bên dưới là phương án dự kiến. Dùng danh sách và đóng góp thực tế khi nộp.

@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-31T10:42:50+07:00",
+  "S02": {
+    "redirect_target": "https://baodongnai.com.vn/dong-nai-tai-dinh-cu-khong-chi-la-noi-o-moi-ma-se-la-khoi-dau-moi-75366.html",
+    "http": 200,
+    "markers": "29/08/2026|Lộc An|sinh kế"
+  },
+  "CX01": {
+    "embedded": "https://drive.google.com/file/d/1ZyIhIZzvVU6bfdBqXOEj-Ufvl1n9O6As/preview",
+    "http": 200,
+    "bytes": 1889036,
+    "sha256": "1d1f33b0e015b74d483b5e9e952e8c40a53411f54192de6865fac989ecbbb008",
+    "pages": 5,
+    "locators": [
+      "I.2 p.1",
+      "IV.2 p.3",
+      "Annex p.4–5"
+    ]
+  }
+}

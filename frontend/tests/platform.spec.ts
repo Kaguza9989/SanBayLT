@@ -82,7 +82,7 @@ test("Map, sector filter, zero results, job-specific transition and training", a
   await page.getByRole("searchbox").fill("Nghiệp vụ kho cơ bản");
   await expect(page.getByRole("article")).toHaveCount(1);
 });
-test("AeroShield compares notices and never visits the posted URL", async ({
+test("TerraWing Shield compares notices and never visits the posted URL", async ({
   page,
 }) => {
   const outbound: string[] = [];
@@ -124,7 +124,7 @@ test("Four isolated presentation scenarios, live calculation and reset", async (
   const result = await (await next).json();
   expect(result.budget).toBeGreaterThan(1e9);
   expect(result.methods).toHaveLength(4);
-  await page.getByRole("button", { name: /C\s*AeroShield/ }).click();
+  await page.getByRole("button", { name: /C\s*TerraWing Shield/ }).click();
   await page.getByRole("button", { name: "Kiểm tra tin" }).click();
   await expect(page.locator("mark").first()).toBeVisible();
   const scenario = page.waitForResponse(

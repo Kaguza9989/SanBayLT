@@ -1,3 +1,11 @@
+# TerraWing Đồng Nai · vận hành V4.5
+
+Chạy START.bat, STOP.bat. VERIFY.bat dùng QA riêng. Để kiểm bản giới hạn, xem [cấu hình staging mới](qa/v4.5/HANDOFF.md). Không triển khai thư mục gốc. Bản V4.5 chưa được công bố.
+
+---
+
+**Tài liệu các phiên bản trước được lưu để tra cứu**
+
 # Chạy và bàn giao trên Windows
 
 ## Máy hiện tại

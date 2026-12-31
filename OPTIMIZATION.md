@@ -51,3 +51,6 @@ Lần chạy trên Windows, Python 3.12.10 và OR-Tools 9.15.6755. Với mỗi q
 - Kết quả không chứng minh CP-SAT luôn vượt tham lam. Ở 10.000 người, ba cách đạt cùng số lượng trong bảng. Vị trí, lớp và sức chứa không tự tăng theo dân số. Các nhóm lớn có nhiều người đủ kỹ năng nền nên bài toán có thể dễ giải hơn.
 - Tối đa số người có thể làm ngành học phí cao thiếu chỗ. Ví dụ cơ sở seed 2026 bố trí 0 người cho an toàn thông tin. Tăng nhu cầu công nghệ chưa làm tăng số người toàn mô hình. Cần thảo luận mục tiêu theo ngành, chi phí cơ hội và mức tiếp cận tối thiểu trước khi xét thử nghiệm tại địa phương.
 - Ba lần đo cùng seed chủ yếu kiểm tra độ ổn định thời gian. Ba seed chưa đại diện cho dân cư. Chưa thể suy luận tác động nhân quả hay dự báo thị trường. Cần hiệu chỉnh bằng số liệu có sự đồng ý, chỉ tiêu còn hiệu lực, năng lực trường, lịch học và dữ liệu theo dõi sau đào tạo.
+
+## Bài toán theo ca V4.5
+[Thực nghiệm riêng](docs/competition/THUC_NGHIEM.md) dùng 30 seed, ba cách và bốn lịch, có ràng buộc ghế theo chuyến và trần vùng. Không suy diễn từ số V3 ở trên.

@@ -1,4 +1,4 @@
-"""AeroLink HTTP entry point. Run with python -m uvicorn backend.main:app."""
+"""TerraWing HTTP entry point. Run with python -m uvicorn backend.main:app."""
 
 import os
 from collections import defaultdict, deque
@@ -18,6 +18,7 @@ from .contracts import Content, MatchInput
 from .db import SessionLocal, migrate
 from .intelligence import extract, infer, match
 from .optimization import SimulationRequest, simulate
+from .shiftway import Scenario, compare
 
 
 @asynccontextmanager
@@ -29,7 +30,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="AeroLink Đồng Nai",
+    title="TerraWing Đồng Nai",
     version="1.0",
     docs_url=None,
     redoc_url=None,
@@ -46,6 +47,7 @@ ORIGINS = set(
     ).split(",")
 )
 RATE = {
+    "/api/shiftway": 150,
     "/api/login": 24,
     "/api/register": 10,
     "/api/ocr": 15,
@@ -126,9 +128,17 @@ async def policy(
     if write:
         limit = documents.LIMIT + 32_768 if path in ("/api/ocr", "/api/cv") else 262_144
         size = request.headers.get("content-length", "0")
-        if not size.isdigit() or len(size) > 12 or int(size) > limit:
+        if (
+            not size.isascii()
+            or not size.isdecimal()
+            or len(size) > 12
+            or int(size) > limit
+        ):
             return reject(413, "Nội dung gửi lên quá lớn.")
-        if "transfer-encoding" in request.headers:
+        if (
+            "transfer-encoding" in request.headers
+            or "content-length" not in request.headers
+        ):
             # Read chunked requests with a bound before Starlette can spool multipart data.
             parts = []
             total = 0
@@ -199,5 +209,15 @@ def simulation(form: SimulationRequest) -> dict:
         )
     try:
         return simulate(form)
+    finally:
+        SOLVERS.release()
+
+
+@app.post("/api/shiftway")
+def shiftway(form: Scenario) -> list:
+    if not SOLVERS.acquire(timeout=2):
+        raise HTTPException(429, "Bộ giải đang bận.")
+    try:
+        return compare(form)
     finally:
         SOLVERS.release()

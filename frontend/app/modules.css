@@ -99,7 +99,7 @@
 }
 @media (min-width: 701px) and (max-width: 920px) {
   .hero p {
-    max-width: 25em;
+    max-width: min(25em, 92%);
   }
   .hero h1 {
     font-size: 4.9vw;
@@ -162,7 +162,7 @@
 }
 @media (min-width: 1200px) and (max-height: 810px) {
   .hero > .wrap {
-    min-height: max(460px, 33vw);
+    min-height: max(460px, 35.7vw);
   }
   .hero-copy {
     padding-block: 44px 52px;
@@ -175,5 +175,35 @@
   }
   .feature .art {
     width: 75px;
+  }
+}
+
+.shield-report .excerpt {
+  color: var(--ink);
+  padding: 16px;
+  background: var(--bg);
+  border-left: 3px solid var(--cyan);
+  line-height: 1.9;
+}
+.shield-report mark {
+  box-decoration-break: clone;
+  padding: 2px 0;
+  border-bottom: 2px solid var(--signal);
+}
+.shield-report .reference {
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.shield-report .reference p {
+  font-size: 0.9rem;
+}
+.shield-report:focus {
+  outline: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shield-report .excerpt,
+  .shield-report .reference {
+    animation: arrive var(--settle) var(--ease-arrive);
   }
 }

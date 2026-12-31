@@ -1,0 +1,40 @@
+> frontend@1.0.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 35ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.8s
+  Running TypeScript ...
+  Finished TypeScript in 1621ms ...
+  Collecting page data using 17 workers ...
+  Generating static pages using 17 workers (0/16) ...
+  Generating static pages using 17 workers (4/16)
+  Generating static pages using 17 workers (8/16)
+  Generating static pages using 17 workers (12/16)
+✓ Generating static pages using 17 workers (16/16) in 453ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /career
+├ ○ /courses
+├ ○ /dashboard
+├ ○ /demo
+├ ○ /icon.svg
+├ ƒ /jobs
+├ ○ /map
+├ ○ /opengraph-image.jpg
+├ ○ /shield
+├ ○ /shiftway
+├ ○ /simulation
+├ ○ /sources
+└ ○ /workspace
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+TerraWing staging ready at http://localhost:3100

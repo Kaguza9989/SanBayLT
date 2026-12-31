@@ -1,4 +1,5 @@
 "use client";
+import { useStill } from "@/lib/motion";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -27,9 +28,13 @@ import {
   number,
   type Catalog,
 } from "@/lib/types";
+import dynamic from "next/dynamic";
 import { Heading, Gate, Loading, Metric, Select } from "@/components/common";
 import { Button } from "@/components/ui/button";
-import { GeoMap } from "@/components/geomap";
+const GeoMap = dynamic(
+  () => import("@/components/geomap").then((m) => m.GeoMap),
+  { ssr: false, loading: () => <Loading /> },
+);
 
 export default function Dashboard() {
   const { user, t } = useApp(),
@@ -57,7 +62,11 @@ function Board({ data }: { data: Catalog }) {
     [filters, filter] = useState(defaults),
     [form, set] = useState(defaults);
   const params = new URLSearchParams(filters).toString();
-  const { data: stat, error } = useData<Stat>("dashboard?" + params);
+  const {
+    data: stat,
+    error,
+    pending,
+  } = useData<Stat>("dashboard?" + params, 0, true);
   const all = t("Tất cả", "All");
   return (
     <>
@@ -158,6 +167,14 @@ function Board({ data }: { data: Catalog }) {
             </Button>
           </form>
         </details>
+        {pending && stat && (
+          <p role="status" className="toast">
+            {t(
+              "Đang cập nhật bộ lọc. Số liệu thuộc lần trước.",
+              "Updating filters. Previous results shown.",
+            )}
+          </p>
+        )}
         {stat ? (
           <>
             <section className="metrics">
@@ -203,7 +220,12 @@ function Board({ data }: { data: Catalog }) {
                   {["pdf", "xlsx", "csv"].map((ext) => (
                     <Button key={ext} size="sm" variant="outline" asChild>
                       <a
-                        href={"/api/dashboard/export/" + ext + "?" + params}
+                        aria-disabled={pending}
+                        href={
+                          pending
+                            ? undefined
+                            : "/api/dashboard/export/" + ext + "?" + params
+                        }
                         download
                       >
                         <Download />
@@ -288,6 +310,7 @@ function Board({ data }: { data: Catalog }) {
 function Insights({ data }: { data: Stat }) {
   const { t } = useApp(),
     [layer, change] = useState<"demand" | "gap" | "training">("demand");
+  const still = useStill();
   const axis = {
       tick: { fill: "var(--muted)", fontSize: 11 },
       axisLine: false,
@@ -297,6 +320,8 @@ function Insights({ data }: { data: Stat }) {
       backgroundColor: "var(--paper)",
       color: "var(--ink)",
       borderRadius: 10,
+      boxShadow: "var(--raised)",
+      padding: "12px 16px",
       border: "1px solid var(--line)",
     };
   const label = t("Nhu cầu tuyển", "Hiring demand");
@@ -335,15 +360,18 @@ function Insights({ data }: { data: Stat }) {
                 <YAxis {...axis} allowDecimals={false} />
                 <Tooltip
                   contentStyle={tip}
-                  itemStyle={{ color: "var(--blue)" }}
+                  itemStyle={{ color: "var(--chart-1)" }}
                 />
                 <Area
+                  isAnimationActive={!still}
+                  animationDuration={420}
+                  animationEasing="ease-out"
                   dataKey="demand"
                   name={label}
-                  stroke="var(--blue)"
+                  stroke="var(--chart-1)"
                   strokeWidth={3}
-                  fill="var(--blue)"
-                  fillOpacity={0.1}
+                  fill="var(--chart-1)"
+                  fillOpacity={0.14}
                   type="monotone"
                   dot={{ r: 3 }}
                 />
@@ -377,12 +405,15 @@ function Insights({ data }: { data: Stat }) {
                 <Tooltip
                   cursor={{ fill: "var(--soft)" }}
                   contentStyle={tip}
-                  itemStyle={{ color: "var(--green)" }}
+                  itemStyle={{ color: "var(--chart-2)" }}
                 />
                 <Bar
+                  isAnimationActive={!still}
+                  animationDuration={420}
+                  animationEasing="ease-out"
                   dataKey="demand"
                   name={label}
-                  fill="var(--green)"
+                  fill="var(--chart-2)"
                   maxBarSize={16}
                   radius={[0, 5, 5, 0]}
                 />
@@ -391,6 +422,34 @@ function Insights({ data }: { data: Stat }) {
           </div>
         </section>
       </div>
+      <details className="panel">
+        <summary>
+          {t(
+            "Xem bảng nhu cầu theo tháng và lĩnh vực",
+            "View monthly and sector values",
+          )}
+        </summary>
+        <div className="grid2">
+          {[data.timeline, data.sectors].map((rows, i) => (
+            <table key={i}>
+              <thead>
+                <tr>
+                  <th>{i ? t("Lĩnh vực", "Sector") : t("Tháng", "Month")}</th>
+                  <th>{label}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.name}>
+                    <td>{row.name}</td>
+                    <td>{number(row.demand)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+      </details>
       <div className="grid2">
         <section className="panel stack">
           <h2>{t("Phân bố theo địa bàn", "Regional distribution")}</h2>
@@ -449,18 +508,47 @@ function Insights({ data }: { data: Stat }) {
                 </tr>
               </thead>
               <tbody>
-                {data.skills.map((s) => (
-                  <tr key={s.name}>
-                    <td>{s.name}</td>
-                    <td>{s.supply}</td>
-                    <td>{s.demand}</td>
-                    <td>
-                      <span className={s.gap ? "tag warn" : "tag ok"}>
-                        {s.gap}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                {data.skills.map((s) => {
+                  const ratio = s.demand > 0 ? Math.min(1, s.gap / s.demand) : 0;
+                  return (
+                    <tr key={s.name}>
+                      <td>
+                        <div style={{ display: "grid", gap: 4 }}>
+                          <span>{s.name}</span>
+                          {s.gap > 0 && (
+                            <span
+                              aria-hidden="true"
+                              style={{
+                                display: "block",
+                                height: 4,
+                                borderRadius: 4,
+                                background: "var(--line)",
+                                overflow: "hidden",
+                                maxWidth: 140,
+                              }}
+                            >
+                              <span
+                                style={{
+                                  display: "block",
+                                  height: "100%",
+                                  width: `${Math.round(ratio * 100)}%`,
+                                  background: "var(--chart-3)",
+                                }}
+                              />
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td>{s.supply}</td>
+                      <td>{s.demand}</td>
+                      <td>
+                        <span className={s.gap ? "tag warn" : "tag ok"}>
+                          {s.gap}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

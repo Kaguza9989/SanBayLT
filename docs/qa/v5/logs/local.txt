@@ -1,0 +1,7 @@
+2026-12-31T10:51:01+07:00
+GET / 200
+GET /career 200
+GET /shiftway 200
+GET /demo 200
+GET /sources 200
+GET /api/health 200 ok=true

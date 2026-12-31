@@ -1,3 +1,11 @@
+# TerraWing Đồng Nai · kịch bản hiện hành
+
+[Demo 90 giây và phát biểu 5 phút](competition/THUYET_TRINH.md).
+
+---
+
+**Tài liệu các phiên bản trước được lưu để tra cứu**
+
 # Kịch bản trình diễn 90 giây
 
 Khi được hỏi về nguồn, mở [/sources#pathway](http://localhost:3000/sources#pathway) sau 90 giây. Chỉ DN01 và DT01, so với DN05 đã hết hạn. Không gán yêu cầu của DN05 cho DN01. Mở phần nghiên cứu để xem 96 ca hòa.

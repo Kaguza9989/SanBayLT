@@ -1,4 +1,4 @@
-const VERSION = "aerolink-2";
+const VERSION = "terrawing-v6";
 self.addEventListener("install", (event) =>
   event.waitUntil(
     caches
@@ -14,7 +14,7 @@ self.addEventListener("activate", (event) =>
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith("aerolink-") && k !== VERSION)
+            .filter((k) => (k.startsWith("aerolink-") || k.startsWith("terrawing-")) && k !== VERSION)
             .map((k) => caches.delete(k)),
         ),
       )
@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
     return;
   if (r.mode === "navigate")
     event.respondWith(fetch(r).catch(() => caches.match("/offline.html")));
-  else if (u.pathname.startsWith("/_next/static/"))
+  else if (u.pathname === "/192.png" || u.pathname.startsWith("/_next/static/"))
     event.respondWith(
       caches.match(r).then(
         (v) =>

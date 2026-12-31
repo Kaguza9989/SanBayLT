@@ -1,8 +1,8 @@
-﻿# AeroLink frontend integration
+﻿# TerraWing frontend integration
 All routes prefixed /api. Cookies same-origin. JSON errors {detail:string}. File size <=5 MiB.
 - GET /health -> {ok:true}
 - GET /me -> User|null (200). User {id:number,name,email,role,verified:boolean,profile:Profile}. Profile {education:str,occupation:str,experience:str,skills:list[str],certificates:list[str],salary:int,area:str,availability:str,budget:int,interests:str,completed:list[str] (course ids),target:str (job id)}. All profile fields optional input.
-- POST /login {email,password} -> User. POST /register {email,password (10..128),name,role:worker|student|school|employer} -> User. Demo login role@aerolink.test (also admin) password AeroLink!2026.
+- POST /login {email,password} -> User. POST /register {email,password (10..128),name,role:worker|student|school|employer} -> User. Role shortcuts are for isolated local demos only. Public builds omit all account endpoints except a null /me.
 - POST /logout -> {ok:true}. PUT /profile {partial profile fields directly} -> User. DELETE /me -> {ok:true}.
 - GET /catalog -> {jobs,courses,areas,places,skills,sectors} per intelligence agent. ?demo=true uses immutable sample only. GET /jobs -> job[].
 - POST /match {profile:Profile, rejected?:str[] (exclude these unconfirmed suggestions from this ranking only), target?:str, mode?:str, demo?:bool} -> agent match dict. POST /infer {text:str} -> {skills:string[],inferred:agent infer array}. POST /simulate as optimizer.
@@ -13,3 +13,11 @@ All routes prefixed /api. Cookies same-origin. JSON errors {detail:string}. File
 - POST /requests body {title,skills:str[],demand:int} -> Request {id:string,title,skills,demand,company,status:'pending'|'accepted',school:string}. Employer verified only. POST /requests/{id}/accept (verified school) -> Request.
 - PUT /organizations/{id} body {verified:boolean} -> {ok:true}, admin only.
 - GET /dashboard?[area=&sector=&education=&title=&start=YYYY-MM-DD&end=YYYY-MM-DD] -> {workers:number,demand:number,jobs:number,courses:number,budget:number (VND expenses),graduates:number,employed:number,transitions:number, sectors:[{name,demand}],areas:[{name,lat,lng,demand,workers,gap:number,training:number}],skills:[{name,supply,demand,gap:number}],timeline:[{name:YYYY-MM,demand}],programs:[{name,capacity,enrolled,graduates,employed,cost,coverage:number (0..100)}]}. Auth admin/employer/school. GET /dashboard/export/{csv|xlsx|pdf} same filters.
+
+## V4.5 · TerraWing
+
+POST /api/shiftway nhận JSON các trường tùy chọn, cấm khóa thừa và ép kiểu. Xem giới hạn trong [Scenario](backend/shiftway.py) và [kiểu web](frontend/lib/shiftway.ts). lesson, start, end là phút sau 00:00. duration, delay, shuttle, walk, buffer tính bằng phút. tuition, budget, fare là đồng. weeks, seats, bus, cap là số nguyên và service là boolean. Không gửi hồ sơ riêng. Mặc định API có học phí 2 triệu và 6 tuần, giao diện ghi đè bằng phương án thực chọn. Phản hồi là mảng A–D, mỗi phần tử có lesson, work, blocked theo hai vùng và methods fifo/cheap/cp. Mốc phút có thể âm hoặc vượt 1440. out/back null nếu không khớp. Không dùng ids mẫu để định danh người thật. Lỗi 422, 403, 413, 429 theo middleware. Demo gọi không cookie. Không thay đổi lược đồ lưu trữ.
+
+## V5 · ShiftWay
+
+POST /api/shiftway accepts three additional optional fields. transfer is an integer minimum transfer time in minutes (0–30, default 5), holiday is a boolean for no service on the entire example trip (default false), conflict is a boolean for an existing 18:00–18:30 class including door-to-door overlap with the proposed journey (default false). With weeks=0 the allocation ignores tuition, school travel and classroom capacity. trained=0 and both counts scheduled workers under bus and zone constraints. Times are simulated local minutes. Salary may be blank in the browser planner, independent of this API. No research-only solver fields are required by the frontend.
