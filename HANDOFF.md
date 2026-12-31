@@ -2,7 +2,7 @@
 
 DNTU SKYROOTS · [Bàn giao](docs/qa/v6/HANDOFF.md) · [Nhật ký phát hành](docs/qa/v6/PROGRESS.md) · [Kiểm tra](docs/qa/v6/PRODUCTION_TESTS.md) · [Khôi phục](docs/qa/v6/ROLLBACK_GUIDE.md).
 
-Bản public tách khỏi dữ liệu, tài khoản và tải tệp cục bộ. Đã kiểm tra trên QA 55433 và staging 3100/8110. Xem báo cáo V6 để biết trạng thái phát hành. Nội dung dưới đây là lịch sử của các phiên trước.
+Bản public tách khỏi dữ liệu, tài khoản và tải tệp cục bộ. Đã kiểm tra trên QA 55433 và staging 3100/8110. [Trang chủ](https://aerolink-dntu.vercel.app) và [demo](https://aerolink-dntu.vercel.app/demo) đã được kiểm tra không đăng nhập. Dự phòng bằng START.bat rồi mở http://localhost:3000/demo. Nội dung dưới đây là lịch sử của các phiên trước.
 
 ---
 

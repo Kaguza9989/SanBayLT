@@ -1,0 +1,77 @@
+All checks passed!
+146 passed in 19.12s
+> frontend@1.0.0 lint
+> eslint .
+> frontend@1.0.0 build
+> next build
+▲ Next.js 16.5.3 (Turbopack)
+✓ Generating static pages using 18 workers (17/17) in 549ms
+> frontend@1.0.0 typecheck
+> tsc --noEmit
+200 /
+200 /demo
+200 /sources
+200 /map
+200 /career
+200 /api/health
+200 /api/catalog?demo=true
+{'jobs': 40, 'courses': 31, 'sectors': 10, 'skills': 100}
+200 /api/demo/match
+MiniLM đa ngôn ngữ · ONNX 3 plans
+200 /api/simulate
+{'status': 'OPTIMAL', 'population': 1000, 'trained': 524, 'spent': 998000000}
+200 /shiftway
+200 /api/shiftway
+TerraWing smoke OK
+> frontend@1.0.0 test
+  ok  1 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 390 (4.2s)
+  ok  2 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 768 (3.7s)
+  ok  3 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 1366 (6.9s)
+  ok  4 tests\competition.spec.ts:23:3 › Resident to planner, live comparison and reset at 1920 (3.7s)
+  ok  5 tests\competition.spec.ts:166:1 › Connection loss during inference preserves draft and permits retry (689ms)
+  ok  6 tests\competition.spec.ts:186:1 › Invalid HTTP response and bad model result can both be retried (1.6s)
+  ok  7 tests\competition.spec.ts:210:1 › Zero demand, invalid sector inputs, reset and breakdown tabs (2.4s)
+  ok  8 tests\competition.spec.ts:239:1 › Search and validation states on jobs, courses and sources (1.8s)
+  ok  9 tests\competition.spec.ts:269:1 › Home navigation, sign-in failure, demo entry and exit (3.1s)
+  ok 10 tests\competition.spec.ts:306:1 › Incomplete catalog, reload, empty dataset and unknown job (422ms)
+  ok 11 tests\competition.spec.ts:333:1 › Advanced simulation inputs, no completions and map layers (1.3s)
+  ok 12 tests\competition.spec.ts:365:1 › Admin dates reject inverted ranges, empty period hides graphs (1.5s)
+  ok 13 tests\controls.spec.ts:6:1 › Alternate examples, manual skills, route evidence and graph keyboard controls (2.6s)
+  ok 14 tests\controls.spec.ts:71:1 › Map layers and job, area, skill, education and course filters (2.4s)
+  ok 15 tests\controls.spec.ts:106:1 › Authorized aggregate import and sign out remove dashboard access (3.5s)
+  ok 16 tests\controls.spec.ts:140:1 › Document preview cleanup and desktop preferences, menu and fullscreen (3.2s)
+  ok 17 tests\evidence.spec.ts:4:1 › Reject and undo a bridge without granting evidence (1.6s)
+  ok 18 tests\evidence.spec.ts:32:3 › Local references and research offline at 360 (860ms)
+  ok 19 tests\evidence.spec.ts:32:3 › Local references and research offline at 768 (896ms)
+  ok 20 tests\evidence.spec.ts:32:3 › Local references and research offline at 1366 (936ms)
+  ok 21 tests\files.spec.ts:2:1 › CV PDF, skill confirmation, OCR warning and source (2.2s)
+  ok 22 tests\files.spec.ts:43:1 › No internet required for map and demo, PWA offline fallback excludes API (2.4s)
+  ok 23 tests\map-motion.spec.ts:3:1 › Job selection highlights one location and respects reduced motion (1.1s)
+  ok 24 tests\motion.spec.ts:5:1 › The flight path plays once and stays inside the sky (4.7s)
+  ok 25 tests\motion.spec.ts:46:1 › Reduced motion keeps mobile navigation and dialogs usable (581ms)
+  ok 26 tests\motion.spec.ts:68:1 › Navigation follows the selected page and demo keeps keyboard focus (1.8s)
+  ok 27 tests\motion.spec.ts:95:1 › Research bars reach their recorded widths with either motion setting (1.7s)
+  ok 28 tests\platform.spec.ts:13:1 › Profile without CV, explicit skills, roadmap, PDF print and persistence (4.8s)
+  ok 29 tests\platform.spec.ts:68:1 › Map, sector filter, zero results, job-specific transition and training (2.4s)
+  ok 30 tests\platform.spec.ts:85:1 › TerraWing Shield compares notices and never visits the posted URL (555ms)
+  ok 31 tests\platform.spec.ts:111:1 › Four isolated presentation scenarios, live calculation and reset (3.9s)
+  ok 32 tests\platform.spec.ts:144:1 › Admin dashboard, filters, map layers and reports (2.7s)
+  ok 33 tests\platform.spec.ts:162:1 › Student account, mobile language, font size, theme persistence (2.5s)
+  ok 34 tests\platform.spec.ts:181:1 › Automated WCAG checks on core public screens (11.4s)
+  ok 35 tests\shiftway.spec.ts:7:1 › same cost is charged once and only positive returns can pay back (2ms)
+  ok 36 tests\shiftway.spec.ts:29:1 › shiftway rejects unexpected data and foreign writes (33ms)
+  ok 37 tests\shiftway.spec.ts:48:1 › guided story uses the timetable, slow response, no external data or WebGL (3.6s)
+  ok 38 tests\shiftway.spec.ts:87:1 › resident can compare, change fare, lose service, and export the same scenario (1.7s)
+  ok 39 tests\v4-motion.spec.ts:5:1 › Independent aircraft, anchored runway and five keyboard destinations (928ms)
+  ok 40 tests\v4-motion.spec.ts:40:1 › Presentation can skip, switch careers, restore plan and reset (1.1s)
+  ok 41 tests\v4-motion.spec.ts:72:1 › Budget bars track the returned methods and keyboard tooltip dismisses (1.4s)
+  ok 42 tests\v4-motion.spec.ts:116:1 › Projector mode enters and exits with a keyboard and keeps the sample (504ms)
+  ok 43 tests\v46-design.spec.ts:6:1 › Homepage displays 8-chapter storytelling and crisp feature emblems without overflow (1.1s)
+  ok 44 tests\v46-design.spec.ts:40:1 › ShiftWay shows before/after comparison, shift timeline, payback curve and barrier breakdown (1.5s)
+  ok 45 tests\v46-design.spec.ts:89:1 › Presentation mode supports projector toggle and preserves live slider edits across beats (1.1s)
+  ok 46 tests\validation-v5.spec.ts:7:1 › Income Planner separates unknown, zero, tuition, grant and travel (2ms)
+  ok 47 tests\validation-v5.spec.ts:24:1 › Show non-service days and transfer requirements, distinguish blank from zero (1.2s)
+  ok 48 tests\validation-v5.spec.ts:45:1 › Career handoff stays in memory, disappears after discard or reload (3.9s)
+  ok 49 tests\workspace.spec.ts:19:1 › Xác minh tổ chức, tin thực tập, đặt lớp và xác nhận đầu ra (10.5s)
+  49 passed (2.0m)
+TerraWing QA complete. Run START.bat to reopen the local app.

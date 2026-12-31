@@ -1,0 +1,186 @@
+{
+  "initial": [
+    {
+      "url": "https://aerolink-dntu.vercel.app/",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:27:35.004Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91
+      },
+      "lcpMs": 1229,
+      "cls": 0,
+      "tbtMs": 85
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/demo",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:27:44.885Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1268,
+      "cls": 0,
+      "tbtMs": 3
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:28:43.967Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1226,
+      "cls": 0.0157,
+      "tbtMs": 64
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/demo",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:28:52.479Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1150,
+      "cls": 0,
+      "tbtMs": 20
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:29:02.577Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1117,
+      "cls": 0,
+      "tbtMs": 80
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/demo",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:29:11.027Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91
+      },
+      "lcpMs": 1203,
+      "cls": 0,
+      "tbtMs": 8
+    }
+  ],
+  "final": [
+    {
+      "url": "https://aerolink-dntu.vercel.app/",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:35:04.628Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1290,
+      "cls": 0.0157,
+      "tbtMs": 50
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/demo",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:35:14.174Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1129,
+      "cls": 0,
+      "tbtMs": 3
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:35:22.986Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91
+      },
+      "lcpMs": 1156,
+      "cls": 0,
+      "tbtMs": 35
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/demo",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:35:37.417Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1425,
+      "cls": 0,
+      "tbtMs": 17
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:35:46.665Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1181,
+      "cls": 0,
+      "tbtMs": 73
+    },
+    {
+      "url": "https://aerolink-dntu.vercel.app/demo",
+      "version": "13.9.1",
+      "time": "2026-12-31T06:35:54.329Z",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1389,
+      "cls": 0,
+      "tbtMs": 3
+    }
+  ]
+}

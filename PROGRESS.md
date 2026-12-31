@@ -2,7 +2,7 @@
 
 DNTU SKYROOTS · [Bàn giao](docs/qa/v6/HANDOFF.md) · [Nhật ký phát hành](docs/qa/v6/PROGRESS.md) · [Kiểm tra](docs/qa/v6/PRODUCTION_TESTS.md) · [Khôi phục](docs/qa/v6/ROLLBACK_GUIDE.md).
 
-Bản public tách khỏi dữ liệu, tài khoản và tải tệp cục bộ. Đã kiểm tra trên QA 55433 và staging 3100/8110. Xem báo cáo V6 để biết trạng thái phát hành. Nội dung dưới đây là lịch sử của các phiên trước.
+Đã phát hành [web](https://aerolink-dntu.vercel.app) và [demo](https://aerolink-dntu.vercel.app/demo) ngày 31/12/2026. API 9e09c55, web a236825. Cả hai READY, đã mở công khai. Bản cuối đạt Ruff, ESLint, TypeScript, pytest 146/146, Next build 17/17, smoke, Playwright 49/49 trên QA 55433, staging 3100/8110 và 814 phản hồi HTTP 200 trong lượt trình duyệt production. Đã kiểm ảnh sáng và tối. Giữ máy chính đang chạy. Còn cảnh báo Pillow local, một health hơn 20 giây, một lượt SEO 91 và chưa thử thiết bị thật. Xem [báo cáo V6](docs/qa/v6/RELEASE_REPORT.md). Nội dung dưới đây là lịch sử của các phiên trước.
 
 ---
 

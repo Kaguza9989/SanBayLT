@@ -1,0 +1,1543 @@
+{
+  "stage-seo": {
+    "checks": [
+      "1366 home",
+      "1366 demo",
+      "1366 career",
+      "1366 map",
+      "1366 shiftway",
+      "1366 income",
+      "1366 policy",
+      "1366 simulation",
+      "1366 sources",
+      "1366 print, sources, catalogues, shield, new tab, offline",
+      "390 home",
+      "390 demo",
+      "390 career",
+      "390 map",
+      "390 shiftway",
+      "390 income",
+      "390 policy",
+      "390 simulation",
+      "390 sources",
+      "390 print, sources, catalogues, shield, new tab, offline",
+      "PASS"
+    ],
+    "status": {
+      "200": 827
+    },
+    "issues": [],
+    "api": [
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 9
+      },
+      {
+        "width": 1366,
+        "path": "/api/health",
+        "cache": "no-store",
+        "ms": 12
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 9
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 25,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 11,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 10
+      },
+      {
+        "width": 1366,
+        "path": "/api/infer",
+        "cache": "no-store",
+        "ms": 5
+      },
+      {
+        "width": 1366,
+        "path": "/api/match",
+        "cache": "no-store",
+        "ms": 30,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 50.3
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 9,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 23,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 12,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 31,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 11,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 28,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 12,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 12,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 22,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 79.9
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 12,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/simulate",
+        "cache": "no-store",
+        "ms": 172,
+        "trained": 524,
+        "spent": 998000000
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 1366,
+        "path": "/api/shield/sample",
+        "cache": "no-store",
+        "ms": 6
+      },
+      {
+        "width": 1366,
+        "path": "/api/shield",
+        "cache": "no-store",
+        "ms": 7
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 390,
+        "path": "/api/health",
+        "cache": "no-store",
+        "ms": 7
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 10
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 21,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 10,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 390,
+        "path": "/api/infer",
+        "cache": "no-store",
+        "ms": 5
+      },
+      {
+        "width": 390,
+        "path": "/api/match",
+        "cache": "no-store",
+        "ms": 23,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 50.3
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 12,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 9
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 26,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 11,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 9,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 23,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 79.9
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 11,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/simulate",
+        "cache": "no-store",
+        "ms": 162,
+        "trained": 524,
+        "spent": 998000000
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 9
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 7
+      },
+      {
+        "width": 390,
+        "path": "/api/shield/sample",
+        "cache": "no-store",
+        "ms": 4
+      },
+      {
+        "width": 390,
+        "path": "/api/shield",
+        "cache": "no-store",
+        "ms": 4
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8
+      }
+    ],
+    "pdf": [
+      {
+        "file": "passport-1366.pdf",
+        "bytes": 72773,
+        "pages": 1,
+        "amounts": [
+          440000,
+          3060000
+        ]
+      },
+      {
+        "file": "passport-390.pdf",
+        "bytes": 72789,
+        "pages": 1,
+        "amounts": [
+          440000,
+          3060000
+        ]
+      }
+    ]
+  },
+  "preview-seo": {
+    "checks": [
+      "1366 home",
+      "1366 demo",
+      "1366 career",
+      "1366 map",
+      "1366 shiftway",
+      "1366 income",
+      "1366 policy",
+      "1366 simulation",
+      "1366 sources",
+      "1366 print, sources, catalogues, shield, new tab",
+      "390 home",
+      "390 demo",
+      "390 career",
+      "390 map",
+      "390 shiftway",
+      "390 income",
+      "390 policy",
+      "390 simulation",
+      "390 sources",
+      "390 print, sources, catalogues, shield, new tab",
+      "PASS"
+    ],
+    "status": {
+      "200": 679,
+      "204": 23
+    },
+    "issues": [],
+    "api": [
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 4572
+      },
+      {
+        "width": 1366,
+        "path": "/api/health",
+        "cache": "no-store",
+        "ms": 2747
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 627,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 767,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 329
+      },
+      {
+        "width": 1366,
+        "path": "/api/infer",
+        "cache": "no-store",
+        "ms": 336
+      },
+      {
+        "width": 1366,
+        "path": "/api/match",
+        "cache": "no-store",
+        "ms": 567,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 50.3
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 323,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 527,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store"
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 558,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 336,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 325
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 370,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 777,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 345,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 760,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 79.9
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 364,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/simulate",
+        "cache": "no-store",
+        "ms": 466,
+        "trained": 524,
+        "spent": 998000000
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 344
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 337
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 329
+      },
+      {
+        "width": 1366,
+        "path": "/api/shield/sample",
+        "cache": "no-store",
+        "ms": 330
+      },
+      {
+        "width": 1366,
+        "path": "/api/shield",
+        "cache": "no-store",
+        "ms": 525
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 1197
+      },
+      {
+        "width": 390,
+        "path": "/api/health",
+        "cache": "no-store",
+        "ms": 20025
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 1618,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 492,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 687
+      },
+      {
+        "width": 390,
+        "path": "/api/infer",
+        "cache": "no-store",
+        "ms": 356
+      },
+      {
+        "width": 390,
+        "path": "/api/match",
+        "cache": "no-store",
+        "ms": 372,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 50.3
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 337,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 348
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 463,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 331,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 785,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 417,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 79.9
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 1030,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/simulate",
+        "cache": "no-store",
+        "ms": 513,
+        "trained": 524,
+        "spent": 998000000
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 352
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 348
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 427
+      },
+      {
+        "width": 390,
+        "path": "/api/shield/sample",
+        "cache": "no-store",
+        "ms": 642
+      },
+      {
+        "width": 390,
+        "path": "/api/shield",
+        "cache": "no-store",
+        "ms": 356
+      }
+    ],
+    "pdf": [
+      {
+        "file": "passport-1366.pdf",
+        "bytes": 72773,
+        "pages": 1,
+        "amounts": [
+          440000,
+          3060000
+        ]
+      },
+      {
+        "file": "passport-390.pdf",
+        "bytes": 72789,
+        "pages": 1,
+        "amounts": [
+          440000,
+          3060000
+        ]
+      }
+    ]
+  },
+  "production-seo": {
+    "checks": [
+      "1366 home",
+      "1366 demo",
+      "1366 career",
+      "1366 map",
+      "1366 shiftway",
+      "1366 income",
+      "1366 policy",
+      "1366 simulation",
+      "1366 sources",
+      "1366 print, sources, catalogues, shield, new tab, offline",
+      "390 home",
+      "390 demo",
+      "390 career",
+      "390 map",
+      "390 shiftway",
+      "390 income",
+      "390 policy",
+      "390 simulation",
+      "390 sources",
+      "390 print, sources, catalogues, shield, new tab, offline",
+      "PASS"
+    ],
+    "status": {
+      "200": 814
+    },
+    "issues": [],
+    "api": [
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 339
+      },
+      {
+        "width": 1366,
+        "path": "/api/health",
+        "cache": "no-store",
+        "ms": 20095
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 640,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 559,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 345
+      },
+      {
+        "width": 1366,
+        "path": "/api/infer",
+        "cache": "no-store",
+        "ms": 321
+      },
+      {
+        "width": 1366,
+        "path": "/api/match",
+        "cache": "no-store",
+        "ms": 657,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 50.3
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 463,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 706,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 789,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 354,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 721
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 735,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 376,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 792,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 390,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 79.9
+      },
+      {
+        "width": 1366,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 765,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 1366,
+        "path": "/api/simulate",
+        "cache": "no-store",
+        "ms": 638,
+        "trained": 524,
+        "spent": 998000000
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 325
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 333
+      },
+      {
+        "width": 1366,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 8109
+      },
+      {
+        "width": 1366,
+        "path": "/api/shield/sample",
+        "cache": "no-store",
+        "ms": 326
+      },
+      {
+        "width": 1366,
+        "path": "/api/shield",
+        "cache": "no-store",
+        "ms": 697
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 816
+      },
+      {
+        "width": 390,
+        "path": "/api/health",
+        "cache": "no-store",
+        "ms": 345
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 411,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 348,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 327
+      },
+      {
+        "width": 390,
+        "path": "/api/infer",
+        "cache": "no-store",
+        "ms": 336
+      },
+      {
+        "width": 390,
+        "path": "/api/match",
+        "cache": "no-store",
+        "ms": 756,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 50.3
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 332,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 336
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 372,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 49
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 328,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 336,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/demo/match",
+        "cache": "no-store",
+        "ms": 556,
+        "model": "LSA · TerraWing",
+        "first": "J01",
+        "score": 79.9
+      },
+      {
+        "width": 390,
+        "path": "/api/shiftway",
+        "cache": "no-store",
+        "ms": 333,
+        "before": null,
+        "after": [
+          1340,
+          1345,
+          1365,
+          1370,
+          1380,
+          1388
+        ],
+        "allocated": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "width": 390,
+        "path": "/api/simulate",
+        "cache": "no-store",
+        "ms": 481,
+        "trained": 524,
+        "spent": 998000000
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 316
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 329
+      },
+      {
+        "width": 390,
+        "path": "/api/catalog",
+        "cache": "no-store",
+        "ms": 318
+      },
+      {
+        "width": 390,
+        "path": "/api/shield/sample",
+        "cache": "no-store",
+        "ms": 343
+      },
+      {
+        "width": 390,
+        "path": "/api/shield",
+        "cache": "no-store",
+        "ms": 340
+      }
+    ],
+    "pdf": [
+      {
+        "file": "passport-1366.pdf",
+        "bytes": 72773,
+        "pages": 1,
+        "amounts": [
+          440000,
+          3060000
+        ]
+      },
+      {
+        "file": "passport-390.pdf",
+        "bytes": 72789,
+        "pages": 1,
+        "amounts": [
+          440000,
+          3060000
+        ]
+      }
+    ]
+  }
+}

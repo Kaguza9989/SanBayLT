@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "/",
+    "/demo",
+    "/career",
+    "/shiftway",
+    "/jobs",
+    "/map",
+    "/courses",
+    "/simulation",
+    "/sources",
+    "/shield"
+  ],
+  "og": {
+    "og:title": "TerraWing Đồng Nai · From Fields to Flight",
+    "og:description": "DNTU SKYROOTS • Mô phỏng chuyển nghề, thu nhập và hành trình theo ca ở Long Thành.",
+    "og:locale": "vi_VN",
+    "og:image": "https://aerolink-dntu.vercel.app/opengraph-image.jpg?opengraph-image.0e0ni3gvbdsaf.jpg",
+    "og:image:type": "image/jpeg",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:type": "website"
+  },
+  "imageBytes": 82530,
+  "sha256": "2c9c006a42cde5a967d830fabc96ddc24db47456b6ad6c0b740f6dc895a8775e",
+  "jsFiles": 25,
+  "jsBytes": 1115320,
+  "robots": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /workspace\nDisallow: /dashboard\n\n",
+  "swCache": "public, max-age=0, must-revalidate",
+  "counts": {
+    "jobs": 40,
+    "courses": 31,
+    "skills": 100,
+    "sectors": 10
+  }
+}

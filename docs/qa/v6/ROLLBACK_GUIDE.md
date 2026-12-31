@@ -1,23 +1,30 @@
 # Quay lui V6
 
-Hai miền chính đã được xác minh ngày 31/12/2026, trước khi phát hành. Bản cũ ở trạng thái READY, cùng nguồn Git `909426a69f5533bd3358054c41f4e351398d7d9b`. Giữ nguyên hai dự án trong nhóm `kaguza`.
+Nhóm `kaguza`, gói Hobby. Trước khi chuyển miền, cả hai bản cũ ở trạng thái READY, cùng nguồn Git `909426a69f5533bd3358054c41f4e351398d7d9b`.
 
-| Dự án | Miền chính | Deployment ổn định trước V6 |
+| Dự án | Miền chính | Bản ổn định trước V6 |
 |---|---|---|
 | aerolink-dntu | [Web](https://aerolink-dntu.vercel.app) | `dpl_3wmPScHv4RvHJQhAUnX1koiwwvdD` |
 | aerolink-dntu-api | [API](https://aerolink-dntu-api.vercel.app/api/health) | `dpl_36rv7tYQR3F2nqEsLGamGnxiESdE` |
 
-Nếu build chưa được promote và hai miền vẫn đang chạy bản ổn định, dừng phát hành và sửa trên preview. Khi trang chính không mở được, kết quả sai nghiêm trọng, API lỗi liên tục hoặc có dấu hiệu lộ dữ liệu, xác định deployment hiện hành qua Dashboard, ngừng sử dụng dữ liệu thật và khôi phục sớm. Không in biến môi trường hoặc nội dung người dùng vào log.
+## Chỉ cần gỡ thay đổi robots.txt
 
-1. Đối chiếu ID của từng project, deployment hiện hành và lịch sử. Dùng **Instant Rollback** trong đúng project hoặc CLI dưới đây, từ gốc kho của máy phát hành. Hobby chỉ cho quay lại bản production liền trước. Các ID này dành cho sự cố ngay sau V6. Nếu đã phát hành tiếp, kiểm tra lại bản đích.
-2. Khi cả hai đã chuyển, quay web về trước vì web cũ không cần ShiftWay, sau đó mới quay API. Nếu chỉ có API đã chuyển và gặp lỗi, chỉ quay API. Đợi mỗi lệnh thành công trước khi tiếp tục.
+Web đã được cập nhật hai lần trong đợt này. Bản ngay trước web cuối là V6 `dpl_DUJaYooYE1zGZAZMr6xrVg9WY6P3`, commit `9e09c55`, đã qua kiểm tra công khai. Giữ API V6. Xác nhận lại ID hiện hành trong Dashboard rồi chạy từ gốc trên máy phát hành.
 
 ```powershell
-vercel.cmd rollback dpl_3wmPScHv4RvHJQhAUnX1koiwwvdD --scope kaguza --cwd .runtime/tw6-rc/frontend
+vercel.cmd rollback dpl_DUJaYooYE1zGZAZMr6xrVg9WY6P3 --scope kaguza --cwd .runtime/tw6-seo/frontend
+```
+
+## Lỗi nghiêm trọng trong V6
+
+1. Dừng phát hành khi phát hiện nguy cơ lộ dữ liệu, kết quả sai nghiêm trọng hoặc gián đoạn. Nếu hai miền vẫn phục vụ bản ổn định thì giữ nguyên và sửa ở preview. Kiểm tra lại lịch sử từng project. [Instant Rollback](https://vercel.com/docs/instant-rollback) trên Hobby chỉ quay về bản liền trước. Không chọn nhầm web V6 đầu tiên khi cần về trước V6.
+2. Nếu cần khôi phục cả cặp, đưa web cũ về trước vì nó không phụ thuộc ShiftWay. Xác nhận bản web trước V6 còn sẵn trong Deployments, kiểm tra nguồn và nội dung. Chọn **Promote to Production** nếu đủ điều kiện. Nếu không, dựng lại từ mã và cấu hình tương ứng của đợt cũ đã lưu trong `.runtime/vercel-909426a`, dùng thư mục sạch, preview và kiểm tra trước khi promote. Không tải toàn bộ thư mục lưu trữ. Nếu chưa thể khôi phục an toàn, dùng [demo tại máy](http://localhost:3000/demo) và xử lý nguyên nhân trước.
+3. Sau khi xác nhận web cũ hoạt động, nếu cần khôi phục API và đích vẫn là production liền trước, dùng lệnh dưới. Không quay API về bản thiếu /shiftway khi web V6 còn chạy.
+
+```powershell
 vercel.cmd rollback dpl_36rv7tYQR3F2nqEsLGamGnxiESdE --scope kaguza --cwd .runtime/tw6-rc/service
 ```
 
-3. Kiểm tra lại miền chính trong trình duyệt sạch, trang chủ, /demo, /map, GET /api/health và /api/catalog. Xác nhận tính năng của bản vừa khôi phục. V3 cũ có thể hiển thị AeroLink và thiếu /shiftway. Không áp tiêu chí V6 cho V3.
-4. Ghi giờ và ID. Nếu có sự cố dữ liệu, tách quyền truy cập và xử lý riêng. Quay lui không thu hồi dữ liệu đã lộ. Giữ nguyên Git, PostgreSQL cục bộ và khóa. Thử lại bằng preview trước khi promote bản sửa.
+4. Đối chiếu ID và kiểm tra miền chính trong trình duyệt sạch, trang chủ, /demo, /map, /api/health và /api/catalog. Bản trước V6 có thể hiện AeroLink và không có /shiftway. Lưu thời gian, ID và phạm vi ảnh hưởng. Không in bí mật, không sửa Git hoặc cơ sở dữ liệu. Nếu có sự cố dữ liệu, thu hồi quyền liên quan và xử lý riêng. Quay lui không thu hồi dữ liệu đã lộ.
 
-[Hướng dẫn CLI rollback](https://vercel.com/docs/cli/rollback) · [Điều kiện Instant Rollback](https://vercel.com/docs/instant-rollback). Quy trình chưa được diễn tập trên miền thật.
+[CLI rollback](https://vercel.com/docs/cli/rollback) · [Promote](https://vercel.com/docs/deployments/promoting-a-deployment). Các phương án trên chưa được diễn tập trên miền thật.
