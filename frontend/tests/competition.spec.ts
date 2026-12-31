@@ -270,16 +270,17 @@ test("Home navigation, sign-in failure, demo entry and exit", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.locator(".joblines a").first().waitFor();
-  await button(page, "Sau").click();
-  const track = page.locator(".features");
-  await expect
-    .poll(() => track.evaluate((el) => el.scrollLeft))
-    .toBeGreaterThan(150);
-  await button(page, "Trước").click();
-  await expect
-    .poll(() => track.evaluate((el) => el.scrollLeft))
-    .toBeLessThan(2);
+  await page.locator("#story [role=tab]").first().waitFor();
+  await page.locator("#story-03").click();
+  await expect(page.locator("#story-03")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await page.locator("#story-01").click();
+  await expect(page.locator("#story-01")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await button(page, "Đăng nhập").click();
   const dialog = page.getByRole("dialog");
   await dialog.locator("input[name=email]").fill("absent-local@aerolink.test");
@@ -288,7 +289,7 @@ test("Home navigation, sign-in failure, demo entry and exit", async ({
   await expect(dialog.getByRole("alert")).toContainText("không đúng");
   await page.keyboard.press("Escape");
   await button(page, "Khám phá").click();
-  await dialog.getByRole("link", { name: "Nguồn dữ liệu" }).click();
+  await dialog.getByRole("link", { name: "Nguồn và minh chứng" }).click();
   await expect(page).toHaveURL(/\/sources$/);
   await page
     .locator("footer")
@@ -299,7 +300,7 @@ test("Home navigation, sign-in failure, demo entry and exit", async ({
   await expect(page.locator("#impact")).toBeVisible();
   await page.locator("a.logo").click();
   await expect(page).toHaveURL("/");
-  await page.getByRole("link", { name: /Xem demo/ }).click();
+  await page.getByRole("link", { name: /Trải nghiệm 90 giây/ }).click();
   await expect(button(page, "Phân tích kỹ năng")).toBeVisible();
 });
 

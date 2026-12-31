@@ -39,7 +39,19 @@ const GeoMap = dynamic(
 export default function Dashboard() {
   const { user, t } = useApp(),
     { data, error } = useCatalog();
-  if (!user || personal(user.role) || !user.verified) return <Gate />;
+  if (!user || personal(user.role) || !user.verified)
+    return (
+      <>
+        <Heading
+          title={t("Phân tích nhân lực (nội bộ)", "Workforce insights (local)")}
+          lead={t(
+            "Khu vực phân quyền dành cho tổ chức và quản trị cục bộ.",
+            "Role-gated area for local organization and admin accounts.",
+          )}
+        />
+        <Gate />
+      </>
+    );
   return data ? (
     <Board key={user.id} data={data} />
   ) : (

@@ -76,28 +76,51 @@ export const defaults = (job: Recommendation, reserve: number) => ({
   lost: 1500000,
   grant: 0,
   other: 0,
+  certCost: 0,
+  waitMonths: 0,
   living: 4000000,
   reserve,
 });
-export type Cash = ReturnType<typeof defaults>;
+export type Cash = {
+  current: number;
+  expected: number | null;
+  lost: number;
+  grant: number;
+  other: number;
+  certCost?: number;
+  waitMonths?: number;
+  living: number;
+  reserve: number;
+};
 export function income(s: Params, c: Cash, pct: number) {
   const months = (s.weeks * 12) / 52,
     training = s.fare * 6 * s.weeks,
     travel = s.fare * 44;
   const tuition = s.weeks ? s.tuition : 0;
-  const upfront = tuition + c.other + training;
+  const certCost = Math.max(0, c.certCost ?? 0);
+  const waitMonths = Math.max(0, c.waitMonths ?? 0);
+  const upfront = tuition + certCost + c.other + training;
   const loss = Math.round(Math.min(c.current, c.lost) * months);
-  const gross = upfront + loss,
+  const waitLoss = Math.round(Math.min(c.current, c.lost) * waitMonths);
+  const gross = upfront + loss + waitLoss,
     cost = Math.max(0, gross - c.grant);
   const salary = c.expected === null ? null : Math.round((c.expected * pct) / 100);
   const monthly = salary === null ? null : salary - travel - c.current;
   // Living expenses are a cash-flow check, never a second transition charge.
   const available = c.reserve + Math.min(c.grant, gross) - upfront;
   const balance =
-    available + Math.round((c.current - c.living) * months) - loss;
+    available +
+    Math.round((c.current - c.living) * (months + waitMonths)) -
+    loss -
+    waitLoss;
+  const rawPayback =
+    monthly !== null && monthly > 0 ? Math.ceil(cost / monthly) + waitMonths : null;
   return {
     gross,
     tuition,
+    certCost,
+    waitMonths,
+    waitLoss,
     grant: Math.min(c.grant, gross),
     salary,
     afterLiving: salary === null ? null : salary - travel - c.living,
@@ -107,6 +130,37 @@ export function income(s: Params, c: Cash, pct: number) {
     training,
     travel,
     gap: Math.max(0, -Math.min(available, balance)),
-    payback: monthly !== null && monthly > 0 ? Math.ceil(cost / monthly) : null,
+    payback: rawPayback,
   };
+}
+
+export function cashflowComparison(
+  s: Params,
+  c: Cash,
+  pct: number,
+  horizon = 12,
+) {
+  const r = income(s, c, pct);
+  const studyMonths = Math.max(0, Math.round((s.weeks * 12) / 52));
+  const wait = Math.max(0, c.waitMonths ?? 0);
+  const points: { month: number; stay: number; switchNet: number; delta: number }[] = [];
+  for (let m = 0; m <= horizon; m++) {
+    const stay = c.current * m;
+    const workMonths = Math.max(0, m - wait);
+    const delta =
+      r.monthly === null
+        ? -r.cost
+        : -r.cost + r.monthly * workMonths;
+    const switchNet = stay + delta;
+    points.push({ month: m, stay, switchNet, delta });
+  }
+  return { points, summary: r, studyMonths };
+}
+
+export function minGrantForZeroGap(s: Params, c: Cash) {
+  const base = income(s, c, 100);
+  if (base.gap === 0) return 0;
+  // Minimum additional one-time grant to cover shortfall, bounded by remaining gross cost.
+  const maxUseful = Math.max(0, base.gross - base.grant);
+  return Math.min(base.gap, maxUseful);
 }

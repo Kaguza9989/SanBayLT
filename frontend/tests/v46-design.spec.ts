@@ -14,18 +14,18 @@ test("Homepage displays 8-chapter storytelling and crisp feature emblems without
 
   await page.goto("/");
   await expect(
-    page.getByRole("link", { name: /Khám phá lộ trình chuyển nghề/ }),
+    page.getByRole("link", { name: /Tìm nghề phù hợp/ }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Xem demo 90 giây/ }),
+    page.getByRole("link", { name: /Trải nghiệm 90 giây/ }),
   ).toBeVisible();
 
-  // Verify 7 chapters in StoryArc + chapter 08 handoff to #journey
+  // Verify 7 interactive story steps + #journey handoff
   for (let i = 1; i <= 7; i++) {
     await expect(page.locator(`#story-0${i}`)).toBeVisible();
   }
   await expect(page.locator("#journey")).toBeVisible();
-  await expect(page.locator(".feature .feature-emblem")).toHaveCount(7);
+  await expect(page.locator("#story [role=tab]")).toHaveCount(7);
 
   for (const width of [360, 390, 430, 768, 1024, 1366, 1440, 1920]) {
     await page.setViewportSize({ width, height: 844 });

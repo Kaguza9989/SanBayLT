@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
+import { QrCode, X } from "lucide-react";
 import { Button } from "./ui/button";
 import {
   money,
@@ -11,19 +12,23 @@ import {
 import {
   clock,
   income,
+  cashflowComparison,
   type Cash,
   type Params,
   type Schedule,
   type Leg,
 } from "@/lib/shiftway";
+import { encodeQrMatrix } from "@/lib/qr";
 import s from "./transition.module.css";
 
-const fields = {
+const fields: Record<keyof Cash, string> = {
   current: "Thu nhập hiện tại / tháng",
   expected: "Thu nhập mới / tháng",
   lost: "Giảm thu nhập / tháng học",
   grant: "Hỗ trợ một lần",
   other: "Phí khác một lần",
+  certCost: "Chi phí chứng chỉ",
+  waitMonths: "Tháng chờ có việc",
   living: "Sinh hoạt / tháng",
   reserve: "Quỹ sẵn có",
 };
@@ -33,68 +38,138 @@ const adjustments = {
   fare: "Vé trọn một lượt",
 };
 
+export function QrSvg({
+  value,
+  size = 148,
+  label = "Mã QR mở bản mẫu TerraWing (không chứa dữ liệu cá nhân)",
+}: {
+  value: string;
+  size?: number;
+  label?: string;
+}) {
+  const matrix = useMemo(() => encodeQrMatrix(value), [value]);
+  const n = matrix.length;
+  const pad = 4;
+  const dim = n + pad * 2;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${dim} ${dim}`}
+      role="img"
+      aria-label={label}
+      style={{
+        background: "#ffffff",
+        borderRadius: 8,
+        border: "1px solid var(--line)",
+        display: "block",
+        shapeRendering: "crispEdges",
+      }}
+    >
+      <rect width={dim} height={dim} fill="#ffffff" />
+      {matrix.map((row, r) =>
+        row.map((dark, c) =>
+          dark ? (
+            <rect key={`${r}-${c}`} x={c + pad} y={r + pad} width={1} height={1} fill="#0b2747" />
+          ) : null,
+        ),
+      )}
+    </svg>
+  );
+}
+
 function PaybackChart({ p, c }: { p: Params; c: Cash }) {
+  const [horizon, setHorizon] = useState<12 | 24>(12);
   const s90 = income(p, c, 90);
   const s100 = income(p, c, 100);
   const s110 = income(p, c, 110);
   if (c.expected === null) {
     return <p role="status">Chưa rõ thu nhập mới. Nhập số tiền để tính chênh lệch và hoàn vốn. Nhập 0 nếu chắc chắn không có thu nhập.</p>;
   }
-  const months = Array.from({ length: 13 }, (_, i) => i);
+  const cmp90 = cashflowComparison(p, c, 90, horizon);
+  const cmp100 = cashflowComparison(p, c, 100, horizon);
+  const cmp110 = cashflowComparison(p, c, 110, horizon);
   const series = [
-    { key: "90", label: "Thận trọng (90%)", color: "var(--chart-3)", dash: "5 4", r: s90 },
-    { key: "100", label: "Cơ sở (100%)", color: "var(--chart-1)", dash: undefined, r: s100 },
-    { key: "110", label: "Thuận lợi (110%)", color: "var(--chart-2)", dash: "3 3", r: s110 },
+    { key: "90", label: "Thận trọng (90%)", color: "var(--chart-3)", dash: "5 4", r: s90, pts: cmp90.points },
+    { key: "100", label: "Cơ sở (100%)", color: "var(--chart-1)", dash: undefined, r: s100, pts: cmp100.points },
+    { key: "110", label: "Thuận lợi (110%)", color: "var(--chart-2)", dash: "3 3", r: s110, pts: cmp110.points },
   ];
 
-  const values = series.flatMap(({ r }) =>
-    months.map((m) => -r.cost + (r.monthly ?? 0) * m),
-  );
-  const rawMin = Math.min(0, ...values);
-  const rawMax = Math.max(1_000_000, ...values);
-  const pad = Math.max(500_000, (rawMax - rawMin) * 0.12);
+  // Compare cumulative income: Stay at current job vs Switch career (100%)
+  const allCum = [
+    ...cmp100.points.map((pt) => pt.stay),
+    ...series.flatMap((x) => x.pts.map((pt) => pt.switchNet)),
+  ];
+  const rawMin = Math.min(0, ...allCum);
+  const rawMax = Math.max(10_000_000, ...allCum);
+  const pad = Math.max(1_000_000, (rawMax - rawMin) * 0.1);
   const yMin = rawMin - pad;
   const yMax = rawMax + pad;
 
   const W = 540,
-    H = 210,
-    L = 62,
+    H = 220,
+    L = 66,
     R = 18,
     T = 18,
     B = 34;
-  const xPos = (m: number) => L + (m / 12) * (W - L - R);
+  const xPos = (m: number) => L + (m / horizon) * (W - L - R);
   const yPos = (v: number) => T + ((yMax - v) / (yMax - yMin)) * (H - T - B);
-  const zeroY = yPos(0);
   const fmtM = (v: number) =>
-    (v >= 0 ? "" : "−") + (Math.abs(v) / 1_000_000).toFixed(1) + " tr";
+    (v >= 0 ? "" : "−") + (Math.abs(v) / 1_000_000).toFixed(0) + " tr";
+
+  const stayPath = cmp100.points
+    .map((pt, i) => `${i === 0 ? "M" : "L"}${xPos(pt.month).toFixed(1)},${yPos(pt.stay).toFixed(1)}`)
+    .join(" ");
 
   // Cost composition segments
   const totalGross = Math.max(1, s100.gross);
   const parts = [
     { name: "Học phí", val: s100.tuition, color: "var(--chart-1)" },
+    { name: "Chứng chỉ", val: s100.certCost, color: "var(--signal)" },
     { name: "Vé học", val: s100.training, color: "var(--chart-4)" },
-    { name: "Giảm thu nhập", val: s100.loss, color: "var(--chart-3)" },
+    { name: "Giảm thu nhập lúc học", val: s100.loss, color: "var(--chart-3)" },
+    { name: "Thu nhập mất lúc chờ việc", val: s100.waitLoss, color: "var(--red)" },
     { name: "Phí khác", val: c.other, color: "var(--chart-5)" },
   ].filter((x) => x.val > 0);
+
+  const ticks = horizon === 12 ? [0, 3, 6, 9, 12] : [0, 6, 12, 18, 24];
 
   return (
     <div className={s.policyCharts}>
       <div className={s.chartCard}>
-        <h4>Dòng tiền tích lũy & mốc hoàn vốn sau học (12 tháng)</h4>
+        <div className="between" style={{ gap: 8 }}>
+          <h4>So sánh thu nhập tích lũy: Giữ nghề cũ vs Chuyển nghề ({horizon} tháng)</h4>
+          <div className="row" style={{ gap: 4 }}>
+            <button
+              type="button"
+              className={s.compareToggle}
+              aria-pressed={horizon === 12}
+              onClick={() => setHorizon(12)}
+            >
+              12 tháng
+            </button>
+            <button
+              type="button"
+              className={s.compareToggle}
+              aria-pressed={horizon === 24}
+              onClick={() => setHorizon(24)}
+            >
+              24 tháng
+            </button>
+          </div>
+        </div>
         <small>
-          Trả lời: Sau khi đi làm nghề mới, tháng thứ mấy thu nhập tăng ròng bù đủ
-          chi phí chuyển nghề? (Đơn vị: triệu đồng)
+          Đường xám đứt nét là tiếp tục công việc hiện tại; các đường màu là tổng tích lũy ròng sau khi trừ toàn bộ chi phí chuyển nghề (đơn vị: triệu đồng).
         </small>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className={s.cashSvg}
           role="img"
-          aria-label="Biểu đồ dòng tiền tích lũy sau chuyển nghề 12 tháng cho ba kịch bản 90%, 100%, 110%"
+          aria-label={`Biểu đồ dòng tiền tích lũy sau chuyển nghề ${horizon} tháng so với tiếp tục công việc hiện tại cho ba kịch bản 90%, 100%, 110%`}
         >
-          {/* Horizontal grid & zero breakeven */}
-          {[yMax - pad, 0, yMin + pad].map((val, idx) => {
+          {[yMax - pad, (yMax + yMin) / 2, 0].map((val, idx) => {
             const y = yPos(val);
-            const isZero = idx === 1;
+            const isZero = idx === 2;
             return (
               <g key={idx}>
                 <line
@@ -103,9 +178,9 @@ function PaybackChart({ p, c }: { p: Params; c: Cash }) {
                   y1={y}
                   y2={y}
                   stroke={isZero ? "var(--ink)" : "var(--line)"}
-                  strokeWidth={isZero ? 1.4 : 1}
+                  strokeWidth={isZero ? 1.2 : 1}
                   strokeDasharray={isZero ? "4 4" : undefined}
-                  opacity={isZero ? 0.65 : 0.9}
+                  opacity={isZero ? 0.6 : 0.9}
                 />
                 <text
                   x={L - 8}
@@ -113,16 +188,14 @@ function PaybackChart({ p, c }: { p: Params; c: Cash }) {
                   textAnchor="end"
                   fontSize="10.5"
                   fill={isZero ? "var(--ink)" : "var(--muted)"}
-                  fontWeight={isZero ? 700 : 500}
                 >
-                  {isZero ? "0 tr" : fmtM(val)}
+                  {fmtM(val)}
                 </text>
               </g>
             );
           })}
 
-          {/* X-axis ticks */}
-          {[0, 3, 6, 9, 12].map((m) => (
+          {ticks.map((m) => (
             <text
               key={m}
               x={xPos(m)}
@@ -135,12 +208,21 @@ function PaybackChart({ p, c }: { p: Params; c: Cash }) {
             </text>
           ))}
 
-          {/* Curves */}
-          {series.map(({ key, color, dash, r }) => {
-            const d = months
+          {/* Baseline: Keep current job */}
+          <path
+            d={stayPath}
+            fill="none"
+            stroke="var(--muted)"
+            strokeWidth="2.2"
+            strokeDasharray="6 5"
+          />
+
+          {/* Transition curves */}
+          {series.map(({ key, color, dash, pts }) => {
+            const d = pts
               .map(
-                (m, i) =>
-                  `${i === 0 ? "M" : "L"}${xPos(m).toFixed(1)},${yPos(-r.cost + (r.monthly ?? 0) * m).toFixed(1)}`,
+                (pt, i) =>
+                  `${i === 0 ? "M" : "L"}${xPos(pt.month).toFixed(1)},${yPos(pt.switchNet).toFixed(1)}`,
               )
               .join(" ");
             return (
@@ -156,22 +238,22 @@ function PaybackChart({ p, c }: { p: Params; c: Cash }) {
             );
           })}
 
-          {/* Highlight breakeven point for baseline 100% */}
-          {s100.payback !== null && s100.payback <= 12 && (
+          {/* Highlight breakeven point where switchNet crosses stay */}
+          {s100.payback !== null && s100.payback <= horizon && (
             <g>
               <circle
                 cx={xPos(s100.payback)}
-                cy={zeroY}
+                cy={yPos(cmp100.points[s100.payback]?.switchNet ?? 0)}
                 r="5.5"
                 fill="var(--chart-2)"
                 stroke="var(--paper)"
                 strokeWidth="2"
               />
               <g
-                transform={`translate(${Math.min(W - 108, Math.max(L + 4, xPos(s100.payback) + 6))}, ${Math.min(H - 52, zeroY + 6)})`}
+                transform={`translate(${Math.min(W - 106, Math.max(L + 4, xPos(s100.payback) + 6))}, ${Math.max(T + 4, yPos(cmp100.points[s100.payback]?.switchNet ?? 0) - 24)})`}
               >
                 <rect
-                  width="92"
+                  width="94"
                   height="20"
                   rx="6"
                   fill="var(--paper)"
@@ -179,7 +261,7 @@ function PaybackChart({ p, c }: { p: Params; c: Cash }) {
                   strokeWidth="1.2"
                 />
                 <text
-                  x="46"
+                  x="47"
                   y="14"
                   textAnchor="middle"
                   fontSize="10.5"
@@ -193,14 +275,20 @@ function PaybackChart({ p, c }: { p: Params; c: Cash }) {
           )}
         </svg>
         <div className={s.chartLegend}>
+          <span>
+            <i style={{ background: "var(--muted)" }} />
+            Tiếp tục nghề cũ: <b>{money(c.current * horizon)}</b>
+          </span>
           {series.map((item) => (
             <span key={item.key}>
               <i style={{ background: item.color }} />
               {item.label}:{" "}
               <b>
                 {item.r.payback === null
-                  ? "chưa dương"
-                  : `${item.r.payback} tháng`}
+                  ? "chưa hòa vốn"
+                  : item.r.payback > horizon
+                    ? `>${horizon} tháng (${item.r.payback} th.)`
+                    : `hòa vốn Th.${item.r.payback}`}
               </b>
             </span>
           ))}
@@ -276,27 +364,33 @@ export function Planner({
   return (
     <div className={s.side}>
       <div className={s.fields}>
-        {(Object.keys(fields) as (keyof Cash)[]).map((k) => (
-          <label key={k}>
-            {fields[k]}
-            <input
-              type="number"
-              min={0}
-              max={1000000000}
-              value={c[k] ?? ""}
-              onFocus={(e) => e.target.select()}
-              onChange={(e) =>
-                setCash({
-                  ...c,
-                  [k]: k === "expected" && e.target.value === "" ? null : Math.min(
-                    1000000000,
-                    Math.max(0, Math.trunc(+e.target.value)),
-                  ),
-                })
-              }
-            />
-          </label>
-        ))}
+        {(Object.keys(fields) as (keyof Cash)[]).map((k) => {
+          const maxVal = k === "waitMonths" ? 12 : 1000000000;
+          return (
+            <label key={k}>
+              {fields[k]}
+              <input
+                type="number"
+                min={0}
+                max={maxVal}
+                value={c[k] ?? ""}
+                onFocus={(e) => e.target.select()}
+                onChange={(e) =>
+                  setCash({
+                    ...c,
+                    [k]:
+                      k === "expected" && e.target.value === ""
+                        ? null
+                        : Math.min(
+                            maxVal,
+                            Math.max(0, Math.trunc(+e.target.value)),
+                          ),
+                  })
+                }
+              />
+            </label>
+          );
+        })}
         {(Object.keys(adjustments) as (keyof typeof adjustments)[]).map((k) => {
           const limit = { weeks: 1000, tuition: 1000000000, fare: 100000 }[k];
           return (
@@ -443,7 +537,27 @@ export function Passport({
   c: Cash;
 }) {
   const [printing, print] = useState(false);
+  const [zoomQr, setZoomQr] = useState(false);
   const r = income(p, c, 100);
+  // Safe, versioned sample URL — NEVER puts personal name, phone, address, or income in URL.
+  const qrUrl = `https://aerolink-dntu.vercel.app/demo?ref=${encodeURIComponent(job.id)}-${encodeURIComponent(item.key)}`;
+  const roadmap306090 = [
+    {
+      phase: "Ngày 1–30",
+      title: "Xác minh & đăng ký khóa đầu tiên",
+      detail: `Xác nhận học phí thực tế (${money(p.tuition)}), điều kiện đầu vào (${job.education || "kiểm tra nơi tuyển"}) và chuyến xe hai chiều tại điểm đón.`,
+    },
+    {
+      phase: "Ngày 31–60",
+      title: "Học kỹ năng trọng yếu & giữ dòng tiền",
+      detail: `Hoàn thành nhóm kỹ năng còn thiếu (${job.missing.slice(0, 2).join(", ") || "ôn tập thực hành"}), theo dõi quỹ đệm (hiện thiếu kỳ học: ${money(r.gap)}).`,
+    },
+    {
+      phase: "Ngày 61–90",
+      title: "Hoàn tất chứng chỉ & kiểm tra ca làm",
+      detail: `Đối chiếu chứng chỉ (${job.missing_certificates.join(", ") || "xác minh trực tiếp"}), thử lịch ca ${clock(item.work.start)}–${clock(item.work.end)} và ứng tuyển kênh chính thức.`,
+    },
+  ];
   function trip(l: Leg) {
     return (
       clock(l.start) +
@@ -461,27 +575,95 @@ export function Passport({
   }
   return (
     <section className={s.side}>
-      <h3>Hồ sơ chuyển nghề cá nhân</h3>
-      <p>
-        {job.title} · {profile.area || "Chưa chọn khu vực"} · Kịch bản{" "}
-        {item.key}
-      </p>
-      <p>{barriers(job, item, p, c)}</p>
-      <p>
-        Hỏi trường về lịch và học phí, kiểm tra yêu cầu với đơn vị tuyển dụng
-        rồi xác nhận cả hai lượt xe.
-      </p>
-      <div>
-        <Button
-          onClick={() => {
-            flushSync(() => print(true));
-            window.print();
-            print(false);
-          }}
+      <div className="between" style={{ gap: 16, alignItems: "flex-start", flexWrap: "wrap" }}>
+        <div className="stack" style={{ flex: 1, minWidth: 240, gap: 8 }}>
+          <h3>TerraWing Passport · Hồ sơ chuyển nghề cá nhân</h3>
+          <p>
+            <strong>{job.title}</strong> · {profile.area || "Chưa chọn khu vực"} · Kịch bản{" "}
+            <b>{item.key}</b> · {job.score}/100 điểm phù hợp (không phải xác suất tuyển)
+          </p>
+          <p>
+            <b>Rào cản còn lại:</b> {barriers(job, item, p, c)}
+          </p>
+          <p>
+            <b>Lượt đi & về:</b> Ca {trip(item.work)} · Chi phí sau hỗ trợ {money(r.cost)} ·{" "}
+            {r.payback === null ? "Chưa xác định mốc hòa vốn" : `Dự tính hòa vốn Th.${r.payback}`}
+          </p>
+          <div className="row" style={{ gap: 8 }}>
+            <Button
+              onClick={() => {
+                flushSync(() => print(true));
+                window.print();
+                print(false);
+              }}
+            >
+              In / Lưu TerraWing Passport
+            </Button>
+            <Button type="button" variant="outline" onClick={() => setZoomQr(true)}>
+              <QrCode size={16} /> Phóng to QR trình chiếu
+            </Button>
+          </div>
+        </div>
+        <div
+          className="panel"
+          style={{ padding: 12, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}
         >
-          In / Lưu TerraWing Passport
-        </Button>
+          <QrSvg value={qrUrl} size={136} />
+          <small style={{ maxWidth: 164 }}>
+            Mã QR bản mẫu ({job.id}-{item.key}) · Không chứa dữ liệu cá nhân trong URL.
+          </small>
+        </div>
       </div>
+
+      <div className="grid3" aria-label="Lộ trình hành động 30 60 90 ngày">
+        {roadmap306090.map((step) => (
+          <div key={step.phase} className="note">
+            <strong>
+              {step.phase} · {step.title}
+            </strong>
+            <p style={{ marginTop: 4 }}>{step.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      {zoomQr &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Phóng to mã QR TerraWing Passport"
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 1000,
+              background: "rgba(8, 22, 42, 0.78)",
+              display: "grid",
+              placeItems: "center",
+              padding: 20,
+            }}
+            onClick={() => setZoomQr(false)}
+          >
+            <div
+              className="panel stack"
+              style={{ maxWidth: 420, width: "100%", alignItems: "center", textAlign: "center", padding: 24 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="between" style={{ width: "100%" }}>
+                <strong>Mã QR trình chiếu · TerraWing</strong>
+                <Button size="icon" variant="ghost" aria-label="Đóng mã QR" onClick={() => setZoomQr(false)}>
+                  <X size={18} />
+                </Button>
+              </div>
+              <QrSvg value={qrUrl} size={260} />
+              <code style={{ fontSize: "0.82rem", wordBreak: "break-all" }}>{qrUrl}</code>
+              <small>
+                Liên kết bản mẫu công khai V6 (không chứa tên, SĐT, địa chỉ hay thu nhập cá nhân). Bản demo vẫn vận hành đầy đủ nếu không quét QR.
+              </small>
+            </div>
+          </div>,
+          document.body,
+        )}
+
       {printing &&
         createPortal(
           <article className={s.passport}>
@@ -508,8 +690,8 @@ export function Passport({
                 .join(" → ") || "Chưa có khóa đề xuất"}
             </p>
             <p>
-              Giả định {p.weeks} tuần · học phí {money(p.tuition)} · vé học{" "}
-              {money(r.training)} · giảm thu nhập {money(r.loss)} · khác{" "}
+              Giả định {p.weeks} tuần · học phí {money(p.tuition)} · chứng chỉ {money(r.certCost)} · vé học{" "}
+              {money(r.training)} · giảm thu nhập {money(r.loss)} · chờ việc {r.waitMonths} tháng ({money(r.waitLoss)}) · khác{" "}
               {money(c.other)}. Tổng {money(r.gross)}. Hỗ trợ tính vào chi phí {money(r.grant)}.
               Còn {money(r.cost)}.
             </p>
@@ -526,17 +708,21 @@ export function Passport({
             </h2>
             <p>Lớp · {p.weeks ? trip(item.lesson) : "Không mô phỏng đi học"}</p>
             <p>Ca · {trip(item.work)}. (+1) là ngày kế tiếp.</p>
-            <h2>04　Rào cản và việc cần làm</h2>
+            <h2>04　Lộ trình 30 – 60 – 90 ngày & Rào cản</h2>
             <p>{barriers(job, item, p, c)}</p>
-            <p>
-              1. Xác minh khóa, chứng chỉ và học phí.　2. Kiểm tra thu nhập, ca
-              và chỗ xe với nơi tuyển.　3. Xác nhận hỗ trợ trước khi đóng phí.
-            </p>
-            <div className={s.note}>
-              Nguồn · Hồ sơ tự khai và danh mục TerraWing {job.id}. Giả định{" "}
-              {money(p.fare)}/lượt, 3 buổi/tuần, 22 ca/tháng, lịch chung minh
-              họa. Xem /sources. Bản tham khảo, không có giá trị chứng nhận,
-              giới thiệu hay cam kết tuyển dụng.
+            {roadmap306090.map((step) => (
+              <p key={step.phase}>
+                <b>{step.phase} ({step.title}):</b> {step.detail}
+              </p>
+            ))}
+            <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 10 }}>
+              <QrSvg value={qrUrl} size={96} />
+              <div className={s.note} style={{ margin: 0 }}>
+                Nguồn · Hồ sơ tự khai và danh mục TerraWing {job.id}. Giả định{" "}
+                {money(p.fare)}/lượt, 3 buổi/tuần, 22 ca/tháng, lịch chung minh
+                họa. Xem /sources. Bản tham khảo, không có giá trị chứng nhận,
+                giới thiệu hay cam kết tuyển dụng.
+              </div>
             </div>
           </article>,
           document.body,

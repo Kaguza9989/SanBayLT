@@ -52,7 +52,7 @@ test("Career handoff stays in memory, disappears after discard or reload", async
   await click("Xem nghề và lộ trình");
   await expect(page.getByRole("button",{name:"Trước và sau",exact:true})).toBeVisible();
   expect(await page.evaluate(() => [sessionStorage.length, localStorage.getItem("terrawing-active-plan")])).toEqual([0,null]);
-  await page.getByRole("link",{name:"ShiftWay",exact:true}).first().click();
+  await page.getByRole("link",{name:"Ca làm & thu nhập",exact:true}).first().click();
   await click("Áp dụng hồ sơ của bạn");
   await expect(page.getByText(/Đang dùng hồ sơ từ Tư vấn AI/)).toBeVisible();
   await click("Bỏ hồ sơ tạm");

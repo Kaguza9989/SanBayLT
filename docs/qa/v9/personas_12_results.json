@@ -1,0 +1,378 @@
+[
+  {
+    "id": "P01",
+    "label": "Người làm nông muốn chuyển nghề (Lộc An – Bình Sơn)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 51.1,
+    "education_met": true,
+    "missing_skills": [
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 3,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Quản lý vật tư.",
+      "Có kỹ năng ưu tiên Vận hành thiết bị.",
+      "Có thể áp dụng Bảo quản hàng hóa, Làm việc theo quy trình nếu bạn xác nhận.",
+      "Thuộc nhóm công việc bạn quan tâm.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho.",
+      "Cần kiểm tra lại lịch học của Nghiệp vụ kho cơ bản, Quản lý hàng hóa."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P02",
+    "label": "Người chưa có bằng cấp chuyên môn (THCS)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 43.7,
+    "education_met": false,
+    "missing_skills": [
+      "Quản lý vật tư",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 1850000,
+    "plan_weeks": 9,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 3,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Làm việc theo quy trình.",
+      "Thuộc nhóm công việc bạn quan tâm.",
+      "Cần đối chiếu yêu cầu học vấn THPT.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P03",
+    "label": "Người bị hạn chế thời gian học (chỉ rảnh sáng, lớp tối)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 42.6,
+    "education_met": true,
+    "missing_skills": [
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 0,
+    "cp_sat_adjusted": 0,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Quản lý vật tư.",
+      "Có thể áp dụng Kiểm kê hàng hóa, Quản lý tồn kho nếu bạn xác nhận.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho.",
+      "Cần kiểm tra lại lịch học của An toàn và quy trình lao động, Nghiệp vụ kho cơ bản, Quản lý hàng hóa."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P04",
+    "label": "Người không có phương tiện cá nhân (phụ thuộc xe đưa đón)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 37.3,
+    "education_met": true,
+    "missing_skills": [
+      "Quản lý vật tư",
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 3,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Có thể áp dụng Làm việc theo quy trình nếu bạn xác nhận.",
+      "Thuộc nhóm công việc bạn quan tâm.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P05",
+    "label": "Người chỉ làm được ca ban ngày (07:00–15:00)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 32.1,
+    "education_met": true,
+    "missing_skills": [
+      "Quản lý vật tư",
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Khả thi",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 5,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Có thể áp dụng Làm việc theo quy trình nếu bạn xác nhận.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho.",
+      "Cần kiểm tra lại lịch học của An toàn và quy trình lao động, Nghiệp vụ kho cơ bản."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P06",
+    "label": "Người cần làm ca đêm (22:00–06:00 hôm sau)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 55.5,
+    "education_met": true,
+    "missing_skills": [
+      "Quản lý vật tư",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 1850000,
+    "plan_weeks": 9,
+    "shift_baseline_reason": "Khả thi",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 5,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Làm việc theo quy trình, Kiểm kê hàng hóa.",
+      "Thuộc nhóm công việc bạn quan tâm.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P07",
+    "label": "Người có ngân sách học nghề thấp (1.000.000đ)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 43.8,
+    "education_met": true,
+    "missing_skills": [
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 3,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Quản lý vật tư.",
+      "Có thể áp dụng Bảo quản hàng hóa, Làm việc theo quy trình, Vận hành thiết bị nếu bạn xác nhận.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho.",
+      "Học phí dự kiến vượt ngân sách bạn đã chọn."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P08",
+    "label": "Người đã có chứng chỉ liên quan (Nghiệp vụ kho)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 75.8,
+    "education_met": true,
+    "missing_skills": [],
+    "missing_certificates": [],
+    "plan_cost": 0,
+    "plan_weeks": 0,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 4,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Quản lý vật tư, Làm việc theo quy trình, Kiểm kê hàng hóa, Quản lý tồn kho.",
+      "Thuộc nhóm công việc bạn quan tâm."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P09",
+    "label": "Người có nhiều kỹ năng chuyển đổi (giao hàng + bán lẻ)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J08",
+    "title": "Nhân viên đóng gói",
+    "score": 53.3,
+    "education_met": true,
+    "missing_skills": [
+      "Làm việc theo quy trình",
+      "Phân loại hàng hóa"
+    ],
+    "missing_certificates": [],
+    "plan_cost": 1100000,
+    "plan_weeks": 4,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 3,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Đóng gói.",
+      "Có kỹ năng ưu tiên Bảo quản hàng hóa.",
+      "Có thể áp dụng Làm việc theo quy trình nếu bạn xác nhận.",
+      "Thuộc nhóm công việc bạn quan tâm."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P10",
+    "label": "Người thiếu điều kiện tuyển dụng bắt buộc (thiếu chứng chỉ & học vấn)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J06",
+    "title": "Nhân viên xe nâng",
+    "score": 40.1,
+    "education_met": false,
+    "missing_skills": [
+      "Vận hành thiết bị",
+      "Vận hành xe nâng"
+    ],
+    "missing_certificates": [
+      "Vận hành xe nâng"
+    ],
+    "plan_cost": 3050000,
+    "plan_weeks": 8,
+    "shift_baseline_reason": "Lỡ lượt về",
+    "shift_adjusted_reason": "Khả thi",
+    "cp_sat_baseline": 3,
+    "cp_sat_adjusted": 5,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm An toàn lao động.",
+      "Cần đối chiếu yêu cầu học vấn THPT.",
+      "Cần xác minh chứng chỉ Vận hành xe nâng."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P11",
+    "label": "Người không có phương án di chuyển khả thi (ngày nghỉ / không dịch vụ)",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 44.4,
+    "education_met": true,
+    "missing_skills": [
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Thiếu lịch",
+    "shift_adjusted_reason": "Thiếu lịch",
+    "cp_sat_baseline": 0,
+    "cp_sat_adjusted": 0,
+    "reasons": [
+      "Kỹ năng bắt buộc đã khai báo gồm Quản lý vật tư.",
+      "Có thể áp dụng Bảo quản hàng hóa, Làm việc theo quy trình, Vận hành thiết bị nếu bạn xác nhận.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P12",
+    "label": "Người nhập thiếu hoặc mâu thuẫn thông tin",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 0.0,
+    "education_met": false,
+    "missing_skills": [
+      "Quản lý vật tư",
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Thiếu lịch",
+    "shift_adjusted_reason": "Thiếu lịch",
+    "cp_sat_baseline": 0,
+    "cp_sat_adjusted": 0,
+    "reasons": [
+      "Chưa đủ thông tin để phân hạng. Hãy bổ sung kỹ năng hoặc ngành quan tâm.",
+      "Cần đối chiếu yêu cầu học vấn THPT.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho."
+    ],
+    "passed": true
+  },
+  {
+    "id": "P13_REFUSE",
+    "label": "Từ chối kết luận chắc chắn do hoàn toàn thiếu dữ liệu nghề nghiệp",
+    "model": "MiniLM đa ngôn ngữ · ONNX",
+    "target": "J01",
+    "title": "Nhân viên kho vận",
+    "score": 0.0,
+    "education_met": false,
+    "missing_skills": [
+      "Quản lý vật tư",
+      "Làm việc theo quy trình",
+      "Kiểm kê hàng hóa",
+      "Quản lý tồn kho"
+    ],
+    "missing_certificates": [
+      "Nghiệp vụ kho"
+    ],
+    "plan_cost": 2500000,
+    "plan_weeks": 12,
+    "shift_baseline_reason": "Thiếu lịch",
+    "shift_adjusted_reason": "Thiếu lịch",
+    "cp_sat_baseline": 0,
+    "cp_sat_adjusted": 0,
+    "reasons": [
+      "Chưa đủ thông tin để phân hạng. Hãy bổ sung kỹ năng hoặc ngành quan tâm.",
+      "Cần đối chiếu yêu cầu học vấn THPT.",
+      "Cần xác minh chứng chỉ Nghiệp vụ kho."
+    ],
+    "passed": true
+  }
+]

@@ -1,0 +1,88 @@
+1
+00:00:00,000 --> 00:00:05,000
+Gần sân bay Long Thành,
+có việc phù hợp đã đủ chưa?
+
+2
+00:00:05,000 --> 00:00:10,000
+Nếu tan ca lúc 10 giờ tối,
+người lao động về nhà bằng gì?
+
+3
+00:00:10,000 --> 00:00:15,000
+Hãy thử với một hồ sơ giả định
+ở Lộc An – Bình Sơn.
+
+4
+00:00:15,000 --> 00:00:20,000
+Người này muốn chuyển từ làm nông sang kho vận.
+Học phí là 2,5 triệu đồng.
+
+5
+00:00:20,000 --> 00:00:25,000
+Cộng tiền vé và thu nhập bị giảm,
+gia đình cần tính đến hơn 7,5 triệu đồng.
+
+6
+00:00:25,000 --> 00:00:30,000
+AI đối chiếu kinh nghiệm làm nông
+với yêu cầu công việc.
+
+7
+00:00:30,000 --> 00:00:35,000
+Người này biết quản lý vật tư,
+nhưng còn thiếu kỹ năng kiểm kê hàng hóa.
+
+8
+00:00:35,000 --> 00:00:40,000
+Nếu bổ sung đủ kỹ năng,
+lộ trình học giảm từ 12 tuần còn 5 tuần.
+
+9
+00:00:40,000 --> 00:00:45,000
+Điểm phù hợp tăng,
+nhưng chưa thể nói người này sẽ được tuyển.
+
+10
+00:00:45,000 --> 00:00:50,000
+ShiftWay kiểm tra cả lượt đi
+lẫn lượt về của ca chiều.
+
+11
+00:00:50,000 --> 00:00:55,000
+Theo lịch gốc, đi làm thì kịp,
+nhưng tan ca lại lỡ chuyến về.
+
+12
+00:00:55,000 --> 00:01:00,000
+Thử dời giờ học và giờ xe về
+muộn hơn 30 phút.
+
+13
+00:01:00,000 --> 00:01:05,000
+Người lao động kịp đón xe
+và về nhà lúc 23 giờ 08 phút.
+
+14
+00:01:05,000 --> 00:01:10,000
+Với quỹ 16 triệu đồng,
+ta thử phân bổ cho 12 hồ sơ giả lập.
+
+15
+00:01:10,000 --> 00:01:15,000
+Khi đổi cả hai lịch,
+số phương án có thể hỗ trợ tăng từ 3 lên 5.
+
+16
+00:01:15,000 --> 00:01:20,000
+Đây là kết quả mô phỏng.
+Khi áp dụng, ai cần được ưu tiên?
+
+17
+00:01:20,000 --> 00:01:25,000
+Mời bạn tự thử một lịch khác
+trên TerraWing Đồng Nai.
+
+18
+00:01:25,000 --> 00:01:30,000
+Từ cánh đồng đến cánh bay.

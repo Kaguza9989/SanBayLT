@@ -53,12 +53,13 @@ test("Reduced motion keeps mobile navigation and dialogs usable", async ({
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const track = page.locator(".features");
-  await expect(track).toHaveCSS("scroll-behavior", "auto");
   await expect(page.locator(".sky-line")).toHaveCSS("animation-name", "none");
   await expect(page.locator(".hero h1")).toHaveCSS("opacity", "1");
-  await page.getByRole("button", { name: "Sau", exact: true }).click();
-  expect(await track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await page.locator("#story-02").click();
+  await expect(page.locator("#story-02")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await page.getByRole("button", { name: "Menu" }).press("Enter");
   await expect(page.getByRole("dialog")).toHaveCSS("animation-name", "none");
   await page.keyboard.press("Escape");

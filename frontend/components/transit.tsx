@@ -1,8 +1,15 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { Play, Pause, RotateCcw, Maximize, Sun, Moon, Map as MapIcon, Route } from "lucide-react";
 import { clock, type Leg, type Params, type Schedule } from "@/lib/shiftway";
 import { money } from "@/lib/types";
 import s from "./transition.module.css";
+
+const ShiftWayLeafletMap = dynamic(
+  () => import("./shiftway-map").then((m) => m.ShiftWayLeafletMap),
+  { ssr: false },
+);
 
 type Num = Exclude<keyof Params, "service" | "holiday" | "conflict">;
 type Controls = {
@@ -255,10 +262,40 @@ export function Transit({
 }) {
   const [school, select] = useState(false),
     [back, reverse] = useState(compact),
-    [showCompare, setShowCompare] = useState(!compact);
+    [showCompare, setShowCompare] = useState(!compact),
+    [useLeaflet, setUseLeaflet] = useState(false),
+    [simMinute, setSimMinute] = useState(1320),
+    [simPlaying, setSimPlaying] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const isSchool = school && !!p.weeks;
   const leg = isSchool ? item.lesson : item.work,
     route = back ? leg.back : leg.out;
+  const maxMinute = leg.end > 1440 ? Math.min(2040, Math.max(1860, (leg.back?.[5] ?? leg.end) + 30)) : 1439;
+
+  useEffect(() => {
+    if (!simPlaying) return;
+    const id = setInterval(() => {
+      setSimMinute((m) => (m + 10 > maxMinute ? 0 : m + 10));
+    }, 180);
+    return () => clearInterval(id);
+  }, [simPlaying, maxMinute]);
+
+  const modMinute = ((simMinute % 1440) + 1440) % 1440;
+  const isNight = modMinute < 360 || modMinute >= 1080;
+  const clockState = (() => {
+    if (leg.out && simMinute >= leg.out[0] && simMinute <= leg.out[5])
+      return { ok: true, label: `Đang đi (${clock(leg.out[0])}→${clock(leg.out[5])})` };
+    if (simMinute >= leg.start && simMinute <= leg.end)
+      return { ok: true, label: isSchool ? "Đang học nghề" : "Đang trong ca làm" };
+    if (leg.back && simMinute >= leg.back[0] && simMinute <= leg.back[5])
+      return { ok: true, label: `Đang trên chuyến về (${clock(leg.back[1])}→${clock(leg.back[5])})` };
+    if (!leg.back && simMinute >= leg.end && simMinute <= leg.end + 95)
+      return { ok: false, label: `⚠ Tan ca ${clock(leg.end)} — không còn chuyến xe về` };
+    if (!leg.out && simMinute >= leg.start - 90 && simMinute < leg.start)
+      return { ok: false, label: `⚠ Không có chuyến kịp vào ${clock(leg.start)}` };
+    return { ok: true, label: "Tại khu vực sinh sống" };
+  })();
+
   const schoolLine = "M56 140 Q94 164 138 156 L206 112 Q222 102 246 102 L374 52";
   const workLine = "M56 140 Q94 164 138 156 L206 112 Q222 102 246 102 Q284 114 304 162 L392 188";
   const line = isSchool ? schoolLine : workLine;
@@ -288,7 +325,106 @@ export function Transit({
     : null;
 
   return (
-    <div className={s.transitWrap}>
+    <div ref={wrapRef} className={s.transitWrap}>
+      {/* ShiftWay 24h Time Scrubber Bar (00:00 -> 23:59 / +1 overnight) */}
+      <div
+        className="panel"
+        style={{
+          padding: "12px 16px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 8,
+          background: isNight
+            ? "color-mix(in srgb, var(--navy, #0b2747) 10%, var(--paper))"
+            : "color-mix(in srgb, var(--surface) 72%, var(--paper))",
+        }}
+        aria-label="Thanh thời gian mô phỏng ShiftWay 24 giờ"
+      >
+        <div className="between" style={{ gap: 8, flexWrap: "wrap" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <button
+              type="button"
+              className={s.compareToggle}
+              aria-pressed={simPlaying}
+              onClick={() => setSimPlaying((v) => !v)}
+            >
+              {simPlaying ? <Pause size={14} /> : <Play size={14} />}{" "}
+              {simPlaying ? "Tạm dừng" : "Chạy 24h"}
+            </button>
+            <strong style={{ fontVariantNumeric: "tabular-nums", fontSize: "1.05rem" }}>
+              {clock(simMinute)}
+            </strong>
+            <span className={clockState.ok ? "tag ok" : "tag warn"} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+              {isNight ? <Moon size={13} aria-hidden="true" /> : <Sun size={13} aria-hidden="true" />}
+              {isNight ? "Ban đêm" : "Ban ngày"} · {clockState.label}
+            </span>
+          </div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            <button
+              type="button"
+              className={s.compareToggle}
+              aria-pressed={!useLeaflet}
+              onClick={() => setUseLeaflet(false)}
+            >
+              <Route size={14} /> Sơ đồ 2D
+            </button>
+            <button
+              type="button"
+              className={s.compareToggle}
+              aria-pressed={useLeaflet}
+              onClick={() => setUseLeaflet(true)}
+            >
+              <MapIcon size={14} /> Bản đồ Long Thành
+            </button>
+            {!compact && (
+              <>
+                <button
+                  type="button"
+                  className={s.compareToggle}
+                  title="Đặt lại đồng hồ về giờ tan ca"
+                  onClick={() => {
+                    setSimPlaying(false);
+                    setSimMinute(leg.end);
+                    patch?.({ start: 840, end: 1320, delay: 30, shuttle: 30, service: true, holiday: false, conflict: false });
+                  }}
+                >
+                  <RotateCcw size={14} /> Đặt lại
+                </button>
+                <button
+                  type="button"
+                  className={s.compareToggle}
+                  title="Toàn màn hình mô phỏng ShiftWay"
+                  onClick={() => {
+                    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+                    else void wrapRef.current?.requestFullscreen?.().catch(() => {});
+                  }}
+                >
+                  <Maximize size={14} />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <small style={{ fontVariantNumeric: "tabular-nums" }}>00:00</small>
+          <input
+            type="range"
+            aria-label="Kéo mốc thời gian trong ngày 24 giờ"
+            aria-valuetext={clock(simMinute)}
+            min={0}
+            max={maxMinute}
+            step={5}
+            value={Math.min(maxMinute, simMinute)}
+            style={{ flex: 1 }}
+            onChange={(e) => {
+              setSimPlaying(false);
+              setSimMinute(Number(e.target.value));
+            }}
+          />
+          <small style={{ fontVariantNumeric: "tabular-nums" }}>{clock(maxMinute)}</small>
+        </div>
+      </div>
+
       <div className={s.transit}>
         <div className={s.mapCol}>
           <div className="between" style={{ gap: 8 }}>
@@ -335,6 +471,14 @@ export function Transit({
             )}
           </div>
 
+          {useLeaflet ? (
+            <ShiftWayLeafletMap
+              leg={leg}
+              isSchool={isSchool}
+              simMinute={simMinute}
+              blockedCount={curBlocked}
+            />
+          ) : (
           <figure className={s.map}>
             <svg
               viewBox="0 0 468 264"
@@ -588,6 +732,7 @@ export function Transit({
               </strong>
             </figcaption>
           </figure>
+          )}
 
           <small>
             Sơ đồ giả lập, không theo tỷ lệ. Mốc địa danh thật, điểm đón và tuyến
@@ -649,7 +794,25 @@ export function Transit({
               kéo thanh trượt thử dời giờ xe.
             </p>
           ) : (
-            <Sliders p={p} update={update} />
+            <>
+              <div className={s.presets} role="group" aria-label="Dời nhanh giờ xe về cho giám khảo">
+                <small>Dời xe về nhanh:</small>
+                {[0, 5, 10, 15, 30].map((mins) => (
+                  <button
+                    key={mins}
+                    type="button"
+                    aria-pressed={p.shuttle === mins}
+                    onClick={() => {
+                      update("shuttle", mins);
+                      setSimMinute(leg.end);
+                    }}
+                  >
+                    {mins === 0 ? "Gốc 0p" : `+${mins}p`}
+                  </button>
+                ))}
+              </div>
+              <Sliders p={p} update={update} />
+            </>
           )}
 
           {!compact && (

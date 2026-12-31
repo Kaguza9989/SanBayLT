@@ -1,3 +1,15 @@
+# Tiến độ TerraWing Đồng Nai · V9 Final Competition Edition · 31/12/2026
+
+DNTU SKYROOTS · [Tóm tắt điều hành](docs/qa/v9/01_EXECUTIVE_SUMMARY.md) · [Bàn giao V9](docs/qa/v9/HANDOFF.md) · [Kết quả kiểm thử](docs/qa/v9/15_TEST_RESULTS.md) · [Nghiệm thu](docs/qa/v9/23_FINAL_ACCEPTANCE.md) · [Tuân thủ BTC](docs/qa/v9/16_COMPETITION_COMPLIANCE.md) · [Bộ hồ sơ thi](COMPETITION_FINAL/HANDOFF.md).
+
+Hoàn tất nâng cấp cục bộ **V9 Final Competition Edition** tại `C:\SanBayLT` (bảo toàn `.runtime/pgdata`, sao lưu gốc `.runtime/v9/checkpoint/repo_v6_base.bundle`; **chưa push GitHub, chưa deploy Vercel, chưa đăng Facebook, chưa nộp bài, chưa tự ký tên**).
+
+- **Sản phẩm & Trải nghiệm:** Tinh gọn menu chính còn 4 mục người dân (`Chọn nghề`, `Việc làm`, `Khóa học`, `Ca làm & thu nhập`) + nút `Demo 90s` + menu phụ `Khám phá`; rút gọn trang chủ 5 giây với hành trình 7 bước tương tác & giả thuyết nghiên cứu; mở rộng AI tiếng Việt đời thường & bảo vệ không tự cấp bằng lái (`backend/intelligence.py`); tích hợp Voice-to-Career (`vi-VN`, 2 mẫu mô phỏng, fallback ngoại tuyến) trong `/career` & `/demo`; thêm `Opportunity Gap` (9 nhóm rào cản, 4 trạng thái icon+chữ) nối thẳng `What If` (gợi ý đổi nhỏ nhất trong tập thử, Hoàn tác/Đặt lại); nâng cấp `ShiftWay 24h` (đồng hồ `00:00→23:59` + `(+1)`, `+5/+10/+15/+30p`, bản đồ Leaflet ODbL ↔ 2D ngoại tuyến); nâng cấp `Income Planner` (phí chứng chỉ, tháng chờ việc, 2 đường so sánh 12/24 tháng); nâng cấp `Passport` (30–60–90 ngày + QR SVG thuần TS giải mã thật `https://aerolink-dntu.vercel.app/demo?ref=J01-D`, 0 PII + phóng to trình chiếu); bổ sung 2 nguồn Đồng Nai xác minh `HTTP 200` (`E07` >121 tỷ đồng & `E08` 16 tuyến xe buýt) và bộ công cụ thực địa trống `docs/field/`.
+- **Kết quả kiểm chứng thực tế (trên QA DB cô lập `55433`, `3m14s`, Exit `0`):** `ruff check` sạch · **`166/166 pytest`** (gồm 19 biên ShiftWay + `Asia/Ho_Chi_Minh` + vét cạn 6 người CP-SAT 3 vs Greedy 2 + 12+1 tình huống người dùng) · `eslint .` 0 lỗi · `next build` `17/17` tuyến · `tsc --noEmit` 0 lỗi · `smoke.py` OK · **`55/55 Playwright`** · **`24/24` axe-core WCAG 2.2 AA = 0 lỗi** (Sáng/Tối/Chữ lớn) · `0` tràn ngang trên 12 độ rộng (`320–1920px`) · 24 ảnh BEFORE + 24 ảnh AFTER + 5 ảnh mở rộng (`0` lỗi HTTP/console) · `25/25 PDF` trong `COMPETITION_FINAL/` sạch `bad []` (gồm mới `TOM_TAT_SANG_KIEN_1_TRANG.pdf` `1/1`, cập nhật `BAT_DAU_TU_DAY.pdf` `2/2` & `DANH_MUC_NGUON_VA_DU_LIEU.pdf` `2/2`).
+- **Phần chưa xác nhận & việc của đội:** Chưa có khảo sát cư dân thật, chưa có nhãn chấm AI từ chuyên gia độc lập, chưa có đối tác ký kết, chưa cài sẵn Lighthouse CLI cục bộ (đo trực tiếp Core Web Vitals 3 lượt; Mobile `/` CPU 4× có CLS `0.223` cần tối ưu font swap tiếp), và còn 4 hạng mục bắt buộc do đội tự làm trước hạn `04/01/2027` tại [22_HUMAN_VALIDATION_CHECKLIST.md](docs/qa/v9/22_HUMAN_VALIDATION_CHECKLIST.md).
+
+---
+
 # Tiến độ TerraWing Đồng Nai · V6 · 31/12/2026
 
 DNTU SKYROOTS · [Bàn giao](docs/qa/v6/HANDOFF.md) · [Nhật ký phát hành](docs/qa/v6/PROGRESS.md) · [Kiểm tra](docs/qa/v6/PRODUCTION_TESTS.md) · [Khôi phục](docs/qa/v6/ROLLBACK_GUIDE.md).

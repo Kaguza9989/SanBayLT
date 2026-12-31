@@ -1,0 +1,575 @@
+{
+  "generatedAt": "2026-12-31T14:44:35.628Z",
+  "base": "http://127.0.0.1:3000",
+  "perfResults": [
+    {
+      "route": "/",
+      "vpName": "desktop-1366",
+      "throttle": false,
+      "runs": [
+        {
+          "run": 1,
+          "wallMs": 1177,
+          "transferKB": 671,
+          "reqCount": 28,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 5,
+          "dcl": 31,
+          "load": 68,
+          "nodes": 415,
+          "lcp": 268,
+          "fcp": 208,
+          "cls": 0
+        },
+        {
+          "run": 2,
+          "wallMs": 1183,
+          "transferKB": 671,
+          "reqCount": 28,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 3,
+          "dcl": 99,
+          "load": 130,
+          "nodes": 415,
+          "lcp": 280,
+          "fcp": 152,
+          "cls": 0.0014
+        },
+        {
+          "run": 3,
+          "wallMs": 1187,
+          "transferKB": 671,
+          "reqCount": 28,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 92,
+          "load": 122,
+          "nodes": 415,
+          "lcp": 268,
+          "fcp": 140,
+          "cls": 0.0014
+        }
+      ],
+      "median": {
+        "ttfb": 3,
+        "fcp": 152,
+        "lcp": 268,
+        "cls": 0.0014,
+        "dcl": 92,
+        "load": 122,
+        "transferKB": 671,
+        "nodes": 415
+      }
+    },
+    {
+      "route": "/",
+      "vpName": "mobile-390-cpu4x",
+      "throttle": true,
+      "runs": [
+        {
+          "run": 1,
+          "wallMs": 1542,
+          "transferKB": 462,
+          "reqCount": 26,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 585,
+          "load": 1066,
+          "nodes": 415,
+          "lcp": 576,
+          "fcp": 576,
+          "cls": 0.1101
+        },
+        {
+          "run": 2,
+          "wallMs": 1963,
+          "transferKB": 462,
+          "reqCount": 26,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 202,
+          "load": 378,
+          "nodes": 415,
+          "lcp": 728,
+          "fcp": 192,
+          "cls": 0.223
+        },
+        {
+          "run": 3,
+          "wallMs": 1183,
+          "transferKB": 462,
+          "reqCount": 26,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 3,
+          "dcl": 217,
+          "load": 401,
+          "nodes": 415,
+          "lcp": 768,
+          "fcp": 200,
+          "cls": 0.223
+        }
+      ],
+      "median": {
+        "ttfb": 2,
+        "fcp": 200,
+        "lcp": 728,
+        "cls": 0.223,
+        "dcl": 217,
+        "load": 401,
+        "transferKB": 462,
+        "nodes": 415
+      }
+    },
+    {
+      "route": "/shiftway",
+      "vpName": "desktop-1366",
+      "throttle": false,
+      "runs": [
+        {
+          "run": 1,
+          "wallMs": 1278,
+          "transferKB": 478,
+          "reqCount": 29,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 3,
+          "dcl": 20,
+          "load": 110,
+          "nodes": 365,
+          "lcp": 116,
+          "fcp": 76,
+          "cls": 0.0009
+        },
+        {
+          "run": 2,
+          "wallMs": 1284,
+          "transferKB": 478,
+          "reqCount": 29,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 19,
+          "load": 114,
+          "nodes": 365,
+          "lcp": 124,
+          "fcp": 80,
+          "cls": 0.0009
+        },
+        {
+          "run": 3,
+          "wallMs": 1286,
+          "transferKB": 478,
+          "reqCount": 29,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 65,
+          "load": 89,
+          "nodes": 365,
+          "lcp": 128,
+          "fcp": 76,
+          "cls": 0.001
+        }
+      ],
+      "median": {
+        "ttfb": 2,
+        "fcp": 76,
+        "lcp": 124,
+        "cls": 0.0009,
+        "dcl": 20,
+        "load": 110,
+        "transferKB": 478,
+        "nodes": 365
+      }
+    },
+    {
+      "route": "/shiftway",
+      "vpName": "mobile-390-cpu4x",
+      "throttle": true,
+      "runs": [
+        {
+          "run": 1,
+          "wallMs": 1929,
+          "transferKB": 478,
+          "reqCount": 29,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 63,
+          "load": 508,
+          "nodes": 365,
+          "lcp": 616,
+          "fcp": 268,
+          "cls": 0.0001
+        },
+        {
+          "run": 2,
+          "wallMs": 1938,
+          "transferKB": 478,
+          "reqCount": 29,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 62,
+          "load": 512,
+          "nodes": 365,
+          "lcp": 624,
+          "fcp": 276,
+          "cls": 0.0001
+        },
+        {
+          "run": 3,
+          "wallMs": 1872,
+          "transferKB": 478,
+          "reqCount": 29,
+          "jsKB": 0,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 59,
+          "load": 490,
+          "nodes": 365,
+          "lcp": 624,
+          "fcp": 276,
+          "cls": 0.0001
+        }
+      ],
+      "median": {
+        "ttfb": 2,
+        "fcp": 276,
+        "lcp": 624,
+        "cls": 0.0001,
+        "dcl": 62,
+        "load": 508,
+        "transferKB": 478,
+        "nodes": 365
+      }
+    },
+    {
+      "route": "/demo",
+      "vpName": "desktop-1366",
+      "throttle": false,
+      "runs": [
+        {
+          "run": 1,
+          "wallMs": 1136,
+          "transferKB": 496,
+          "reqCount": 28,
+          "jsKB": 1,
+          "cssKB": 0,
+          "ttfb": 3,
+          "dcl": 21,
+          "load": 116,
+          "nodes": 410,
+          "lcp": 80,
+          "fcp": 80,
+          "cls": 0.0003
+        },
+        {
+          "run": 2,
+          "wallMs": 1136,
+          "transferKB": 496,
+          "reqCount": 28,
+          "jsKB": 1,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 54,
+          "load": 82,
+          "nodes": 410,
+          "lcp": 68,
+          "fcp": 68,
+          "cls": 0.0004
+        },
+        {
+          "run": 3,
+          "wallMs": 1144,
+          "transferKB": 496,
+          "reqCount": 28,
+          "jsKB": 1,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 20,
+          "load": 112,
+          "nodes": 410,
+          "lcp": 76,
+          "fcp": 76,
+          "cls": 0.0004
+        }
+      ],
+      "median": {
+        "ttfb": 2,
+        "fcp": 76,
+        "lcp": 76,
+        "cls": 0.0004,
+        "dcl": 21,
+        "load": 112,
+        "transferKB": 496,
+        "nodes": 410
+      }
+    },
+    {
+      "route": "/demo",
+      "vpName": "mobile-390-cpu4x",
+      "throttle": true,
+      "runs": [
+        {
+          "run": 1,
+          "wallMs": 1840,
+          "transferKB": 496,
+          "reqCount": 28,
+          "jsKB": 1,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 66,
+          "load": 524,
+          "nodes": 410,
+          "lcp": 240,
+          "fcp": 240,
+          "cls": 0.0104
+        },
+        {
+          "run": 2,
+          "wallMs": 1848,
+          "transferKB": 496,
+          "reqCount": 28,
+          "jsKB": 1,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 61,
+          "load": 539,
+          "nodes": 410,
+          "lcp": 264,
+          "fcp": 264,
+          "cls": 0.0104
+        },
+        {
+          "run": 3,
+          "wallMs": 2076,
+          "transferKB": 496,
+          "reqCount": 28,
+          "jsKB": 1,
+          "cssKB": 0,
+          "ttfb": 2,
+          "dcl": 63,
+          "load": 644,
+          "nodes": 410,
+          "lcp": 288,
+          "fcp": 288,
+          "cls": 0.0104
+        }
+      ],
+      "median": {
+        "ttfb": 2,
+        "fcp": 264,
+        "lcp": 264,
+        "cls": 0.0104,
+        "dcl": 63,
+        "load": 539,
+        "transferKB": 496,
+        "nodes": 410
+      }
+    }
+  ],
+  "axeResults": [
+    {
+      "mode": "light",
+      "route": "/",
+      "violations": [],
+      "passes": 24
+    },
+    {
+      "mode": "light",
+      "route": "/career",
+      "violations": [],
+      "passes": 27
+    },
+    {
+      "mode": "light",
+      "route": "/jobs",
+      "violations": [],
+      "passes": 24
+    },
+    {
+      "mode": "light",
+      "route": "/courses",
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "mode": "light",
+      "route": "/shiftway",
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "mode": "light",
+      "route": "/shield",
+      "violations": [],
+      "passes": 22
+    },
+    {
+      "mode": "light",
+      "route": "/sources",
+      "violations": [],
+      "passes": 31
+    },
+    {
+      "mode": "light",
+      "route": "/demo",
+      "violations": [],
+      "passes": 27
+    },
+    {
+      "mode": "dark",
+      "route": "/",
+      "violations": [],
+      "passes": 24
+    },
+    {
+      "mode": "dark",
+      "route": "/career",
+      "violations": [],
+      "passes": 27
+    },
+    {
+      "mode": "dark",
+      "route": "/jobs",
+      "violations": [],
+      "passes": 24
+    },
+    {
+      "mode": "dark",
+      "route": "/courses",
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "mode": "dark",
+      "route": "/shiftway",
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "mode": "dark",
+      "route": "/shield",
+      "violations": [],
+      "passes": 22
+    },
+    {
+      "mode": "dark",
+      "route": "/sources",
+      "violations": [],
+      "passes": 31
+    },
+    {
+      "mode": "dark",
+      "route": "/demo",
+      "violations": [],
+      "passes": 27
+    },
+    {
+      "mode": "large-text",
+      "route": "/",
+      "violations": [],
+      "passes": 24
+    },
+    {
+      "mode": "large-text",
+      "route": "/career",
+      "violations": [],
+      "passes": 27
+    },
+    {
+      "mode": "large-text",
+      "route": "/jobs",
+      "violations": [],
+      "passes": 24
+    },
+    {
+      "mode": "large-text",
+      "route": "/courses",
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "mode": "large-text",
+      "route": "/shiftway",
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "mode": "large-text",
+      "route": "/shield",
+      "violations": [],
+      "passes": 22
+    },
+    {
+      "mode": "large-text",
+      "route": "/sources",
+      "violations": [],
+      "passes": 31
+    },
+    {
+      "mode": "large-text",
+      "route": "/demo",
+      "violations": [],
+      "passes": 27
+    }
+  ],
+  "widthsResults": [
+    {
+      "route": "/",
+      "testedWidths": 12,
+      "overflowAt": []
+    },
+    {
+      "route": "/career",
+      "testedWidths": 12,
+      "overflowAt": []
+    },
+    {
+      "route": "/shiftway",
+      "testedWidths": 12,
+      "overflowAt": []
+    },
+    {
+      "route": "/demo",
+      "testedWidths": 12,
+      "overflowAt": []
+    }
+  ],
+  "metaResults": [
+    {
+      "route": "/",
+      "title": "TerraWing Đồng Nai | Từ cánh đồng đến cánh bay.",
+      "lang": "vi",
+      "description": "Định hướng chuyển nghề, đào tạo và kết nối việc làm quanh sân bay Long Thành.",
+      "ogTitle": "TerraWing Đồng Nai · From Fields to Flight",
+      "ogDesc": "DNTU SKYROOTS • Mô phỏng chuyển nghề, thu nhập và hành trình theo ca ở Long Thành.",
+      "icon": "/icon.svg?icon.135ooyj4a9ai5.svg"
+    },
+    {
+      "route": "/demo",
+      "title": "TerraWing Đồng Nai | Từ cánh đồng đến cánh bay.",
+      "lang": "vi",
+      "description": "Định hướng chuyển nghề, đào tạo và kết nối việc làm quanh sân bay Long Thành.",
+      "ogTitle": "TerraWing Đồng Nai · From Fields to Flight",
+      "ogDesc": "DNTU SKYROOTS • Mô phỏng chuyển nghề, thu nhập và hành trình theo ca ở Long Thành.",
+      "icon": "/icon.svg?icon.135ooyj4a9ai5.svg"
+    },
+    {
+      "route": "/shiftway",
+      "title": "TerraWing Đồng Nai | Từ cánh đồng đến cánh bay.",
+      "lang": "vi",
+      "description": "Định hướng chuyển nghề, đào tạo và kết nối việc làm quanh sân bay Long Thành.",
+      "ogTitle": "TerraWing Đồng Nai · From Fields to Flight",
+      "ogDesc": "DNTU SKYROOTS • Mô phỏng chuyển nghề, thu nhập và hành trình theo ca ở Long Thành.",
+      "icon": "/icon.svg?icon.135ooyj4a9ai5.svg"
+    }
+  ]
+}

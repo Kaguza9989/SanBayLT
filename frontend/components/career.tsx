@@ -31,6 +31,7 @@ import {
 } from "@/lib/types";
 import dynamic from "next/dynamic";
 import { setPlan } from "@/lib/active-plan";
+import { VoiceToCareer } from "./voice";
 const Transition = dynamic(
   () => import("./transition").then((m) => m.Transition),
   { loading: () => <Loading /> },
@@ -457,6 +458,26 @@ function Advisor({
                 <b>{number(active.score)} / 100</b>
               </span>
             </div>
+            {(!active.education_met || active.missing_certificates.length > 0) && (
+              <div className="alert" role="status">
+                <strong>
+                  {t(
+                    "Điều kiện bắt buộc cần lưu ý (tách riêng với điểm AI):",
+                    "Mandatory requirement notice (separate from AI fit score):",
+                  )}
+                </strong>{" "}
+                {!active.education_met &&
+                  t(
+                    `Học vấn yêu cầu ${active.education} (hiện khai báo: ${p.education || "chưa chọn"}). `,
+                    `Requires ${active.education} education. `,
+                  )}
+                {active.missing_certificates.length > 0 &&
+                  t(
+                    `Chưa có chứng chỉ bắt buộc: ${active.missing_certificates.join(", ")}.`,
+                    `Missing required credentials: ${active.missing_certificates.join(", ")}.`,
+                  )}
+              </div>
+            )}
             <h1>{active.title}</h1>
             {["J01", "J06", "J20"].includes(active.id) && (
               <a
@@ -954,7 +975,41 @@ function Advisor({
               {v.occupation}
             </Button>
           ))}
+          {demo && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                document
+                  .getElementById("voice-career")
+                  ?.scrollIntoView({ behavior: "smooth", block: "center" })
+              }
+            >
+              {t("Nhập bằng giọng nói (vi-VN)", "Voice input (vi-VN)")}
+            </Button>
+          )}
         </div>
+        {!demo && (
+          <VoiceToCareer
+            onApply={(v) => {
+              update({
+                occupation: v.occupation || p.occupation,
+                experience: v.experience || p.experience,
+                area: v.area || p.area,
+                interests: v.interests || p.interests,
+                budget: v.budget !== null ? v.budget : p.budget,
+                availability: v.availability || p.availability,
+              });
+              suggest(undefined);
+              notice(
+                t(
+                  "Đã điền bản nháp từ lời kể. Hãy bấm “Phân tích kỹ năng” và tự xác nhận kỹ năng thực tế.",
+                  "Draft filled from voice input. Click Analyze skills and confirm your skills.",
+                ),
+              );
+            }}
+          />
+        )}
         <div className={styles.columns}>
           <section className="panel stack">
             <div className="between">
@@ -1319,6 +1374,27 @@ function Advisor({
             </small>
           </section>
         </div>
+        {demo && (
+          <VoiceToCareer
+            onApply={(v) => {
+              update({
+                occupation: v.occupation || p.occupation,
+                experience: v.experience || p.experience,
+                area: v.area || p.area,
+                interests: v.interests || p.interests,
+                budget: v.budget !== null ? v.budget : p.budget,
+                availability: v.availability || p.availability,
+              });
+              suggest(undefined);
+              notice(
+                t(
+                  "Đã điền bản nháp từ lời kể. Hãy bấm “Phân tích kỹ năng” và tự xác nhận kỹ năng thực tế.",
+                  "Draft filled from voice input. Click Analyze skills and confirm your skills.",
+                ),
+              );
+            }}
+          />
+        )}
       </fieldset>
     </>
   );

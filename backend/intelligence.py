@@ -77,6 +77,11 @@ ALIASES.update(
         "exel": "Excel",
         "may quet ma": "Quét mã vạch",
         "chay may cay": "Vận hành thiết bị",
+        "dong goi nong san": "Đóng gói",
+        "kiem hang": "Kiểm kê hàng hóa",
+        "sap xep hang": "Quản lý tồn kho",
+        "bao quan nong san": "Bảo quản hàng hóa",
+        "sua may": "Vận hành thiết bị",
     }
 )
 TERMS = re.compile(r"\b(?:" + "|".join(sorted(ALIASES, key=len, reverse=True)) + r")\b")
@@ -90,6 +95,11 @@ BRIDGES = {
             "nông nghiệp",
             "nông dân",
             "làm nông",
+            "làm vườn",
+            "trồng tiêu",
+            "trồng điều",
+            "thu hoạch",
+            "chăn nuôi",
             "làm ruộng",
             "trồng trọt",
             "trồng cây",
@@ -125,7 +135,7 @@ BRIDGES = {
         ],
     ),
     "Lao động phổ thông": (
-        ["lao động phổ thông", "bốc xếp", "phụ kho"],
+        ["lao động phổ thông", "bốc xếp", "bốc hàng", "phụ kho", "đóng gói nông sản"],
         ["Đóng gói", "An toàn lao động", "Làm việc theo quy trình"],
     ),
     "Lao động tự do": (
@@ -133,8 +143,8 @@ BRIDGES = {
         ["Quản lý thời gian", "Giao tiếp", "Làm việc nhóm"],
     ),
     "Giao vận": (
-        ["tài xế", "giao hàng", "lái xe", "giao nhận", "shipper"],
-        ["Sử dụng GPS", "Lập tuyến đường", "Giao tiếp", "Quản lý thời gian"],
+        ["tài xế", "giao hàng", "lái xe", "chở hàng", "chạy xe tải nhỏ", "xe tải nhỏ", "giao nhận", "shipper"],
+        ["Sử dụng GPS", "Lập tuyến đường", "Giao tiếp", "Quản lý thời gian", "Bảo quản hàng hóa"],
     ),
     "Tin học": (
         ["cntt", "công nghệ thông tin", "lập trình viên", "khoa học máy tính"],
@@ -185,6 +195,12 @@ def _mentions(text: str) -> tuple[list[str], set[str]]:
                 found[ALIASES[term.group()]] = None
                 denied_end = None
     # Ambiguous or contradictory statements need explicit user confirmation.
+    clean_all = fold(text)
+    if re.search(
+        r"\b(?:khong|ko|chua)\s+(?:co\s+)?(?:bang lai|giay phep lai xe|chung chi xe nang)\b",
+        clean_all,
+    ):
+        denied.add("Vận hành xe nâng")
     return [skill for skill in found if skill not in denied], denied
 
 

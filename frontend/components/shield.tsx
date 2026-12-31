@@ -15,6 +15,8 @@ type Report = {
   status: "match" | "mismatch" | "unknown" | "risk";
   findings: { label: string; excerpt: string; expected: string }[];
   reference: { title: string; text: string; url: string } | null;
+  risk_score?: number;
+  score_rule?: string;
 };
 export function Shield({ demo = false }: { demo?: boolean }) {
   const { data, error } = useData<Sample>("shield/sample");
@@ -206,14 +208,31 @@ function Review({ sample, demo }: { sample: Sample; demo: boolean }) {
             </>
           ) : (
             <>
-              <div className="row">
-                {report.status === "match" ? (
-                  <FileCheck2 color="var(--green)" />
-                ) : (
-                  <ShieldAlert color="var(--orange)" />
+              <div className="between" style={{ gap: 8 }}>
+                <div className="row">
+                  {report.status === "match" ? (
+                    <FileCheck2 color="var(--green)" />
+                  ) : (
+                    <ShieldAlert color="var(--orange)" />
+                  )}
+                  <h2>{status[report.status]}</h2>
+                </div>
+                {typeof report.risk_score === "number" && (
+                  <span
+                    className={
+                      report.risk_score >= 45
+                        ? "tag warn"
+                        : report.risk_score === 0
+                          ? "tag ok"
+                          : "tag"
+                    }
+                  >
+                    {t("Chỉ báo quy tắc:", "Rule indicator:")}{" "}
+                    <b>{report.risk_score}/100</b>
+                  </span>
                 )}
-                <h2>{status[report.status]}</h2>
               </div>
+              {report.score_rule && <small>{report.score_rule}</small>}
               <p className="whitespace-pre-wrap excerpt">
                 {highlight(text)} {highlight(url)}
               </p>

@@ -93,7 +93,7 @@ test("Map layers and job, area, skill, education and course filters", async ({
   await expect(page).toHaveURL(/\/jobs$/);
   await page
     .getByRole("navigation")
-    .getByRole("link", { name: "Đào tạo", exact: true })
+    .getByRole("link", { name: "Khóa học", exact: true })
     .first()
     .click();
   const skill = page.getByLabel("Kỹ năng cần học");
@@ -173,7 +173,7 @@ test("Document preview cleanup and desktop preferences, menu and fullscreen", as
   await button(page, "Khám phá").click();
   await page
     .getByRole("dialog")
-    .getByRole("link", { name: "Trình diễn" })
+    .getByRole("link", { name: "Trình diễn 90 giây" })
     .click();
   await button(page, "Toàn màn hình").click();
   await expect

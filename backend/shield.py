@@ -271,7 +271,27 @@ def check(text: str, url: str = "", *, sample_only: bool = False) -> dict:
         if exact
         else "unknown"
     )
-    return {"status": status, "findings": findings, "reference": reference}
+    risk_labels = {
+        "Yêu cầu tài chính",
+        "Yêu cầu bí mật đăng nhập",
+        "Cấu trúc liên kết bất thường",
+    }
+    severe = sum(1 for item in findings if item["label"] in risk_labels)
+    diffs = len(findings) - severe
+    risk_score = (
+        0
+        if status == "match"
+        else min(100, severe * 45 + diffs * 15)
+        if findings
+        else 15
+    )
+    return {
+        "status": status,
+        "findings": findings,
+        "reference": reference,
+        "risk_score": risk_score,
+        "score_rule": "Quy tắc cộng khai: +45/dấu hiệu tiền–OTP–liên kết bất thường, +15/sai lệch đối chiếu, 15 nếu chưa có nguồn kiểm chứng, 0 nếu khớp toàn văn. Chỉ báo hỗ trợ, không phải xác suất lừa đảo.",
+    }
 
 
 @router.get("/sample")

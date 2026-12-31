@@ -137,21 +137,20 @@ function SessionShell({
   }, [path]);
   const [draft, keep] = useState<Profile>();
   const links = [
-    ["/", t("Trang chủ", "Home")],
-    ["/career", t("Tư vấn AI", "AI guidance")],
-    ["/shiftway", "ShiftWay"],
+    ["/career", t("Chọn nghề", "Careers")],
     ["/jobs", t("Việc làm", "Jobs")],
-    ["/courses", t("Đào tạo", "Training")],
-    ["/shield", "TerraWing Shield"],
+    ["/courses", t("Khóa học", "Courses")],
+    ["/shiftway", t("Ca làm & thu nhập", "Shifts & pay")],
   ];
   const sample = process.env.NEXT_PUBLIC_SAMPLE === "1";
   const more = [
-    ["/sources", t("Nguồn dữ liệu", "Data sources")],
     ["/map", t("Bản đồ việc làm", "Job map")],
-    ["/simulation", t("Mô phỏng số", "Simulation")],
+    ["/shield", t("Kiểm tra tin tuyển dụng", "Job notice check")],
+    ["/sources", t("Nguồn và minh chứng", "Sources & proof")],
+    ["/demo", t("Trình diễn 90 giây", "90-second demo")],
+    ["/simulation", t("Mô phỏng đa ngành", "Multi-sector simulation")],
     ["/workspace", t("Cổng tổ chức", "Organizations")],
     ["/dashboard", t("Phân tích nhân lực", "Workforce insights")],
-    ["/demo", t("Trình diễn", "Demo")],
   ].filter(([url]) => !sample || !["/workspace", "/dashboard"].includes(url));
   const close = () => {
     open("");
@@ -187,18 +186,30 @@ function SessionShell({
     </div>
   );
   const authButton = sample ? (
-    <Button onClick={() => router.push("/demo")}>Demo</Button>
-  ) : (
-    <Button onClick={() => open(user ? "account" : "login")}>
-      {user ? (
-        <>
-          <UserRound />
-          {t("Tài khoản", "Account")}
-        </>
-      ) : (
-        t("Đăng nhập", "Sign in")
-      )}
+    <Button onClick={() => router.push("/demo")}>
+      {t("Demo 90s", "90s Demo")}
     </Button>
+  ) : (
+    <>
+      <Button
+        size="sm"
+        variant="outline"
+        className="desktop-tools"
+        onClick={() => router.push("/demo")}
+      >
+        {t("Demo 90s", "90s Demo")}
+      </Button>
+      <Button onClick={() => open(user ? "account" : "login")}>
+        {user ? (
+          <>
+            <UserRound />
+            {t("Tài khoản", "Account")}
+          </>
+        ) : (
+          t("Đăng nhập", "Sign in")
+        )}
+      </Button>
+    </>
   );
   const end = async (remove: boolean) => {
     try {

@@ -8,11 +8,14 @@ import {
   defaults,
   example,
   income,
+  type Cash,
   type Schedule,
   type Params,
 } from "@/lib/shiftway";
 import { Transit, Policy } from "./transit";
-import { Planner, Passport, barriers } from "./planner";
+import { Planner, Passport, barriers, QrSvg } from "./planner";
+import { OpportunityGapPanel } from "./opportunity-gap";
+import { WhatIfPanel } from "./what-if";
 import { Button } from "./ui/button";
 import { Loading } from "./common";
 import s from "./transition.module.css";
@@ -53,8 +56,11 @@ export function Transition({
   onInteract,
 }: Props) {
   const job = result.matches.find((j) => j.id === result.target)!;
+  const [baselineP] = useState(() => params(job));
+  const [baselineC] = useState(() => defaults(job, profile.budget));
   const [p, set] = useState(() => params(job)),
-    [cash, setCash] = useState(() => defaults(job, profile.budget));
+    [cash, setCash] = useState<Cash>(() => defaults(job, profile.budget)),
+    [historyStack, setHistoryStack] = useState<{ p: Params; c: Cash }[]>([]);
   const [data, receive] = useState<{ request: Params; cases: Schedule[] }>(),
     [idx, choose] = useState(3),
     [tab, open] = useState(0);
@@ -95,8 +101,13 @@ export function Transition({
     baseline = data?.cases[0],
     base = income(p, cash, 100);
 
+  function pushHistory() {
+    setHistoryStack((h) => [...h.slice(-14), { p, c: cash }]);
+  }
+
   function update(k: Exclude<keyof Params, "service" | "holiday" | "conflict">, value: number) {
     onInteract?.();
+    pushHistory();
     set((old) => ({ ...old, [k]: value, ...(k === "weeks" && !value ? { tuition: 0 } : {}) }));
     choose(3);
     fail("");
@@ -104,9 +115,32 @@ export function Transition({
 
   function patch(next: Partial<Params>) {
     onInteract?.();
+    pushHistory();
     set((old) => ({ ...old, ...next }));
     choose(next.delay === 0 && next.shuttle === 0 ? 0 : 3);
     fail("");
+  }
+
+  function updateCash(nextCash: Cash) {
+    onInteract?.();
+    pushHistory();
+    setCash(nextCash);
+  }
+
+  function undo() {
+    const prev = historyStack[historyStack.length - 1];
+    if (!prev) return;
+    setHistoryStack((h) => h.slice(0, -1));
+    set(prev.p);
+    setCash(prev.c);
+  }
+
+  function resetWhatIf() {
+    pushHistory();
+    set(baselineP);
+    setCash(baselineC);
+    changeRevision(undefined);
+    choose(3);
   }
 
   const ready = data?.request === p;
@@ -309,10 +343,25 @@ export function Transition({
             {step === 5 ? (
               <>
                 {policy}
-                <h3 className={s.closingLine}>
-                  Khi sân bay cất cánh, người dân địa phương cũng có cơ hội vươn
-                  lên.
-                </h3>
+                <div
+                  className="panel between"
+                  style={{ padding: "14px 18px", gap: 14, flexWrap: "wrap" }}
+                  aria-label="Tóm tắt Passport và mã QR kết thúc hành trình"
+                >
+                  <div className="stack" style={{ gap: 4, flex: 1, minWidth: 220 }}>
+                    <strong>TerraWing Passport · {job.title} (Kịch bản {item?.key ?? "D"})</strong>
+                    <small>
+                      Quét mã mẫu không chứa dữ liệu cá nhân để mở lại demo, hoặc xem bản in A4 30–60–90 ngày trong ShiftWay.
+                    </small>
+                    <h3 className={s.closingLine} style={{ margin: "6px 0 0" }}>
+                      Khi sân bay cất cánh, người dân Đồng Nai cũng có cơ hội vươn lên.
+                    </h3>
+                  </div>
+                  <QrSvg
+                    value={`https://aerolink-dntu.vercel.app/demo?ref=${encodeURIComponent(job.id)}-${encodeURIComponent(item?.key ?? "D")}`}
+                    size={104}
+                  />
+                </div>
               </>
             ) : (
               travel
@@ -337,7 +386,7 @@ export function Transition({
         </p>
       </div>
       <div className={s.choices}>
-        {["ShiftWay", "Thu nhập", "Policy Lab", "Trước và sau", "Passport"].map(
+        {["ShiftWay", "Rào cản", "Thu nhập", "Policy Lab", "Trước và sau", "Passport"].map(
           (label, i) => (
             <button
               type="button"
@@ -389,11 +438,41 @@ export function Transition({
         </>
       )}
       {tab === 1 && (
-        <Planner p={p} c={cash} setCash={setCash} change={update} />
+        <OpportunityGapPanel
+          job={job}
+          profile={profile}
+          item={item}
+          p={p}
+          c={cash}
+          onOpenWhatIf={() => open(4)}
+        />
       )}
-      {tab === 2 && policy}
-      {tab === 3 && comparison}
-      {tab === 4 && ready && item && (
+      {tab === 2 && (
+        <Planner p={p} c={cash} setCash={updateCash} change={update} />
+      )}
+      {tab === 3 && policy}
+      {tab === 4 && (
+        <WhatIfPanel
+          job={job}
+          result={result}
+          p={p}
+          c={cash}
+          baselineP={baselineP}
+          baselineC={baselineC}
+          item={item}
+          baseline={baseline}
+          next={next}
+          busy={busy}
+          matchError={matchError}
+          canUndo={historyStack.length > 0}
+          onPatchP={patch}
+          onChangeCash={updateCash}
+          onAddSkills={addSkills}
+          onUndo={undo}
+          onReset={resetWhatIf}
+        />
+      )}
+      {tab === 5 && ready && item && (
         <Passport
           job={job}
           result={result}
@@ -403,7 +482,7 @@ export function Transition({
           c={cash}
         />
       )}
-      {item && ready && tab !== 4 && (
+      {item && ready && tab !== 5 && (
         <p className={s.note} aria-live="polite">
           Kịch bản {item.key} · {barriers(job, item, p, cash)}
         </p>
@@ -429,6 +508,7 @@ export function Sample({
     [error, fail] = useState(""),
     [retry, refresh] = useState(0);
   const [seconds, seek] = useState(0),
+    [durationMode, setDurationMode] = useState<90 | 30>(90),
     [playing, play] = useState(story),
     [liveMode, setLiveMode] = useState(false),
     [cycle, reset] = useState(0);
@@ -437,7 +517,8 @@ export function Sample({
   const activePlan = useSyncExternalStore(subscribePlan, readPlan, () => null);
   const savedPlan = story ? null : activePlan;
 
-  const step = Math.min(5, Math.floor(seconds / 15));
+  const stepSec = durationMode / 6;
+  const step = Math.min(5, Math.floor(seconds / stepSec));
 
   useEffect(() => {
     const c = new AbortController();
@@ -458,7 +539,7 @@ export function Sample({
     return () => c.abort();
   }, [retry]);
 
-  const running = playing && !!result && seconds < 90;
+  const running = playing && !!result && seconds < durationMode;
   useEffect(() => {
     if (!running) return;
     const start = performance.now();
@@ -468,7 +549,7 @@ export function Sample({
       const now = performance.now();
       const elapsed = Math.floor((now - start) / 1000);
       const delta = elapsed - ticks;
-      if (delta > 0) seek((previous) => Math.min(90, previous + delta));
+      if (delta > 0) seek((previous) => Math.min(durationMode, previous + delta));
       ticks = elapsed;
       timer = setTimeout(
         advance,
@@ -477,7 +558,7 @@ export function Sample({
     };
     timer = setTimeout(advance, 1000);
     return () => clearTimeout(timer);
-  }, [running, cycle]);
+  }, [running, cycle, durationMode]);
 
   useEffect(() => {
     if (!story) return;
@@ -494,7 +575,10 @@ export function Sample({
         seek(
           Math.max(
             0,
-            Math.min(75, 15 * (step + (event.key === "ArrowRight" ? 1 : -1))),
+            Math.min(
+              stepSec * 5,
+              stepSec * (step + (event.key === "ArrowRight" ? 1 : -1)),
+            ),
           ),
         );
       } else if (event.key === " ") {
@@ -504,7 +588,7 @@ export function Sample({
       } else if (event.key >= "1" && event.key <= "6") {
         event.preventDefault();
         play(false);
-        seek((Number(event.key) - 1) * 15);
+        seek((Number(event.key) - 1) * stepSec);
       } else if (event.key.toLowerCase() === "r" && !event.ctrlKey && !event.metaKey) {
         event.preventDefault();
         setLiveMode(false);
@@ -515,7 +599,7 @@ export function Sample({
     };
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
-  }, [story, step]);
+  }, [story, step, stepSec]);
 
   if (!story && !result && !error)
     return (
@@ -577,8 +661,32 @@ export function Sample({
       <div className="between">
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <strong>
-            DNTU SKYROOTS　/　MÔ PHỎNG {story && " · " + seconds + " / 90 s"}
+            DNTU SKYROOTS　/　MÔ PHỎNG {story && ` · ${seconds} / ${durationMode} s`}
           </strong>
+          {story && (
+            <div className="row" style={{ gap: 4 }}>
+              <Button
+                size="sm"
+                variant={durationMode === 90 ? "default" : "outline"}
+                onClick={() => {
+                  setDurationMode(90);
+                  seek(step * 15);
+                }}
+              >
+                90 giây
+              </Button>
+              <Button
+                size="sm"
+                variant={durationMode === 30 ? "default" : "outline"}
+                onClick={() => {
+                  setDurationMode(30);
+                  seek(step * 5);
+                }}
+              >
+                Rút gọn 30 giây
+              </Button>
+            </div>
+          )}
           {liveMode && (
             <span className="tag ok">Thao tác trực tiếp · Giữ dữ liệu khi đổi bước</span>
           )}
@@ -590,7 +698,7 @@ export function Sample({
               variant="outline"
               onClick={() => {
                 play(false);
-                seek((step - 1) * 15);
+                seek((step - 1) * stepSec);
               }}
               disabled={!step}
             >
@@ -600,21 +708,21 @@ export function Sample({
               size="sm"
               onClick={() => {
                 setLiveMode(false);
-                if (seconds === 90) {
+                if (seconds >= durationMode) {
                   seek(0);
                   reset(cycle + 1);
                   play(true);
                 } else play(!playing);
               }}
             >
-              {seconds === 90 ? "Phát lại" : playing ? "Tạm dừng" : "Tiếp tục"}
+              {seconds >= durationMode ? "Phát lại" : playing ? "Tạm dừng" : "Tiếp tục"}
             </Button>
             <Button
               size="sm"
               variant="outline"
               onClick={() => {
                 play(false);
-                seek((step + 1) * 15);
+                seek((step + 1) * stepSec);
               }}
               disabled={step === 5}
             >
@@ -641,7 +749,7 @@ export function Sample({
 
       {story && (
         <div className={s.storyProgress} aria-hidden="true">
-          <div style={{ transform: `scaleX(${Math.min(1, seconds / 90)})` }} />
+          <div style={{ transform: `scaleX(${Math.min(1, seconds / durationMode)})` }} />
         </div>
       )}
 
@@ -661,7 +769,7 @@ export function Sample({
               aria-pressed={step === i}
               onClick={() => {
                 play(false);
-                seek(i * 15);
+                seek(i * stepSec);
               }}
             >
               {i + 1} · {label}
