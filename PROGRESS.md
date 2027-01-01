@@ -1,3 +1,15 @@
+# Tiến độ TerraWing Đồng Nai · V10.1 Official Preliminary Release · 01/01/2027
+
+DNTU SKYROOTS · [Bàn giao V10.1](docs/qa/v10-preliminary/HANDOFF.md) · [Báo cáo phát hành](docs/qa/v10-preliminary/RELEASE_REPORT.md) · [Quay lui](docs/qa/v10-preliminary/ROLLBACK_GUIDE.md) · [Nghiệm thu](docs/qa/v10-preliminary/ACCEPTANCE.md) · [Thuật toán](docs/qa/v10-preliminary/ALGORITHMS.md) · [Nguồn](docs/qa/v10-preliminary/SOURCES.md) · [Bộ hồ sơ thi](COMPETITION_FINAL/HANDOFF.md).
+
+Đã phát hành chính thức bản sơ khảo **V10.1** lên [Website](https://aerolink-dntu.vercel.app) và [Demo 7 cảnh](https://aerolink-dntu.vercel.app/demo) ngày `01/01/2027` (mã gói tất định đồng bộ Web & API: **`tw10.1-dc6cecf4e775a55e`**, Web `dpl_GZYfFb65P4fHfkgQGCdApRPtvNEj`, API `dpl_BiAbf5XW7FNMDm8MYdFgyazVt7tF`, giữ nguyên mốc quay lui V6 `dpl_6PZHSvfcw92bShVB56XpwxctX68U` / `dpl_7b2UV2PvPJCxo6X7YknwrcxxLCxC` và dữ liệu cục bộ `.runtime/pgdata`).
+
+- **Kết quả kiểm chứng đa tầng:** `VERIFY` cục bộ đạt Ruff, `pip check`, `npm audit --omit=dev` (`0` lỗ hổng), ESLint, TypeScript, `next build` `17/17`, `smoke.py`, **`203/203 pytest`** (`20,99s`), **`77/77 Playwright`** (`2,7m`). Staging cô lập (`892` HTTP 200), Vercel Preview (`698` HTTP 200, đã thu hồi sạch `0/0` khóa bypass) và Vercel Production (`838` HTTP 200) đều đạt **PASS** trên cả `1366` sáng và `390` tối + giảm chuyển động + in PDF Passport A4 + Service Worker offline. Phiên Chromium V6 cũ (`.runtime/v10/profile-v6`) tự động xóa cache `terrawing-v6` và cập nhật lên `terrawing-tw10.1-dc6cecf4e775a55e`.
+- **Lighthouse 13.9.1 di động (phòng thử, 3 lượt lặp):** Trực tiếp trên `https://aerolink-dntu.vercel.app` đạt trung vị **`99 / 100 / 100 / 100`** tại `/` (LCP `1.887 ms`, **CLS `0,0007`**) và **`100 / 100 / 100 / 100`** tại `/demo` (LCP `1.810 ms`, **CLS `0`**). Bộ hồ sơ `COMPETITION_FINAL/` đã đồng bộ V10.1 với `25/25 PDF` sạch lỗi (`bad []`) và `4/4 QR` sống.
+- **Phần chưa xác nhận & việc của đội:** Dữ liệu danh mục và phân bổ là mô phỏng; chưa có khảo sát cư dân đã xác minh để công bố, chưa có nhãn chấm mù từ chuyên gia độc lập, chưa có cam kết đối tác, chưa đo thực địa trên điện thoại thật tại Long Thành, và còn chờ đội lấy mẫu DOCX gốc từ BTC, tự ký tên thật mục 12 và tự đăng bài Facebook công khai trước hạn `04/01/2027`.
+
+---
+
 # Tiến độ TerraWing Đồng Nai · V9 Final Competition Edition · 31/12/2026
 
 DNTU SKYROOTS · [Tóm tắt điều hành](docs/qa/v9/01_EXECUTIVE_SUMMARY.md) · [Bàn giao V9](docs/qa/v9/HANDOFF.md) · [Kết quả kiểm thử](docs/qa/v9/15_TEST_RESULTS.md) · [Nghiệm thu](docs/qa/v9/23_FINAL_ACCEPTANCE.md) · [Tuân thủ BTC](docs/qa/v9/16_COMPETITION_COMPLIANCE.md) · [Bộ hồ sơ thi](COMPETITION_FINAL/HANDOFF.md).

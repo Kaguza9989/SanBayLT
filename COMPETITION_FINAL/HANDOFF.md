@@ -1,7 +1,7 @@
 # Bàn giao Bộ hồ sơ dự thi TerraWing Đồng Nai (Đồng bộ V9 Final)
 
-**Mốc hệ thống:** Sản phẩm **V9** cục bộ (`C:\SanBayLT`, đã kiểm định `166/166 pytest`, `55/55 Playwright`, `0` lỗi WCAG 2.2 AA) · Bản công khai hiện hành **V6** (`https://aerolink-dntu.vercel.app`) · Bộ hồ sơ **V7+V9** (`31/12/2026`).
-**Phạm vi tuân thủ:** Bảo toàn toàn bộ lịch sử Git & `.runtime/pgdata`; **KHÔNG** push GitHub, **KHÔNG** deploy Vercel production, **KHÔNG** đăng Facebook, **KHÔNG** nộp biểu mẫu và **KHÔNG** ký thay thành viên.
+**Mốc hệ thống:** Sản phẩm sơ khảo chính thức **V10.1** đã phát hành công khai (`https://aerolink-dntu.vercel.app`, mã gói `tw10.1-dc6cecf4e775a55e`, `203/203 pytest`, `77/77 Playwright`, Lighthouse di động `99–100 / 100 / 100 / 100`) · Bộ hồ sơ đồng bộ **V10.1** (`01/01/2027`).
+**Phạm vi tuân thủ:** Bảo toàn toàn bộ lịch sử Git & `.runtime/pgdata`; **KHÔNG** đăng Facebook, **KHÔNG** nộp biểu mẫu và **KHÔNG** ký thay thành viên.
 
 ## Bắt đầu từ đâu
 
@@ -36,4 +36,4 @@
 1. Xin **mẫu thuyết minh chính thức** và **URL biểu mẫu đăng ký/nộp bài** từ kênh BTC; hỏi rõ 2 điểm mâu thuẫn Thể lệ (`tr. 3` bình luận vs chia sẻ; `tr. 4` tối đa 10 phút vs 5+3 phút).
 2. Kiểm tra điều kiện tư cách cả 4 thành viên, xác nhận lịch sử tên gọi **AeroLink → TerraWing**, tự điền họ tên/MSSV/phần việc và ký tay ở `12_MINH_BACH_SU_DUNG_AI`.
 3. Một thành viên đại diện đăng công khai **Bản B** Facebook kèm `POSTER_FACEBOOK_1080x1350.png` và đúng 3 hashtag (`#SangKienSinhVienViDongNai #SinhVienDongNai #TuoiTreDongNai`), kiểm URL ẩn danh rồi dán vào biểu mẫu BTC (không mua tương tác).
-4. Nghe lại giọng đọc tổng hợp Piper trong `TERRAWING_DEMO_90S.mp4`, tập bấm đồng hồ 5 phút bằng giọng thật, thử trình chiếu trên `http://localhost:3000/demo` (bản V9) và quyết định có triển khai V9 lên Vercel hay không theo `docs/qa/v9/20_DEPLOYMENT_GUIDE.md`.
+4. Nghe lại giọng đọc tổng hợp Piper trong `TERRAWING_DEMO_90S.mp4`, tập bấm đồng hồ 5 phút bằng giọng thật, thử trình chiếu trực tiếp trên `https://aerolink-dntu.vercel.app/demo` (bản chính thức V10.1) và giữ sẵn laptop `START.bat` làm phương án dự phòng mất mạng.

@@ -1,3 +1,11 @@
+# Bàn giao TerraWing Đồng Nai · V10.1 Official Preliminary Release · 01/01/2027
+
+DNTU SKYROOTS · [Bàn giao chi tiết V10.1](docs/qa/v10-preliminary/HANDOFF.md) · [Báo cáo phát hành](docs/qa/v10-preliminary/RELEASE_REPORT.md) · [Quay lui](docs/qa/v10-preliminary/ROLLBACK_GUIDE.md) · [Nghiệm thu](docs/qa/v10-preliminary/ACCEPTANCE.md) · [Nhật ký](docs/qa/v10-preliminary/PROGRESS.md) · [Bộ hồ sơ thi](COMPETITION_FINAL/HANDOFF.md).
+
+Bản sơ khảo chính thức **V10.1** (`tw10.1-dc6cecf4e775a55e`, Web `dpl_GZYfFb65P4fHfkgQGCdApRPtvNEj`, API `dpl_BiAbf5XW7FNMDm8MYdFgyazVt7tF`) đã phục vụ công khai tại [Trang chủ](https://aerolink-dntu.vercel.app) và [Demo 7 cảnh](https://aerolink-dntu.vercel.app/demo), tách hoàn toàn khỏi dữ liệu, tài khoản và tải tệp cục bộ (`vercel.json` gốc kho chặn tự deploy toàn kho). Đã kiểm chứng trên QA `55433` (`203/203 pytest`, `77/77 Playwright`), staging `3100/8110`, Vercel Preview, Vercel Production ẩn danh mới và phiên nâng cấp từ người dùng V6 cũ. Dự phòng ngoại tuyến bằng `START.bat` rồi mở `http://localhost:3000/demo` (tắt bằng `STOP.bat`, giữ nguyên `.runtime/pgdata`). Nội dung dưới đây là lịch sử các phiên trước.
+
+---
+
 # Bàn giao TerraWing Đồng Nai · V6 · 31/12/2026
 
 DNTU SKYROOTS · [Bàn giao](docs/qa/v6/HANDOFF.md) · [Nhật ký phát hành](docs/qa/v6/PROGRESS.md) · [Kiểm tra](docs/qa/v6/PRODUCTION_TESTS.md) · [Khôi phục](docs/qa/v6/ROLLBACK_GUIDE.md).

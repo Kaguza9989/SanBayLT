@@ -9,6 +9,11 @@ TerraWing giúp thử một quyết định chuyển nghề quanh sân bay Long 
 
 **Bản công khai chỉ dành cho mô phỏng.** Không cần đăng nhập. Chỉ nhập ví dụ giả định vì máy chủ xử lý nội dung qua API. LSA dùng để so khớp nghề. Điểm phù hợp không dự báo khả năng được tuyển. Ca làm, xe, lương và hồ sơ mẫu không đại diện cư dân. Nguồn công khai và kết quả tính toán có nhãn riêng. Không dùng kết quả để cấp hỗ trợ hay xác nhận tuyển dụng.
 
+## Bản sơ khảo V10.1
+
+- [Bàn giao V10.1](docs/qa/v10-preliminary/HANDOFF.md) · [Báo cáo phát hành](docs/qa/v10-preliminary/RELEASE_REPORT.md) · [Quay lui](docs/qa/v10-preliminary/ROLLBACK_GUIDE.md) · [Nghiệm thu](docs/qa/v10-preliminary/ACCEPTANCE.md) · [Nhật ký](docs/qa/v10-preliminary/PROGRESS.md).
+- [Kiểm định thuật toán & công bằng](docs/qa/v10-preliminary/ALGORITHMS.md) · [Demo 7 cảnh](docs/qa/v10-preliminary/DEMO.md) · [Đối soát nguồn & CSV](docs/qa/v10-preliminary/SOURCES.md) · [Bộ hồ sơ dự thi](COMPETITION_FINAL/HANDOFF.md).
+
 ## Bản V6
 
 - [Bàn giao](docs/qa/v6/HANDOFF.md) · [Phát hành](docs/qa/v6/RELEASE_REPORT.md) · [Kết quả kiểm tra](docs/qa/v6/PRODUCTION_TESTS.md) · [Khác biệt giữa hai bản](docs/qa/v6/LOCAL_VS_PUBLIC.md).
