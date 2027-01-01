@@ -9,7 +9,7 @@ from threading import BoundedSemaphore
 from fastapi import APIRouter, HTTPException, UploadFile
 
 from .db import BASE
-from .intelligence import extract, fold
+from .intelligence import DENIAL, claim_parts, extract, fold
 from .listings import CATALOG
 
 router = APIRouter()
@@ -60,15 +60,21 @@ def ocr(file: UploadFile) -> dict:
 def _credentials(text: str) -> tuple[str, list[str]]:
     """Skip negative, future and incomplete claims, even for acronym matches."""
     uncertain = re.compile(
-        r"\b(?:(?<!hang )khong|ko|chua|no|not|dang hoc|dang thi|dang cho|"
-        r"muon hoc|du dinh|du kien|muc tieu|sap thi|on thi|het han|bo hoc|sinh vien)\b"
+        rf"\b(?:{DENIAL}|dang hoc|dang thi|dang cho|(?:muon|dinh) (?:hoc|lay|thi|dat)|"
+        r"du dinh|du kien|muc tieu|sap thi|on thi|het han|bo hoc|sinh vien)\b"
     )
-    clauses = [fold(v) for v in re.split(r"[.!?;\n]", text)]
-    education_parts = [
-        part
-        for v in re.split(r"[,;.?!\n]", text)
-        if (part := fold(v)) and not uncertain.search(part)
-    ]
+    education_parts, lines = [], []
+    for sentence in re.split(r"[.!?;\n]", text):
+        claims = [
+            part
+            for _, part, denied in claim_parts(sentence, uncertain)
+            if denied is None
+        ]
+        education_parts.extend(claims)
+        # Retain the heading of a positive certificate list. A trailing
+        # expiration statement can apply to the whole list, so skip it.
+        if claims and not re.search(r"\bhet han\b", fold(sentence)):
+            lines.append(" ".join(claims))
     education = next(
         (
             e
@@ -78,7 +84,6 @@ def _credentials(text: str) -> tuple[str, list[str]]:
         "",
     )
     qualifications = CATALOG["certificates"] + ["TOEIC", "IELTS", "MOS", "ICDL"]
-    lines = [line for line in clauses if line and not uncertain.search(line)]
     certificates = [
         cert
         for cert in qualifications

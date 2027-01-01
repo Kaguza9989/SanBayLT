@@ -162,7 +162,7 @@
 }
 @media (min-width: 1200px) and (max-height: 810px) {
   .hero > .wrap {
-    min-height: max(460px, 35.7vw);
+    min-height: max(460px, 37.25vw);
   }
   .hero-copy {
     padding-block: 44px 52px;

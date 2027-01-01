@@ -1,4 +1,4 @@
-import { Sample } from "@/components/transition";
+import { Sample } from "@/components/sample";
 import Link from "next/link";
 export default function ShiftWay() {
   return (

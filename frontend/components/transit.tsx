@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Play, Pause, RotateCcw, Maximize, Sun, Moon, Map as MapIcon, Route } from "lucide-react";
 import { clock, type Leg, type Params, type Schedule } from "@/lib/shiftway";
+import { travelAt, schematicPoint } from "@/lib/travel";
 import { money } from "@/lib/types";
 import s from "./transition.module.css";
 
@@ -16,6 +17,7 @@ type Controls = {
   p: Params;
   update: (k: Num, x: number) => void;
   patch?: (next: Partial<Params>) => void;
+  pending?: boolean;
 };
 
 function Range({
@@ -124,7 +126,7 @@ export function Sliders({
 
 function ShiftBar({ leg, isSchool }: { leg: Leg; isSchool: boolean }) {
   const outDur = leg.out ? Math.max(10, leg.start - leg.out[0]) : 55;
-  const mainDur = Math.max(60, leg.end - leg.start);
+  const mainDur = Math.max(0, leg.end - leg.start);
   const backDur = leg.back ? Math.max(15, leg.back[5] - leg.end) : 65;
   const total = outDur + mainDur + backDur;
   const outPct = Math.max(16, Math.round((outDur / total) * 100));
@@ -251,6 +253,7 @@ export function Transit({
   area,
   workArea,
   schoolArea,
+  pending = false,
   compact = false,
 }: Controls & {
   item: Schedule;
@@ -261,40 +264,46 @@ export function Transit({
   compact?: boolean;
 }) {
   const [school, select] = useState(false),
-    [back, reverse] = useState(compact),
+    [screenError, setScreenError] = useState(false),
     [showCompare, setShowCompare] = useState(!compact),
     [useLeaflet, setUseLeaflet] = useState(false),
     [simMinute, setSimMinute] = useState(1320),
     [simPlaying, setSimPlaying] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const isSchool = school && !!p.weeks;
-  const leg = isSchool ? item.lesson : item.work,
-    route = back ? leg.back : leg.out;
-  const maxMinute = leg.end > 1440 ? Math.min(2040, Math.max(1860, (leg.back?.[5] ?? leg.end) + 30)) : 1439;
+  const leg = isSchool ? item.lesson : item.work;
+  const first = Math.min(0,leg.out?.[0] ?? leg.start);
+  const last = leg.back?.[5] ?? leg.end;
+  const maxMinute = last >= 1440 ? last + 30 : 1439;
+  const shownMinute = Math.max(first,Math.min(simMinute, maxMinute));
+  const back=shownMinute>=leg.end;
+  const route=back?leg.back:leg.out;
+
+  function seek(minute:number) {
+    setSimPlaying(false);
+    setSimMinute(minute);
+  }
 
   useEffect(() => {
-    if (!simPlaying) return;
-    const id = setInterval(() => {
-      setSimMinute((m) => (m + 10 > maxMinute ? 0 : m + 10));
-    }, 180);
-    return () => clearInterval(id);
-  }, [simPlaying, maxMinute]);
+    if (!simPlaying || pending) return;
+    let id: number | undefined;
+    let visible = true;
+    const sync = () => {
+      window.clearInterval(id);
+      if (visible && !document.hidden) id = window.setInterval(() => {
+        setSimMinute((m) => (m >= maxMinute ? first : Math.min(maxMinute,Math.max(m,first)+5)));
+      }, 160);
+    };
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
+    if (wrapRef.current) observer.observe(wrapRef.current);
+    document.addEventListener("visibilitychange",sync);
+    return () => { window.clearInterval(id); observer.disconnect(); document.removeEventListener("visibilitychange",sync); };
+  }, [simPlaying, first, maxMinute, pending]);
 
-  const modMinute = ((simMinute % 1440) + 1440) % 1440;
+  const modMinute = ((shownMinute % 1440) + 1440) % 1440;
   const isNight = modMinute < 360 || modMinute >= 1080;
-  const clockState = (() => {
-    if (leg.out && simMinute >= leg.out[0] && simMinute <= leg.out[5])
-      return { ok: true, label: `Đang đi (${clock(leg.out[0])}→${clock(leg.out[5])})` };
-    if (simMinute >= leg.start && simMinute <= leg.end)
-      return { ok: true, label: isSchool ? "Đang học nghề" : "Đang trong ca làm" };
-    if (leg.back && simMinute >= leg.back[0] && simMinute <= leg.back[5])
-      return { ok: true, label: `Đang trên chuyến về (${clock(leg.back[1])}→${clock(leg.back[5])})` };
-    if (!leg.back && simMinute >= leg.end && simMinute <= leg.end + 95)
-      return { ok: false, label: `⚠ Tan ca ${clock(leg.end)} — không còn chuyến xe về` };
-    if (!leg.out && simMinute >= leg.start - 90 && simMinute < leg.start)
-      return { ok: false, label: `⚠ Không có chuyến kịp vào ${clock(leg.start)}` };
-    return { ok: true, label: "Tại khu vực sinh sống" };
-  })();
+  const clockState = travelAt(leg,shownMinute,isSchool);
+  const [pinX,pinY]=schematicPoint(clockState.point,isSchool);
 
   const schoolLine = "M56 140 Q94 164 138 156 L206 112 Q222 102 246 102 L374 52";
   const workLine = "M56 140 Q94 164 138 156 L206 112 Q222 102 246 102 Q284 114 304 162 L392 188";
@@ -314,7 +323,7 @@ export function Transit({
           home: clock(route[5]),
           pickup: clock(route[4]),
           transfer: `${clock(route[2])}–${clock(route[3])}`,
-          dest: clock(route[1]),
+          dest: clock(route[0]),
         }
       : {
           home: clock(route[0]),
@@ -325,7 +334,12 @@ export function Transit({
     : null;
 
   return (
-    <div ref={wrapRef} className={s.transitWrap}>
+    <div ref={wrapRef} className={s.transitWrap} aria-busy={pending}>
+      {compact && baseline && <div className={s.policyReadout}>
+        <b>Lịch gốc · {baseline.work.reason || "Có cả hai chiều"}</b>
+        <p>Thử dời xe về {p.shuttle > 0 ? "+" : ""}{p.shuttle} phút · {pending ? "Đang tính lại…" : item.work.reason || "Kịp cả hai chiều"}.</p>
+        <Sliders p={p} update={update}/>
+      </div>}
       {/* ShiftWay 24h Time Scrubber Bar (00:00 -> 23:59 / +1 overnight) */}
       <div
         className="panel"
@@ -352,11 +366,11 @@ export function Transit({
               {simPlaying ? "Tạm dừng" : "Chạy 24h"}
             </button>
             <strong style={{ fontVariantNumeric: "tabular-nums", fontSize: "1.05rem" }}>
-              {clock(simMinute)}
+              {clock(shownMinute)}
             </strong>
-            <span className={clockState.ok ? "tag ok" : "tag warn"} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            <span className={!pending && p.bus && (!isSchool || p.seats) && clockState.ok ? "tag ok" : "tag warn"} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
               {isNight ? <Moon size={13} aria-hidden="true" /> : <Sun size={13} aria-hidden="true" />}
-              {isNight ? "Ban đêm" : "Ban ngày"} · {clockState.label}
+              {isNight ? "Ban đêm" : "Ban ngày"} · {pending?"Đang đối chiếu lịch…":!p.bus?"Hết ghế xe":isSchool&&!p.seats?"Hết chỗ học":clockState.label}
             </span>
           </div>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
@@ -385,36 +399,40 @@ export function Transit({
                   onClick={() => {
                     setSimPlaying(false);
                     setSimMinute(leg.end);
-                    patch?.({ start: 840, end: 1320, delay: 30, shuttle: 30, service: true, holiday: false, conflict: false });
                   }}
                 >
-                  <RotateCcw size={14} /> Đặt lại
+                  <RotateCcw size={14} /> Đặt lại giờ
                 </button>
                 <button
                   type="button"
                   className={s.compareToggle}
                   title="Toàn màn hình mô phỏng ShiftWay"
-                  onClick={() => {
-                    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-                    else void wrapRef.current?.requestFullscreen?.().catch(() => {});
+                  aria-label="Toàn màn hình mô phỏng ShiftWay"
+                  onClick={async () => {
+                    setScreenError(false);
+                    try{
+                      if (document.fullscreenElement) await document.exitFullscreen();
+                      else await wrapRef.current?.requestFullscreen();
+                    }catch{setScreenError(true)}
                   }}
                 >
                   <Maximize size={14} />
                 </button>
+                {screenError&& <small role="status">Trình duyệt hiện tại không hỗ trợ toàn màn hình. Bạn vẫn có thể kéo thanh giờ ở đây.</small>}
               </>
             )}
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <small style={{ fontVariantNumeric: "tabular-nums" }}>00:00</small>
+          <small style={{ fontVariantNumeric: "tabular-nums" }}>{clock(first)}</small>
           <input
             type="range"
             aria-label="Kéo mốc thời gian trong ngày 24 giờ"
-            aria-valuetext={clock(simMinute)}
-            min={0}
+            aria-valuetext={clock(shownMinute)}
+            min={first}
             max={maxMinute}
-            step={5}
-            value={Math.min(maxMinute, simMinute)}
+            step={1}
+            value={shownMinute}
             style={{ flex: 1 }}
             onChange={(e) => {
               setSimPlaying(false);
@@ -433,28 +451,28 @@ export function Transit({
                 type="button"
                 disabled={!p.weeks}
                 aria-pressed={isSchool}
-                onClick={() => select(true)}
+                onClick={() => {select(true);seek(item.lesson.out?.[0]??item.lesson.start)}}
               >
                 Học nghề
               </button>
               <button
                 type="button"
                 aria-pressed={!isSchool}
-                onClick={() => select(false)}
+                onClick={() => {select(false);seek(item.work.out?.[0]??item.work.start)}}
               >
                 Đi làm
               </button>
               <button
                 type="button"
                 aria-pressed={!back}
-                onClick={() => reverse(false)}
+                onClick={() => seek(leg.out?.[0]??leg.start)}
               >
                 Lượt đi
               </button>
               <button
                 type="button"
                 aria-pressed={back}
-                onClick={() => reverse(true)}
+                onClick={() => seek(leg.back?.[0]??leg.end)}
               >
                 Lượt về
               </button>
@@ -475,8 +493,9 @@ export function Transit({
             <ShiftWayLeafletMap
               leg={leg}
               isSchool={isSchool}
-              simMinute={simMinute}
+              simMinute={shownMinute}
               blockedCount={curBlocked}
+              available={!pending && !!p.bus && (!isSchool || !!p.seats)}
             />
           ) : (
           <figure className={s.map}>
@@ -695,29 +714,18 @@ export function Transit({
                     fontWeight="700"
                   >
                     {leg.reason === "Thiếu lịch"
-                      ? "⚠ Không có dữ liệu chuyến"
+                      ? "Không có dữ liệu chuyến"
                       : back
-                        ? `⚠ Thiếu xe về sau ${clock(leg.end)}`
-                        : `⚠ Không đến kịp ${clock(leg.start)}`}
+                        ? `Thiếu xe về sau ${clock(leg.end)}`
+                        : `Không đến kịp ${clock(leg.start)}`}
                   </text>
                 </g>
               )}
 
-              {/* Moving shuttle beacon along active corridor */}
-              {route && (
-                <circle
-                  key={route.join() + line + String(back)}
-                  r="6.5"
-                  fill="var(--signal)"
-                  stroke="var(--paper)"
-                  strokeWidth="2.5"
-                  className={s.bus}
-                  style={{
-                    offsetPath: 'path("' + line + '")',
-                    animationDirection: back ? "reverse" : "normal",
-                    offsetDistance: back ? "100%" : "0%",
-                  }}
-                />
+              {!pending && !!p.bus && (!isSchool || !!p.seats) && (
+                <circle data-traveller="" cx={pinX} cy={pinY} r="7"
+                  fill="#f88828" stroke="#0b2747" strokeWidth="2.5"
+                  className={simPlaying?s.bus:undefined} />
               )}
             </svg>
             <figcaption>
@@ -735,7 +743,7 @@ export function Transit({
           )}
 
           <small>
-            Sơ đồ giả lập, không theo tỷ lệ. Mốc địa danh thật, điểm đón và tuyến
+            Chấm cam chỉ vị trí trong mô phỏng. Sơ đồ không theo tỷ lệ. Điểm đón và tuyến
             giả định. Vùng tham chiếu Lộc An – Bình Sơn.
             <br />
             Thiếu hành trình hai chiều · Vùng gần {item.blocked[0]}/6 · Vùng xa{" "}
@@ -744,13 +752,13 @@ export function Transit({
         </div>
 
         <div className={s.side}>
-          <div className={s.statusBanner} data-ok={!leg.reason && p.bus > 0}>
+          <div className={s.statusBanner} data-ok={!pending && !leg.reason && p.bus > 0 && (!isSchool || !!p.seats)}>
             <small>
               {isSchool ? "Lớp học nghề" : "Ca làm việc"} · {clock(leg.start)} –{" "}
               {clock(leg.end)} · Kịch bản {item.key}
             </small>
-            <h3 className={leg.reason || !p.bus ? s.warn : s.good}>
-              {!leg.reason ? (p.bus ? "Có cả lượt đi và về" : "Có lịch nhưng hết ghế") : leg.reason}
+            <h3 className={pending || leg.reason || !p.bus || (isSchool && !p.seats) ? s.warn : s.good}>
+              {pending ? "Đang đối chiếu lịch…" : isSchool && !p.seats ? "Hết chỗ học" : !leg.reason ? (p.bus ? "Có cả lượt đi và về" : "Có lịch nhưng hết ghế") : leg.reason}
             </h3>
           </div>
 
@@ -758,8 +766,8 @@ export function Transit({
           <ShiftBar leg={leg} isSchool={isSchool} />
           <Timeline leg={leg} />
 
-          {!compact && patch && (
-            <div className={s.presets} role="group" aria-label="Tình huống thử nhanh cho giám khảo">
+          {patch && (
+            <div className={s.presets} role="group" aria-label="Tình huống thử nhanh">
               <small>Thử nhanh:</small>
               <button
                 type="button"
@@ -788,14 +796,9 @@ export function Transit({
             </div>
           )}
 
-          {compact && item.key === "A" ? (
-            <p className={s.note}>
-              Lịch gốc (Kịch bản A) · Chưa dời lớp hay xe. Chuyển sang bước 5 để
-              kéo thanh trượt thử dời giờ xe.
-            </p>
-          ) : (
-            <>
-              <div className={s.presets} role="group" aria-label="Dời nhanh giờ xe về cho giám khảo">
+
+          <>
+              <div className={s.presets} role="group" aria-label="Dời nhanh giờ xe về">
                 <small>Dời xe về nhanh:</small>
                 {[0, 5, 10, 15, 30].map((mins) => (
                   <button
@@ -811,9 +814,8 @@ export function Transit({
                   </button>
                 ))}
               </div>
-              <Sliders p={p} update={update} />
+              {!compact && <Sliders p={p} update={update} />}
             </>
-          )}
 
           {!compact && (
             <details className={s.advDetails}>
@@ -903,17 +905,17 @@ export function Transit({
             </strong>
             <div className={s.baStats}>
               <span>
-                Bị chặn 2 vùng: <b>{baseBlocked}/12</b>
+                Thiếu lượt xe: <b>{baseBlocked}/12</b>
               </span>
               <span>
-                CP-SAT hỗ trợ: <b>{baseline.methods[2].both}/12</b>
+                Có thể hỗ trợ: <b>{baseline.methods[2].both}/12</b>
               </span>
             </div>
           </div>
           <div className={s.baArrow} aria-hidden="true">
             →
           </div>
-          <div className={s.baCard} data-state={leg.reason ? "bad" : "ok"}>
+          <div className={s.baCard} data-state={leg.reason || !p.bus || (isSchool && !p.seats) ? "bad" : "ok"}>
             <span className={s.baTag}>
               SAU · Kịch bản {item.key} (Học {p.delay >= 0 ? "+" : ""}
               {p.delay}p · Xe {p.shuttle >= 0 ? "+" : ""}
@@ -922,11 +924,11 @@ export function Transit({
             <strong>
               {leg.reason
                 ? `Gián đoạn (${leg.reason.toLowerCase()})`
-                : "Khả thi hai chiều"}
+                : !p.bus ? "Hết ghế xe" : isSchool && !p.seats ? "Hết chỗ học" : "Khả thi hai chiều"}
             </strong>
             <div className={s.baStats}>
               <span>
-                Bị chặn 2 vùng:{" "}
+                Thiếu lượt xe:{" "}
                 <b>
                   {curBlocked}/12 (
                   {curBlocked - baseBlocked <= 0 ? "" : "+"}
@@ -934,7 +936,7 @@ export function Transit({
                 </b>
               </span>
               <span>
-                CP-SAT hỗ trợ:{" "}
+                Có thể hỗ trợ:{" "}
                 <b className={deltaSeats > 0 ? s.good : undefined}>
                   {item.methods[2].both}/12 ({deltaSeats >= 0 ? "+" : ""}
                   {deltaSeats})
@@ -954,6 +956,7 @@ export function Policy({
   choose,
   p,
   update,
+  pending = false,
   compact = false,
 }: Controls & {
   cases: Schedule[];
@@ -966,14 +969,28 @@ export function Policy({
     baseBoth = cases[0].methods[2].both;
   const reasons = Object.entries(opt.excluded).sort((a, b) => b[1] - a[1]);
   const maxReason = Math.max(1, ...reasons.map(([, n]) => n));
-  const methodLabels = ["Theo thứ tự", "Chi phí thấp", "CP-SAT"];
+  const methodLabels = ["Theo thứ tự", "Ưu tiên chi phí thấp", "Tối đa số suất"];
+  const labels = ["Giờ gốc", "Dời lớp", "Dời xe", "Phối hợp"];
+  // Compare the selected option with its nearest tie, preferring the
+  // joint schedule for C and the shuttle schedule for D.
+  const tie = [3,2,1,0].find(i => i !== current && cases[i].methods[2].both === opt.both);
+  const other = tie === undefined ? null : cases[tie];
+  const peer = other?.methods[2];
+  const changes = opt.support_groups?.flatMap(g => {
+    const shared = peer?.support_groups?.find(x => x.share === g.share);
+    return shared && shared.selected !== g.selected ? [`Nhóm cần ${g.share}% hỗ trợ chuyển từ ${shared.selected} xuống ${g.selected} suất.`.replace(" xuống ",shared.selected < g.selected ? " lên " : " xuống ")] : [];
+  }) ?? [];
+  const adjustment = (i:number) => [
+    p.weeks && (i === 1 || i === 3) && p.delay ? "học " + (p.delay > 0 ? "+" : "") + p.delay + " phút" : "",
+    (i === 2 || i === 3) && p.shuttle ? "xe " + (p.shuttle > 0 ? "+" : "") + p.shuttle + " phút" : ""
+  ].filter(Boolean).join(", ") || "Giữ nguyên";
 
   return (
-    <div className={s.side}>
+    <div className={s.side} aria-busy={pending}>
       <div className={s.chartBlock}>
         <div className="between">
-          <h3>Cùng quỹ {money(p.budget)}, phối hợp lịch giúp thêm bao nhiêu suất?</h3>
-          <small>Đơn vị: phương án hỗ trợ / 12 hồ sơ mô phỏng</small>
+          <h3>Với {money(p.budget)}, có thể hỗ trợ bao nhiêu suất?</h3>
+          <small>Cùng 12 hồ sơ mô phỏng · Chọn một lịch để so sánh</small>
         </div>
         <div className={s.bars}>
           {cases.map(({ methods, key }, i) => {
@@ -986,7 +1003,7 @@ export function Policy({
                 aria-pressed={current === i}
               >
                 <span>
-                  {key} · {["Giờ gốc", "Dời lớp", "Dời xe", "Phối hợp"][i]}
+                  {key} · {labels[i]}
                 </span>
                 <span className={s.track}>
                   <span
@@ -1009,53 +1026,45 @@ export function Policy({
         </div>
       </div>
 
-      <p>
-        CP-SAT · {item.key} so với A thay đổi{" "}
-        <b>{opt.both - baseBoth} phương án</b> trong quỹ {money(p.budget)}. Hai
-        vùng mô phỏng, 12 hồ sơ độc lập. Đây là số phương án có thể hỗ trợ, chưa
-        phải số người có việc. Khi số suất bằng nhau, CP-SAT ưu tiên tổng chi
-        thấp hơn. Người cần mức hỗ trợ cao có thể bị bỏ lại. Cần xét lại tiêu chí
-        công bằng trước khi áp dụng.
-      </p>
-
-      {!compact && (
+      {!compact && <Sliders group p={p} update={update} />}
+      {!pending && (
+        <div className={s.policyReadout} aria-live="polite">
+          <p><b>{item.key} · {opt.both}/{opt.total} suất</b> trong {opt.eligible} hồ sơ đủ điều kiện đầu vào và lịch. Chi {money(opt.spent ?? p.budget - opt.remaining)}, còn {money(opt.remaining)}.</p>
+          {peer && other && <p>
+            {other.key} và {item.key} cùng số suất. {peer.spent === opt.spent ? "Tổng chi bằng nhau." : <>{item.key} chi {peer.spent > opt.spent ? "ít" : "nhiều"} hơn {other.key} <b>{money(Math.abs(peer.spent - opt.spent))}</b>.</>}{" "}
+            {changes.join(" ")}
+          </p>}
+          <small>Chưa tính chi phí vận hành khi đổi giờ học hoặc giờ xe. Ưu tiên số suất rồi giảm chi có thể bất lợi cho người cần hỗ trợ cao. Suất mô phỏng không xác nhận có việc làm.</small>
+        </div>
+      )}
+      {!compact && !pending && (
         <>
-          <Sliders group p={p} update={update} />
-
-          {/* Visual Algorithm & Barrier Charts */}
+          <div className={s.table} tabIndex={0} role="region" aria-label="Các kịch bản hỗ trợ">
+            <table>
+              <caption>Chi phí và khả năng tiếp cận của 4 lịch</caption>
+              <thead><tr><th>Lịch</th><th>Điều chỉnh</th><th>Đủ điều kiện</th><th>Có thể hỗ trợ</th><th>Cần dùng</th><th>Còn lại</th></tr></thead>
+              <tbody>{cases.map(({key,methods}, i) => {
+                const m=methods[2];
+                return <tr key={key} data-selected={current===i}>
+                  <th scope="row">{key} · {labels[i]}</th><td>{adjustment(i)}</td><td>{m.eligible}</td><td>{m.both} / {m.total}</td>
+                  <td>{money(m.spent ?? p.budget - m.remaining)}</td><td>{money(m.remaining)}</td>
+                </tr>;
+              })}</tbody>
+            </table>
+          </div>
           <div className={s.policyCharts}>
-            <div className={s.chartCard}>
-              <h4>So sánh 3 thuật toán · Kịch bản {item.key}</h4>
-              <small>Số hồ sơ được phân bổ đủ đào tạo & xe (thang 0–12)</small>
-              <div className={s.miniBars}>
-                {item.methods.map((m, i) => (
-                  <div key={m.method} className={s.miniRow}>
-                    <div className="between">
-                      <span>{methodLabels[i]}</span>
-                      <strong>
-                        {m.both}/12 · còn {money(m.remaining)}
-                      </strong>
-                    </div>
-                    <span className={s.track}>
-                      <span
-                        style={{
-                          transform: `scaleX(${m.both / 12})`,
-                          background:
-                            i === 2
-                              ? "var(--chart-2)"
-                              : i === 1
-                                ? "var(--chart-1)"
-                                : "var(--chart-5)",
-                        }}
-                      />
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <div className={s.miniBars}>
+              <h4>Ai tiếp cận được theo lịch {item.key}?</h4>
+              {opt.support_groups?.length ? opt.support_groups.map(g => (
+                <div key={g.share} className={s.miniRow}>
+                  <div className="between"><b>Cần hỗ trợ {g.share}%</b><span>{g.selected}/{g.total} suất · {g.eligible} đủ điều kiện</span></div>
+                  <span className={s.track}><span style={{transform: "scaleX(" + g.selected/g.total + ")"}} /></span>
+                </div>
+              )) : <p>Không có chi phí đào tạo cần tài trợ. Chỉ xét lịch và sức chứa.</p>}
+              {opt.zones?.map(g => <small key={g.zone}>Vùng {g.zone ? "xa" : "gần"} · {g.selected}/{g.total} được bố trí, còn {g.total - g.selected} hồ sơ.</small>)}
             </div>
-
             <div className={s.chartCard}>
-              <h4>Nguyên nhân chưa tiếp cận được (CP-SAT · {item.key})</h4>
+              <h4>Nguyên nhân chưa tiếp cận được · {item.key}</h4>
               <small>Phân rã {12 - opt.both} hồ sơ chưa được bố trí trong nhóm 12 người</small>
               {reasons.length === 0 ? (
                 <p className={s.good} style={{ fontWeight: 600 }}>
@@ -1086,7 +1095,16 @@ export function Policy({
             </div>
           </div>
 
-          <div className={s.table}>
+          <details className={s.advDetails}>
+            <summary>So sánh 3 thuật toán và cách tính</summary>
+            <p>CP-SAT tìm cách xếp nhiều suất nhất trong quỹ, số ghế, chỗ học và trần theo vùng. Nếu cùng số suất, mô hình ưu tiên tổng chi thấp. Trạng thái OPTIMAL chỉ có ý nghĩa trong các ràng buộc này. FEASIBLE là phương án chưa chứng minh tối ưu.</p>
+            <div className={s.miniBars}>
+              {item.methods.map((m,i) => <div className={s.miniRow} key={m.method}>
+                <div className="between"><span>{methodLabels[i]}</span><strong>{m.both}/{m.total} · còn {money(m.remaining)}</strong></div>
+                <span className={s.track}><span style={{transform:"scaleX("+m.both/m.total+")"}} /></span>
+              </div>)}
+            </div>
+          <div className={s.table} tabIndex={0} role="region" aria-label="Kết quả ba phương pháp">
             <table>
               <caption>Đối chiếu phương pháp · phương án {item.key}</caption>
               <thead>
@@ -1127,7 +1145,7 @@ export function Policy({
               ? "Chỉ cấp suất nếu đạt đầu vào, giờ và ghế nên số đào tạo bằng số đủ cả."
               : "Không học. Chỉ điều phối ghế đi làm, số đào tạo và hỗ trợ học bằng 0."} Trần mỗi vùng hạn chế
             tập trung vào một nơi, có thể bỏ trống chỗ. Hỗ trợ 25–100% học phí
-            và vé học. Chi phí dời giờ giả định bằng 0. Thời gian đo riêng từng
+            và vé học. Chưa tính chi phí dời giờ. Thời gian đo riêng từng
             thuật toán.
           </small>
           {item.methods.map((m, i) => (
@@ -1138,6 +1156,7 @@ export function Policy({
                 .join(" · ") || "Đủ cả nhóm"}
             </p>
           ))}
+          </details>
         </>
       )}
     </div>

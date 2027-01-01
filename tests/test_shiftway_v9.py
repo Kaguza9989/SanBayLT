@@ -167,7 +167,7 @@ def test_19_infeasible_zero_candidates_and_exhaustive_cpsat_proof():
     cp = cases[0]["methods"][2]
     assert cp["eligible"] == 0 and cp["both"] == 0 and cp["remaining"] == 16_000_000
 
-    # Small cohort (n=8) where CP-SAT MUST strictly beat Greedy (counterexample with shared bus/zone conflicts)
+    # Six candidates with crossing bus requests and a single seat per run.
     rows = [
         Candidate(1, 0, 100, ("B1", "B2"), "", True),
         Candidate(2, 0, 120, ("B1",), "", True),

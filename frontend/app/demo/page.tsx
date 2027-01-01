@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { terminal } from "@/components/airport";
 import { Logo } from "@/components/shell";
 import { Career } from "@/components/career";
@@ -10,20 +10,19 @@ import { useApp } from "@/lib/client";
 import {
   Maximize,
   Minimize,
-  Pause,
+  Accessibility,
   Play,
   RotateCcw,
   ArrowRight,
   PlaneTakeoff,
   Monitor,
-  Sparkles,
 } from "lucide-react";
 import { SkipMotion } from "@/lib/motion";
 import { motion, MotionConfig } from "framer-motion";
 import s from "./demo.module.css";
 
 const Sample = dynamic(
-  () => import("@/components/transition").then((m) => m.Sample),
+  () => import("@/components/sample").then((m) => m.Sample),
   { loading: () => <Loading /> },
 );
 const Simulation = dynamic(
@@ -37,19 +36,29 @@ const Shield = dynamic(
 
 export default function Demo() {
   const [story, run] = useState(false);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const restoreLauncher = useRef(false);
   const { t, notice, loading } = useApp(),
     [skip, setSkip] = useState(false),
     [full, setFull] = useState(false),
+    [fullProjector, setFullProjector] = useState(true),
     [highContrast, setHighContrast] = useState(false),
     [i, choose] = useState(0),
     [stage, setStage] = useState(0),
     [example, setExample] = useState(0),
     [version, reset] = useState(0);
 
-  const projector = full || highContrast;
+  const projector = full ? fullProjector : highContrast;
+  const toggleProjector = useCallback(() => {
+    if (full) setFullProjector((v) => !v);
+    else setHighContrast((v) => !v);
+  }, [full]);
 
   useEffect(() => {
-    const update = () => setFull(Boolean(document.fullscreenElement));
+    const update = () => {
+      setFull(Boolean(document.fullscreenElement));
+      setFullProjector(true);
+    };
     document.addEventListener("fullscreenchange", update);
     return () => document.removeEventListener("fullscreenchange", update);
   }, []);
@@ -71,14 +80,24 @@ export default function Demo() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
-        e.target instanceof HTMLElement &&
-        e.target.closest("input,select,textarea,a,button,summary")
+        e.target instanceof Element &&
+        e.target.closest(
+          'input,select,textarea,a,summary,[contenteditable="true"],[role="slider"],[role="dialog"],.leaflet-container',
+        )
       )
         return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (
+        e.defaultPrevented ||
+        e.repeat ||
+        e.isComposing ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey
+      )
+        return;
       if (e.key.toLowerCase() === "p") {
         e.preventDefault();
-        setHighContrast((v) => !v);
+        toggleProjector();
       } else if (e.key.toLowerCase() === "f") {
         e.preventDefault();
         void fullscreen();
@@ -86,7 +105,20 @@ export default function Demo() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [fullscreen]);
+  }, [fullscreen, toggleProjector]);
+
+  useEffect(() => {
+    if (!story && restoreLauncher.current) {
+      restoreLauncher.current = false;
+      launcher.current?.focus({ preventScroll: true });
+    }
+  }, [story]);
+
+  function exitStory() {
+    restoreLauncher.current = true;
+    run(false);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
   function go(next: number) {
     if (next !== i) {
@@ -156,22 +188,20 @@ export default function Demo() {
                   "Long Thành  /  90-second demo",
                 )}
               </span>
-              <div className="row">
+              <div className={"row " + s.tools}>
                 <Button
                   variant="outline"
                   size="sm"
                   aria-label={t("Chế độ máy chiếu", "Projector mode")}
                   aria-pressed={projector}
                   title={t(
-                    "Chế độ máy chiếu: chữ lớn, tương phản cao (Phím P)",
-                    "Projector mode: large high-contrast display (Key P)",
+                    "Máy chiếu với chữ lớn, tương phản cao (P)",
+                    "Large, high-contrast projector display (P)",
                   )}
-                  onClick={() => setHighContrast((v) => !v)}
+                  onClick={toggleProjector}
                 >
                   <Monitor size={16} />
-                  <span className={s.projectorLabel}>
-                    {t("Máy chiếu", "Projector")}
-                  </span>
+                  <span>{t("Máy chiếu", "Projector")}</span>
                 </Button>
                 <Button
                   variant="ghost"
@@ -185,11 +215,13 @@ export default function Demo() {
                   aria-pressed={skip}
                   onClick={() => setSkip(!skip)}
                 >
-                  {skip ? <Play /> : <Pause />}
+                  <Accessibility aria-hidden="true" />
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
+                  title={t("Đặt lại demo", "Reset demo")}
+                  aria-label={t("Đặt lại demo", "Reset demo")}
                   onClick={() => {
                     run(false);
                     go(0);
@@ -200,7 +232,7 @@ export default function Demo() {
                   }}
                 >
                   <RotateCcw />
-                  {t("Đặt lại demo", "Reset demo")}
+                  <span>{t("Đặt lại demo", "Reset demo")}</span>
                 </Button>
                 <Button
                   variant="ghost"
@@ -219,26 +251,26 @@ export default function Demo() {
           </div>
           <div className={"wrap work " + s.showcase}>
             {story ? (
-              <Sample story key={version} exit={() => run(false)} />
+              <Sample story key={version} exit={exitStory} />
             ) : (
               <>
                 <div className={s.storyLauncher}>
                   <div className={s.launcherCopy}>
-                    <span className={s.launcherKicker}>
-                      <Sparkles size={14} aria-hidden="true" />
+                    <strong className={s.launcherKicker}>
                       {t(
-                        "Kịch bản hội đồng 90 giây · Tự động & tương tác trực tiếp",
-                        "90-second judge showcase · Auto-play & live interactive",
+                        "Từ việc đồng áng đến một ca ở kho hàng",
+                        "From farm work to a warehouse shift",
                       )}
-                    </span>
+                    </strong>
                     <small>
                       {t(
-                        "6 nhịp liên hoàn: Hồ sơ → Kỹ năng → Thu nhập → Ca làm → Đổi giờ xe ShiftWay → Policy Lab. Giám khảo có thể kéo slider trực tiếp mà không mất dữ liệu.",
-                        "6 continuous beats: Profile → Skills → Cash flow → Shift → ShiftWay → Policy Lab. Adjust sliders live without losing state.",
+                        "Thử đổi giờ xe và tính chi phí học. Chỉ nhập ví dụ giả định, tránh thông tin cá nhân.",
+                        "Try a later shuttle and compare training costs. Use examples only and avoid personal details.",
                       )}
                     </small>
                   </div>
                   <Button
+                    ref={launcher}
                     disabled={loading}
                     onClick={() => {
                       run(true);
@@ -246,7 +278,7 @@ export default function Demo() {
                     }}
                   >
                     <Play />
-                    Phát hành trình 90 giây
+                    {t("Phát hành trình 90 giây", "Play the 90-second journey")}
                   </Button>
                 </div>
                 <nav
@@ -265,7 +297,6 @@ export default function Demo() {
                     >
                       <b>{"ABCD"[k]}</b>
                       {name}
-                      <small aria-hidden="true">{[35, 25, 15, 15][k]} s</small>
                       {k === i && (
                         <motion.span
                           aria-hidden="true"
@@ -323,7 +354,7 @@ export default function Demo() {
                 {i < 2 && (
                   <ol
                     className={s.steps}
-                    aria-label={t("Lộ trình 90 giây", "90-second walkthrough")}
+                    aria-label={t("Các bước tự trải nghiệm", "Try it yourself")}
                   >
                     {[
                       t("Kinh nghiệm", "Experience"),
@@ -365,8 +396,8 @@ export default function Demo() {
                 <div className="between mt-6 no-print">
                   <small className={s.demoFootNote}>
                     {t(
-                      "Không ghi dữ liệu vào hồ sơ. Phím P: Chế độ máy chiếu · Phím F: Toàn màn hình.",
-                      "Profile data is untouched. Key P: Projector mode · Key F: Fullscreen.",
+                      "Không lưu vào hồ sơ. Nhấn P để bật máy chiếu, F để xem toàn màn hình.",
+                      "No profile changes. Press P for projector mode and F for fullscreen.",
                     )}
                   </small>
                   <Button

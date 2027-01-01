@@ -1,4 +1,4 @@
-const VERSION = "terrawing-v6";
+const VERSION = "terrawing-local";
 self.addEventListener("install", (event) =>
   event.waitUntil(
     caches
@@ -31,10 +31,10 @@ self.addEventListener("fetch", (event) => {
   )
     return;
   if (r.mode === "navigate")
-    event.respondWith(fetch(r).catch(() => caches.match("/offline.html")));
+    event.respondWith(fetch(r).catch(async () => (await caches.open(VERSION)).match("/offline.html")));
   else if (u.pathname === "/192.png" || u.pathname.startsWith("/_next/static/"))
     event.respondWith(
-      caches.match(r).then(
+      caches.open(VERSION).then((cache) => cache.match(r)).then(
         (v) =>
           v ||
           fetch(r).then((response) => {

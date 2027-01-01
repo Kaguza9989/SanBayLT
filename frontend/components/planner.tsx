@@ -1,8 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
+import * as Dialog from "@radix-ui/react-dialog";
 import { QrCode, X } from "lucide-react";
 import { Button } from "./ui/button";
+import { SurveyInvitation } from "./survey";
 import {
   money,
   type Recommendation,
@@ -24,7 +26,7 @@ import s from "./transition.module.css";
 const fields: Record<keyof Cash, string> = {
   current: "Thu nhập hiện tại / tháng",
   expected: "Thu nhập mới / tháng",
-  lost: "Giảm thu nhập / tháng học",
+  lost: "Giảm thu nhập / tháng học hoặc chờ việc",
   grant: "Hỗ trợ một lần",
   other: "Phí khác một lần",
   certCost: "Chi phí chứng chỉ",
@@ -63,6 +65,7 @@ export function QrSvg({
         borderRadius: 8,
         border: "1px solid var(--line)",
         display: "block",
+        maxWidth:"100%",height:"auto",aspectRatio:"1",
         shapeRendering: "crispEdges",
       }}
     >
@@ -159,7 +162,7 @@ function PaybackChart({ p, c }: { p: Params; c: Cash }) {
           </div>
         </div>
         <small>
-          Đường xám đứt nét là tiếp tục công việc hiện tại; các đường màu là tổng tích lũy ròng sau khi trừ toàn bộ chi phí chuyển nghề (đơn vị: triệu đồng).
+          Tháng 0 là lúc học xong. Đường xám là thu nhập nếu giữ nghề cũ. Đường màu trừ chi phí học, khoản giảm thu nhập khi chờ việc và vé đi làm. Đơn vị triệu đồng.
         </small>
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -401,7 +404,7 @@ export function Planner({
                 min={0}
                 max={limit}
                 disabled={k === "tuition" && !p.weeks}
-                value={p[k]}
+                value={k === "tuition" ? base.tuition : p[k]}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) =>
                   change(
@@ -418,7 +421,7 @@ export function Planner({
         Đơn vị đồng. Mức mới, học phí và số tuần lấy từ phương án đã chọn, có
         thể sửa. Quỹ gợi ý từ ngân sách hồ sơ. Phí khác chỉ gồm khoản chưa kê.
         Tiền cá nhân giữ trong trình duyệt. Xóa thu nhập mới khi chưa rõ.
-        Khi chọn 0 tuần, học phí và vé học bằng 0. Nhập lại học phí khi thêm tuần.
+        Khi chọn 0 tuần, học phí và vé học bằng 0. Khi thêm tuần, mức học phí vừa nhập được dùng lại.
         Hỗ trợ tính tối đa bằng tổng chi phí. Mức giảm thu nhập tối đa bằng thu nhập cũ.
       </small>
       <div className={s.summary}>
@@ -473,20 +476,20 @@ export function Planner({
       <details>
         <summary>Công thức và giả định</summary>
         <p>
-          Học 3 buổi/tuần, đi làm 22 ca/tháng. Chi phí = học phí + phí khác + vé
+          Học 3 buổi/tuần, đi làm 22 ca/tháng. Chi phí = học phí + chứng chỉ ({money(base.certCost)}) + phí khác + vé
           học hai chiều ({money(base.training)}) + thu nhập giảm (
           {money(base.loss)}, tối đa bằng thu nhập hiện tại trong {p.weeks} ×
-          12/52 tháng). Trừ hỗ trợ một lần, tối thiểu 0.
+          12/52 tháng) + thu nhập giảm trong {base.waitMonths} tháng chờ việc ({money(base.waitLoss)}). Trừ hỗ trợ một lần, tối thiểu 0.
         </p>
         <p>
           Chênh lệch = thu nhập mới × hệ số − thu nhập hiện tại − 44 vé (
           {money(base.travel)} mỗi tháng). Hoàn vốn là chi phí sau hỗ trợ chia
-          chênh lệch dương, làm tròn lên. Nếu chênh lệch không dương thì không có tháng tăng thu nhập để bù chi phí. Mức hiện tại giả định đã trừ chi phí đi làm cũ.
+          chênh lệch dương, làm tròn lên rồi cộng số tháng chờ việc. Nếu chênh lệch không dương thì không có tháng tăng thu nhập để bù chi phí. Mức hiện tại giả định đã trừ chi phí đi làm cũ.
         </p>
         <p>
           Giả định nhận hỗ trợ trước, trả trước học phí, phí khác và vé học.
           Kiểm tra thiếu quỹ ngay sau trả và cuối kỳ với dòng tiền đều. Sinh
-          hoạt chỉ dùng để xét khả năng duy trì. Chưa xét lãi vay, chờ việc hoặc
+          hoạt chỉ dùng để xét khả năng duy trì. Chưa xét lãi vay hoặc
           thuế.
         </p>
       </details>
@@ -504,6 +507,7 @@ export function barriers(
   return (
     [
       !job.education_met && "Chưa đạt học vấn",
+      job.missing.length > 0 && "Cần bổ sung " + job.missing.join(", "),
       !job.plan.feasible && "Lộ trình chưa đủ",
       job.schedule_conflicts.length > 0 && "Xung đột lịch khóa học gốc",
       job.missing_certificates.length > 0 && "Cần xác nhận chứng chỉ",
@@ -522,6 +526,7 @@ export function barriers(
 }
 
 export function Passport({
+  hypothetical = false,
   job,
   result,
   profile,
@@ -529,6 +534,7 @@ export function Passport({
   p,
   c,
 }: {
+  hypothetical?: boolean;
   job: Recommendation;
   result: Result;
   profile: Profile;
@@ -537,15 +543,15 @@ export function Passport({
   c: Cash;
 }) {
   const [printing, print] = useState(false);
-  const [zoomQr, setZoomQr] = useState(false);
   const r = income(p, c, 100);
   // Safe, versioned sample URL — NEVER puts personal name, phone, address, or income in URL.
-  const qrUrl = `https://aerolink-dntu.vercel.app/demo?ref=${encodeURIComponent(job.id)}-${encodeURIComponent(item.key)}`;
+  const ref = /^J\d{2}$/.test(job.id) && /^[A-D]$/.test(item.key) ? "?ref=" + job.id + "-" + item.key : "";
+  const qrUrl = "https://aerolink-dntu.vercel.app/demo" + ref;
   const roadmap306090 = [
     {
       phase: "Ngày 1–30",
       title: "Xác minh & đăng ký khóa đầu tiên",
-      detail: `Xác nhận học phí thực tế (${money(p.tuition)}), điều kiện đầu vào (${job.education || "kiểm tra nơi tuyển"}) và chuyến xe hai chiều tại điểm đón.`,
+      detail: `Xác nhận học phí thực tế (${money(r.tuition)}), điều kiện đầu vào (${job.education || "kiểm tra nơi tuyển"}) và chuyến xe hai chiều tại điểm đón.`,
     },
     {
       phase: "Ngày 31–60",
@@ -578,6 +584,7 @@ export function Passport({
       <div className="between" style={{ gap: 16, alignItems: "flex-start", flexWrap: "wrap" }}>
         <div className="stack" style={{ flex: 1, minWidth: 240, gap: 8 }}>
           <h3>TerraWing Passport · Hồ sơ chuyển nghề cá nhân</h3>
+          {hypothetical && <p className="alert">Đang xem giả định đã bổ sung kỹ năng. Đây chưa phải kỹ năng được xác nhận.</p>}
           <p>
             <strong>{job.title}</strong> · {profile.area || "Chưa chọn khu vực"} · Kịch bản{" "}
             <b>{item.key}</b> · {job.score}/100 điểm phù hợp (không phải xác suất tuyển)
@@ -599,9 +606,27 @@ export function Passport({
             >
               In / Lưu TerraWing Passport
             </Button>
-            <Button type="button" variant="outline" onClick={() => setZoomQr(true)}>
-              <QrCode size={16} /> Phóng to QR trình chiếu
-            </Button>
+            <Dialog.Root>
+              <Dialog.Trigger asChild>
+                <Button type="button" variant="outline"><QrCode size={16} /> Phóng to QR trình chiếu</Button>
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="overlay" />
+                <Dialog.Content className="modal panel stack">
+                  <div className="between">
+                    <Dialog.Title>Phóng to mã QR TerraWing</Dialog.Title>
+                    <Dialog.Close asChild>
+                      <Button size="icon" variant="ghost" aria-label="Đóng mã QR"><X size={18} /></Button>
+                    </Dialog.Close>
+                  </div>
+                  <div style={{display:"grid",justifyItems:"center",gap:14,overflowWrap:"anywhere"}}>
+                    <QrSvg value={qrUrl} size={260}/>
+                    <a className="link" target="_blank" rel="noopener noreferrer" href={qrUrl}>{qrUrl}</a>
+                  </div>
+                  <Dialog.Description>Liên kết mở bản mẫu công khai. Mã QR không chứa thông tin cá nhân và không lưu các con số bạn vừa nhập.</Dialog.Description>
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
           </div>
         </div>
         <div
@@ -626,44 +651,7 @@ export function Passport({
         ))}
       </div>
 
-      {zoomQr &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Phóng to mã QR TerraWing Passport"
-            style={{
-              position: "fixed",
-              inset: 0,
-              zIndex: 1000,
-              background: "rgba(8, 22, 42, 0.78)",
-              display: "grid",
-              placeItems: "center",
-              padding: 20,
-            }}
-            onClick={() => setZoomQr(false)}
-          >
-            <div
-              className="panel stack"
-              style={{ maxWidth: 420, width: "100%", alignItems: "center", textAlign: "center", padding: 24 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="between" style={{ width: "100%" }}>
-                <strong>Mã QR trình chiếu · TerraWing</strong>
-                <Button size="icon" variant="ghost" aria-label="Đóng mã QR" onClick={() => setZoomQr(false)}>
-                  <X size={18} />
-                </Button>
-              </div>
-              <QrSvg value={qrUrl} size={260} />
-              <code style={{ fontSize: "0.82rem", wordBreak: "break-all" }}>{qrUrl}</code>
-              <small>
-                Liên kết bản mẫu công khai V6 (không chứa tên, SĐT, địa chỉ hay thu nhập cá nhân). Bản demo vẫn vận hành đầy đủ nếu không quét QR.
-              </small>
-            </div>
-          </div>,
-          document.body,
-        )}
-
+      <SurveyInvitation />
       {printing &&
         createPortal(
           <article className={s.passport}>
@@ -671,6 +659,7 @@ export function Passport({
               TerraWing Đồng Nai　/　DNTU SKYROOTS　·　MÔ PHỎNG
             </div>
             <h1>Hồ sơ chuyển nghề cá nhân</h1>
+            {hypothetical && <b>Giả định đã bổ sung kỹ năng. Chưa xác nhận đã hoàn thành khóa học.</b>}
             <p>
               {job.title} · {job.area} · {result.model} · {job.score}/100 điểm
               phù hợp, không phải xác suất tuyển.
@@ -690,7 +679,7 @@ export function Passport({
                 .join(" → ") || "Chưa có khóa đề xuất"}
             </p>
             <p>
-              Giả định {p.weeks} tuần · học phí {money(p.tuition)} · chứng chỉ {money(r.certCost)} · vé học{" "}
+              Giả định {p.weeks} tuần · học phí {money(r.tuition)} · chứng chỉ {money(r.certCost)} · vé học{" "}
               {money(r.training)} · giảm thu nhập {money(r.loss)} · chờ việc {r.waitMonths} tháng ({money(r.waitLoss)}) · khác{" "}
               {money(c.other)}. Tổng {money(r.gross)}. Hỗ trợ tính vào chi phí {money(r.grant)}.
               Còn {money(r.cost)}.
@@ -700,7 +689,7 @@ export function Passport({
               {money(r.travel)} vé/tháng. Chênh {r.monthly === null ? "chưa rõ" : money(r.monthly)}/tháng.{" "}
               {r.monthly === null ? "Chưa thể tính hoàn vốn" : r.payback === null
                 ? "Không hoàn vốn"
-                : "Hoàn vốn dự tính sau " + r.payback + " tháng đi làm"}
+                : "Hoàn vốn dự tính sau " + r.payback + " tháng sau học, gồm thời gian chờ"}
               .
             </p>
             <h2>
@@ -720,7 +709,7 @@ export function Passport({
               <div className={s.note} style={{ margin: 0 }}>
                 Nguồn · Hồ sơ tự khai và danh mục TerraWing {job.id}. Giả định{" "}
                 {money(p.fare)}/lượt, 3 buổi/tuần, 22 ca/tháng, lịch chung minh
-                họa. Xem /sources. Bản tham khảo, không có giá trị chứng nhận,
+                họa. Xem Trung tâm minh chứng. Bản tham khảo, không có giá trị chứng nhận,
                 giới thiệu hay cam kết tuyển dụng.
               </div>
             </div>

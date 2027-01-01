@@ -1,272 +1,107 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useState } from "react";
-import {
-  ArrowRight,
-  Bus,
-  Compass,
-  FileSearch,
-  Layers,
-  Route,
-  Sparkles,
-} from "lucide-react";
-import { useApp } from "@/lib/client";
-import { Button } from "./ui/button";
+import { ArrowRight, BusFront, Wallet, Sprout, UsersRound } from "lucide-react";
+import { api, useApp } from "@/lib/client";
+import { money, type Result } from "@/lib/types";
+import { example, params, type Schedule } from "@/lib/shiftway";
 import s from "./story.module.css";
 
-export function StoryArc() {
-  const { t } = useApp();
-  const [active, setActive] = useState(0);
-
-  const steps = [
-    {
-      id: "story-01",
-      num: "01",
-      short: t("Kinh nghiệm", "Experience"),
-      title: t("Bắt đầu từ việc bạn từng làm", "Start from everyday work"),
-      desc: t(
-        "Kể ngắn 15 giây bằng giọng nói hoặc gõ chữ (làm vườn, phụ kho, chở hàng) — chưa cần CV.",
-        "Speak for 15 seconds or type your daily tasks — no formal CV required.",
-      ),
-      href: "/career",
-      cta: t("Kể kinh nghiệm", "Describe work"),
-    },
-    {
-      id: "story-02",
-      num: "02",
-      short: t("Kỹ năng", "Skills"),
-      title: t("AI gợi ý kỹ năng chuyển đổi", "AI suggests transferable skills"),
-      desc: t(
-        "Bạn trực tiếp xác nhận hoặc từ chối từng kỹ năng. Không tự suy đoán bằng lái hay chứng chỉ.",
-        "You confirm or reject every suggestion. Licences are never assumed.",
-      ),
-      href: "/career",
-      cta: t("Xác nhận kỹ năng", "Confirm skills"),
-    },
-    {
-      id: "story-03",
-      num: "03",
-      short: t("Nghề phù hợp", "Role fit"),
-      title: t("So sánh nghề & rào cản thật", "Compare roles & real barriers"),
-      desc: t(
-        "Minh bạch 9 trọng số / 100 điểm và tách riêng điều kiện tuyển dụng bắt buộc (Opportunity Gap).",
-        "Transparent 9-criterion score separated from mandatory hiring checks.",
-      ),
-      href: "/career",
-      cta: t("Chọn nghề", "Explore roles"),
-    },
-    {
-      id: "story-04",
-      num: "04",
-      short: t("Khóa học", "Training"),
-      title: t("Lộ trình học ngắn & rõ phí", "Clear modular training path"),
-      desc: t(
-        "So sánh 3 hướng học (Ít học phí nhất · Nhanh nhất · Tận dụng kỹ năng) từ 31 khóa mô phỏng.",
-        "Compare lowest-cost, fastest, and skill-reuse paths across 31 sample courses.",
-      ),
-      href: "/courses",
-      cta: t("Xem khóa học", "Browse courses"),
-    },
-    {
-      id: "story-05",
-      num: "05",
-      short: t("Ca & xe về", "Shifts & bus"),
-      title: t("Kiểm tra hai chiều với ShiftWay 24h", "Two-way ShiftWay 24h check"),
-      desc: t(
-        "Tan ca 22:00 nhưng xe cuối rời bến 21:55? Kéo giờ xe (+10/+30p) để kiểm tra ngay đường về.",
-        "Shift ends at 22:00 after a 21:55 last bus? Adjust schedules live.",
-      ),
-      href: "/shiftway",
-      cta: t("Mở ShiftWay", "Open ShiftWay"),
-    },
-    {
-      id: "story-06",
-      num: "06",
-      short: t("Thu nhập", "Income"),
-      title: t("Tính đủ chi phí & mốc hoàn vốn", "Full cash-flow & payback"),
-      desc: t(
-        "Tính học phí, chứng chỉ, vé xe, giảm thu nhập và so sánh 2 kịch bản tiếp tục vs chuyển nghề.",
-        "Models tuition, fares, lost pay, and stay-vs-switch cumulative cash flow.",
-      ),
-      href: "/shiftway",
-      cta: t("Tính thu nhập", "Plan income"),
-    },
-    {
-      id: "story-07",
-      num: "07",
-      short: t("Hành động", "Action"),
-      title: t("Xuất Passport A4 & mã QR", "Export A4 Passport & QR"),
-      desc: t(
-        "Kế hoạch 30–60–90 ngày có mã QR mẫu an toàn để mang đi xác minh với trường và nhà tuyển dụng.",
-        "30–60–90 day checklist with non-PII QR to verify with schools and employers.",
-      ),
-      href: "/demo",
-      cta: t("Xem demo 90s", "Watch 90s demo"),
-    },
-  ] as const;
-
-  const current = steps[active];
-
-  return (
-    <section
-      id="story"
-      className={s.storyShell}
-      aria-labelledby="story-arc-heading"
-    >
-      <div className="wrap stack" style={{ gap: 28 }}>
-        {/* Compact 7-step continuous journey strip */}
-        <div className={s.header} style={{ marginBottom: 0 }}>
-          <span className={s.kicker}>
-            <Route size={15} aria-hidden="true" />
-            {t(
-              "Cánh đồng → Chuyển đổi → Đường băng → Cánh bay",
-              "Fields → Transition → Runway → Flight",
-            )}
-          </span>
-          <h2 id="story-arc-heading">
-            {t(
-              "Một hành trình 7 bước nối liền — không phải bảng tin tìm việc rời rạc",
-              "One connected 7-step transition — not a disconnected job board",
-            )}
-          </h2>
-        </div>
-
-        <div
-          className={s.chapterNav}
-          role="tablist"
-          aria-label={t("Hành trình chuyển nghề 7 bước", "7-step career journey")}
-        >
-          {steps.map((st, idx) => (
-            <button
-              key={st.id}
-              id={st.id}
-              type="button"
-              role="tab"
-              aria-selected={active === idx}
-              onClick={() => setActive(idx)}
-              style={{
-                borderColor: active === idx ? "var(--blue)" : undefined,
-                background:
-                  active === idx
-                    ? "color-mix(in srgb, var(--blue) 10%, var(--paper))"
-                    : undefined,
-                color: active === idx ? "var(--blue)" : undefined,
-              }}
-            >
-              <b>{st.num}</b>
-              {st.short}
-            </button>
-          ))}
-        </div>
-
-        <div className="panel between" style={{ gap: 18, padding: "20px 24px" }}>
-          <div className="stack" style={{ gap: 6, maxWidth: "68ch" }}>
-            <small style={{ color: "var(--blue)", fontWeight: 700 }}>
-              {t(`Bước ${current.num} / 07 · ${current.short}`, `Step ${current.num} / 07 · ${current.short}`)}
-            </small>
-            <h3 style={{ margin: 0 }}>{current.title}</h3>
-            <p style={{ margin: 0 }}>{current.desc}</p>
-          </div>
-          <Button asChild>
-            <Link prefetch={false} href={current.href}>
-              <Sparkles size={16} />
-              {current.cta}
-              <ArrowRight size={16} />
-            </Link>
-          </Button>
-        </div>
-
-        {/* Research Hypothesis Spotlight (Prompt 8+9 Section 07) */}
-        <article
-          className={s.chapter}
-          data-wide="true"
-          data-tone="signal"
-          aria-labelledby="hypothesis-heading"
-        >
-          <div className={s.chapterBody}>
-            <div className={s.chapterMeta}>
-              <span className={s.stepNum}>RQ</span>
-              <span className={s.chapterStage}>
-                {t("Giả thuyết nghiên cứu trung tâm", "Core research hypothesis")}
-              </span>
-            </div>
-            <h3 id="hypothesis-heading">
-              {t(
-                "Nếu chuyến xe về muộn hơn, có thêm bao nhiêu phương án chuyển nghề khả thi với cùng ngân sách?",
-                "If return shuttles run later, how many more feasible transitions fit the same budget?",
-              )}
-            </h3>
-            <p>
-              {t(
-                "Trong thực nghiệm mô phỏng V5 trên 30 lần chạy × 500 hồ sơ (quỹ 200 triệu ₫), dời giờ học và xe về thêm 30 phút tăng số phương án hỗ trợ từ 108,67 lên 150 suất (+41,33 suất, CP-SAT hòa ưu tiên gói rẻ). Đây là kết quả mô phỏng, không phải số người đã có việc làm thật.",
-                "In V5 30-seed × 500-profile simulations (200M VND), shifting class and return buses +30 min raised feasible allocations from 108.67 to 150 (+41.33, simulated — not confirmed hires).",
-              )}
-            </p>
-            <div className={s.pillRow} style={{ marginTop: 8 }}>
-              <span className={s.statChip}>
-                <strong>4.800 LĐ · &gt;121 tỷ ₫</strong>
-                {t("bối cảnh đề án Đồng Nai đến 2030", "2030 Đồng Nai policy context")}
-              </span>
-              <span className={s.statChip}>
-                <strong>16 tuyến buýt</strong>
-                {t("danh mục kết nối sân bay (Sở XD)", "planned airport bus routes")}
-              </span>
-            </div>
-            <div className={s.chapterFoot} style={{ gap: 12, flexWrap: "wrap" }}>
-              <Button asChild>
-                <Link prefetch={false} href="/shiftway">
-                  <Bus size={16} />
-                  {t("Thử ShiftWay & Policy Lab", "Try ShiftWay & Policy Lab")}
-                  <ArrowRight size={16} />
-                </Link>
-              </Button>
-              <Link prefetch={false} href="/sources#proof" className="link">
-                <FileSearch size={16} />
-                {t("Xem Trung tâm minh chứng", "Open Evidence Center")}
-                <ArrowRight size={15} />
-              </Link>
-              <Link prefetch={false} href="/demo" className="link">
-                <Compass size={16} />
-                {t("Mở trình diễn 90 giây", "Open 90s demo")}
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-
-          <div className={s.diagram}>
-            <div className={s.shiftCompare}>
-              <div className={s.shiftCard} data-state="blocked">
-                <small>{t("Trước · Lịch gốc (A)", "Before · Baseline (A)")}</small>
-                <b>{t("Ca 14:00–22:00 · Lỡ xe 21:55", "14:00–22:00 · Missed 21:55 bus")}</b>
-                <span>
-                  {t(
-                    "Ví dụ 12 hồ sơ (16 triệu ₫): 3/12 suất · Bộ 500 hồ sơ: 108,67 suất.",
-                    "12-profile example: 3/12 · 500-profile benchmark: 108.67.",
-                  )}
-                </span>
-              </div>
-              <div className={s.shiftCard} data-state="ok">
-                <small>{t("Sau · Phối hợp lịch (D +30p)", "After · Coordinated (D +30m)")}</small>
-                <b>{t("Đón xe 22:25 · Về nhà 23:08", "Board 22:25 · Home 23:08")}</b>
-                <span>
-                  {t(
-                    "Ví dụ 12 hồ sơ: 5/12 suất (+2) · Bộ 500 hồ sơ: 150,00 suất (+41,33).",
-                    "12-profile example: 5/12 (+2) · 500-profile benchmark: 150.00 (+41.33).",
-                  )}
-                </span>
-              </div>
-            </div>
-            <small>
-              <Layers size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 5 }} />
-              {t(
-                "Cảnh báo công bằng: CP-SAT ưu tiên số suất rồi giảm chi nên không chọn lượt nào ở nhóm cần hỗ trợ 75%–100%. Cần mức sàn tối thiểu và con người xét duyệt.",
-                "Fairness disclosure: maximizing seats then minimizing cost skips 75%–100% grant tiers; human oversight and minimum quotas are required.",
-              )}
-            </small>
-          </div>
-        </article>
+export function StoryArc(){
+  const {t}=useApp();
+  const [active,choose]=useState(0);
+  const questions=[
+    {icon:Sprout,short:t("Kỹ năng","Skills"),title:t("Từng làm vườn, có thể làm ở kho?","From farm to warehouse?"),
+      text:t("Nếu bạn từng kiểm đếm vật tư, hãy thử so việc đó với kiểm kê hàng trong kho. Đối chiếu từng kỹ năng và chứng chỉ trước khi chọn lớp.","Experience counting supplies can help with stocktaking. Check the required skills and certificates before choosing a class."),cta:t("Thử với kỹ năng của bạn","Explore your skills"),href:"#journey"},
+    {icon:Wallet,short:t("Chi phí","Costs"),title:t("Học phí vừa túi tiền, còn sinh hoạt thì sao?","Can you afford the time in training?"),
+      text:t("Tính thêm vé xe, lệ phí chứng chỉ và phần thu nhập giảm trong lúc học. Thử đổi quỹ dự phòng để biết tháng nào cần thêm hỗ trợ.","Include travel, certificates and lost wages. Adjust your savings to see if the plan is affordable."),cta:t("Thử tính chi phí","Try the income planner"),href:"/shiftway#income"},
+    {icon:BusFront,short:t("Đi lại","Travel"),title:t("Có xe đến chỗ làm, có xe về nhà?","Can you also get home?"),
+      text:t("Một ca làm có thể khớp kỹ năng nhưng lệch giờ xe. Thử đổi ca và giờ đón trên lịch mô phỏng để xem cả hai chiều.","Try a different shift and pickup time on the simulated timetable and check both directions."),cta:t("Xem lịch mô phỏng","Try a timetable"),href:"/shiftway"}
+  ];
+  const current=questions[active];
+  return <section className={s.story+" wrap"} id="story" aria-label={t("Những điều cần cân nhắc","Things to consider")}>
+    <div>
+      <h2>{t("Trước khi đổi nghề","Before changing jobs")}</h2>
+      <div className={s.tabs} role="tablist" aria-label={t("Chọn một vấn đề","Pick a concern")}>
+        {questions.map(({short,icon:Icon},i)=><button key={i} role="tab" aria-selected={i===active} aria-controls="story-detail" tabIndex={active===i?0:-1} id={"story-0"+(i+1)} onClick={()=>choose(i)}
+          onKeyDown={event=>{
+            const to=({ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2} as Record<string, number>)[event.key];
+            if(to===undefined)return;
+            event.preventDefault();choose(to);document.getElementById("story-0"+(to+1))?.focus();
+          }}>
+          <Icon size={19} aria-hidden="true"/>{short}
+        </button>)}
       </div>
-    </section>
-  );
+    </div>
+    <div id="story-detail" role="tabpanel" aria-labelledby={"story-0"+(active+1)}>
+      <h3 key={active}>{current.title}</h3><p>{current.text}</p>
+      <Link href={current.href} prefetch={false} className="link">{current.cta} <ArrowRight size={16}/></Link>
+    </div>
+  </section>;
+}
+
+export function Community(){
+  const {t}=useApp();
+  const ref=useRef<HTMLElement>(null);
+  const [visible,reveal]=useState(false);
+  const [budget,change]=useState(16);
+  const [response,save]=useState<{budget:number;cases:Schedule[];fee:number;weeks:number}>();
+  const [error,fail]=useState("");
+  const [attempt,retry]=useState(0);
+  const role=useRef<ReturnType<typeof params>|null>(null);
+  useEffect(()=>{
+    if(!ref.current)return;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){reveal(true);observer.disconnect();}
+    },{rootMargin:"160px"});
+    observer.observe(ref.current);
+    return ()=>observer.disconnect();
+  },[]);
+  useEffect(()=>{
+    if(!visible)return;
+    const c=new AbortController();
+    async function compare(){
+      try{
+        if(!role.current){
+          const r=await api<Result>("demo/match",{profile:example,target:example.target,demo:true,mode:"cost"},"POST",c.signal);
+          const job=r.matches?.find(j=>j.id===r.target);
+          if(!job)throw Error("Chưa có lộ trình mẫu.");
+          role.current=params(job);
+        }
+        const p={...role.current,budget:budget*1000000};
+        const cases=await api<Schedule[]>("shiftway",p,"POST",c.signal);
+        if(cases.length!==4||cases.some(row=>!row.methods?.[2]))throw Error("Chưa có đủ lịch so sánh.");
+        if(!c.signal.aborted)save({budget,cases,fee:p.tuition,weeks:p.weeks});
+      }catch(e){if(!c.signal.aborted)fail((e as Error).message);}
+    }
+    const timer=setTimeout(compare,120);
+    return ()=>{clearTimeout(timer);c.abort();};
+  },[budget,visible,attempt]);
+  const data=error||response?.budget!==budget?undefined:response;
+  const first=data?.cases[0].methods[2],last=data?.cases[3].methods[2];
+  return <section ref={ref} className={s.community} aria-labelledby="shared-question">
+    <div className="wrap">
+      <div>
+        <UsersRound size={32} strokeWidth={1.7} aria-hidden="true"/>
+        <h2 id="shared-question">{t("Cùng một quỹ, đổi lịch có giúp thêm người?","Could a different timetable help more people?")}</h2>
+        <p>{t("Thử dùng một quỹ cho 12 hồ sơ mô phỏng. Đổi giờ học, giờ xe hoặc cả hai, rồi xem có bao nhiêu hồ sơ được bố trí đủ chỗ học và xe hai chiều.","Compare how many of 12 simulated profiles could receive training and round-trip travel within one budget.")}</p>
+        <Link className="link" href="/shiftway#policy" prefetch={false}>{t("Tự đổi lịch và sức chứa","Adjust times and capacity")} <ArrowRight size={17}/></Link>
+      </div>
+      <div className={s.chart}>
+        <label htmlFor="home-fund">{t("Quỹ hỗ trợ","Training fund")} <strong>{money(budget*1000000)}</strong></label>
+        <input id="home-fund" type="range" min={0} max={30} step={1} value={budget} aria-valuetext={money(budget*1000000)} onChange={e=>{fail("");change(Number(e.target.value));}}/>
+        <div className={s.bars} aria-busy={!error&&!data}>
+          {[t("Giữ nguyên","Original"),t("Dời lớp","Class only"),t("Dời xe","Bus only"),t("Phối hợp","Both")].map((label,i)=>{
+            const m=data?.cases[i].methods[2];
+            return <div key={label}><span>{label}</span><i aria-hidden="true"><i style={{transform:"scaleX("+((m?.both??0)/12)+")"}}/></i><b>{m?m.both+" / 12":"—"}</b></div>
+          })}
+        </div>
+        {error?<p role="alert">{error} <button className="link" onClick={()=>{fail("");retry(n=>n+1)}}>Thử lại</button></p>:<p role="status">
+          {first&&last&&data ? <>Giờ gốc có {first.both} suất. Khi dời cả lớp và xe 30 phút, có {last.both} suất, dùng {money(last.spent)}.</>:"Đang đối chiếu các phương án…"}
+        </p>}
+        <small>{data && <>Lớp mẫu {data.weeks} tuần, học phí {money(data.fee)}. </>}Chưa tính phí dời lịch. Số suất hỗ trợ không phải số người có việc làm.</small>
+      </div>
+    </div>
+  </section>;
 }

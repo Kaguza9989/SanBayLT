@@ -14,25 +14,34 @@ test("Independent aircraft, anchored runway and five keyboard destinations", asy
   await expect(plane).toHaveCSS("animation-name", "none");
   for (const width of [1366, 360]) {
     await page.setViewportSize({ width, height: 800 });
-    const buttons = page.locator("#journey button");
+    const buttons = page
+      .getByRole("group", { name: "Chọn hồ sơ mẫu" })
+      .getByRole("button");
     await expect(buttons).toHaveCount(5);
-    for (const [i, href] of [
+    for (let i = 0; i < 5; i++) {
+      await buttons.nth(i).press("Enter");
+      await expect(buttons.nth(i)).toBeFocused();
+      await expect(buttons.nth(i)).toHaveAttribute("aria-pressed", "true");
+      await expect(buttons.nth(i)).toHaveCSS("animation-name", "none");
+      await expect(page.locator("#journey fieldset").first()).toBeVisible();
+    }
+    for (const href of [
       "/career",
-      "/demo",
       "/jobs",
       "/courses",
       "/map",
-    ].entries()) {
-      await buttons.nth(i).press("Enter");
-      await expect(buttons.nth(i)).toBeFocused();
-      await expect(page.locator("#flight-detail a")).toHaveAttribute(
-        "href",
-        href,
+      "/shield",
+      "/demo",
+    ]) {
+      const link = page.locator(
+        (href === "/demo" ? ".hero" : ".home-tools") +
+          ' a[href="' +
+          href +
+          '"]',
       );
-      await expect(page.locator("#flight-detail")).toHaveCSS(
-        "animation-name",
-        "none",
-      );
+      await link.focus();
+      await expect(link).toBeFocused();
+      await expect(link).toHaveAttribute("href", href);
     }
   }
 });

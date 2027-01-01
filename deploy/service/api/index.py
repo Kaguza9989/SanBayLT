@@ -3,7 +3,7 @@ import re
 from collections import deque
 from time import monotonic
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -18,8 +18,12 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(shield.router, prefix="/api")
 
 
+PUBLIC_VERSION = "local"
+
+
 @app.get("/api/health")
-def health():
+def health(response: Response):
+    response.headers["X-TerraWing-Release"] = PUBLIC_VERSION
     return {"ok": True}
 
 

@@ -3,7 +3,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 
 test.use({ serviceWorkers: "block" });
 
-test("Homepage displays 8-chapter storytelling and crisp feature emblems without overflow", async ({
+test("Homepage displays three concerns and five interactive profiles without overflow", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -17,15 +17,16 @@ test("Homepage displays 8-chapter storytelling and crisp feature emblems without
     page.getByRole("link", { name: /Tìm nghề phù hợp/ }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Trải nghiệm 90 giây/ }),
+    page.locator(".hero").getByRole("link", { name: /Trải nghiệm 90 giây/ }),
   ).toBeVisible();
 
-  // Verify 7 interactive story steps + #journey handoff
-  for (let i = 1; i <= 7; i++) {
+  // Verify 3 interactive concerns + #journey handoff
+  for (let i = 1; i <= 3; i++) {
     await expect(page.locator(`#story-0${i}`)).toBeVisible();
   }
   await expect(page.locator("#journey")).toBeVisible();
-  await expect(page.locator("#story [role=tab]")).toHaveCount(7);
+  await expect(page.locator("#story [role=tab]")).toHaveCount(3);
+  await expect(page.locator("#journey [role=group] button")).toHaveCount(5);
 
   for (const width of [360, 390, 430, 768, 1024, 1366, 1440, 1920]) {
     await page.setViewportSize({ width, height: 844 });
@@ -109,7 +110,7 @@ test("Presentation mode supports projector toggle and preserves live slider edit
   // Start 90s guided story, modify slider on beat 5, navigate away and back -> value preserved
   await page.getByRole("button", { name: "Phát hành trình 90 giây" }).click();
   await page.getByRole("button", { name: "Tạm dừng" }).click();
-  await page.getByRole("button", { name: "5 · Đổi lịch" }).click();
+  await page.getByRole("button", { name: "5 · Ca làm" }).click();
   const slider = page.getByLabel("Dời xe về sau ca");
   await expect(slider).toBeVisible();
   await slider.press("ArrowRight");
@@ -118,6 +119,6 @@ test("Presentation mode supports projector toggle and preserves live slider edit
     page.getByText(/Thao tác trực tiếp · Giữ dữ liệu khi đổi bước/),
   ).toBeVisible();
   await page.getByRole("button", { name: "6 · Chính sách" }).click();
-  await page.getByRole("button", { name: "5 · Đổi lịch" }).click();
+  await page.getByRole("button", { name: "5 · Ca làm" }).click();
   await expect(page.getByLabel("Dời xe về sau ca")).toHaveValue(changedValue);
 });

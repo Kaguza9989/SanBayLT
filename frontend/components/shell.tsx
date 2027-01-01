@@ -1,4 +1,5 @@
 "use client";
+import { SurveyLink } from "./survey";
 import { setPlan } from "@/lib/active-plan";
 import { localDemo } from "@/lib/local-demo";
 import Link from "next/link";
@@ -103,18 +104,17 @@ function SessionShell({
         return;
       }
       try {
-        setUser(
-          await api<User | null>("me", undefined, "GET", controller.signal),
-        );
+        const user = await api<User | null>("me", undefined, "GET", controller.signal);
+        if (!controller.signal.aborted) setUser(user);
       } catch (e) {
-        notice((e as Error).message);
+        if (!controller.signal.aborted) notice((e as Error).message);
       } finally {
-        load(false);
+        if (!controller.signal.aborted) load(false);
       }
     };
     void init();
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production")
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register("/sw.js", { updateViaCache:"none" }).catch(() => {});
     return () => controller.abort();
   }, [demo]);
   useEffect(() => {
@@ -137,18 +137,21 @@ function SessionShell({
   }, [path]);
   const [draft, keep] = useState<Profile>();
   const links = [
-    ["/career", t("Chọn nghề", "Careers")],
-    ["/jobs", t("Việc làm", "Jobs")],
-    ["/courses", t("Khóa học", "Courses")],
-    ["/shiftway", t("Ca làm & thu nhập", "Shifts & pay")],
+    ["/", t("Trang chủ", "Home")],
+    ["/career", t("Khám phá nghề", "Careers")],
+    ["/shiftway", t("Lộ trình chuyển nghề", "Career plan")],
+    ["/simulation",t("Mô phỏng","Simulation")],
+    ["/sources",t("Minh chứng","Evidence")],
   ];
   const sample = process.env.NEXT_PUBLIC_SAMPLE === "1";
   const more = [
+    ["/jobs", t("Việc làm", "Jobs")],
+    ["/courses", t("Khóa học", "Courses")],
     ["/map", t("Bản đồ việc làm", "Job map")],
     ["/shield", t("Kiểm tra tin tuyển dụng", "Job notice check")],
-    ["/sources", t("Nguồn và minh chứng", "Sources & proof")],
+    ["/shiftway#income", t("Ca làm & thu nhập", "Shifts & pay")],
     ["/demo", t("Trình diễn 90 giây", "90-second demo")],
-    ["/simulation", t("Mô phỏng đa ngành", "Multi-sector simulation")],
+    ["/shiftway#policy", t("So sánh hỗ trợ", "Compare support")],
     ["/workspace", t("Cổng tổ chức", "Organizations")],
     ["/dashboard", t("Phân tích nhân lực", "Workforce insights")],
   ].filter(([url]) => !sample || !["/workspace", "/dashboard"].includes(url));
@@ -186,9 +189,9 @@ function SessionShell({
     </div>
   );
   const authButton = sample ? (
-    <Button onClick={() => router.push("/demo")}>
-      {t("Demo 90s", "90s Demo")}
-    </Button>
+    <Button className="nav-demo" asChild><Link prefetch={false} href="/demo">
+      <span>{t("Trải nghiệm 90 giây","90-second experience")}</span><span>{t("Demo 90s","90s demo")}</span>
+    </Link></Button>
   ) : (
     <>
       <Button
@@ -197,7 +200,7 @@ function SessionShell({
         className="desktop-tools"
         onClick={() => router.push("/demo")}
       >
-        {t("Demo 90s", "90s Demo")}
+        {t("Trải nghiệm 90 giây", "90-second experience")}
       </Button>
       <Button onClick={() => open(user ? "account" : "login")}>
         {user ? (
@@ -262,7 +265,7 @@ function SessionShell({
           <header className="site">
             <div className="wrap between">
               <Logo />
-              <nav className="wide-nav">
+              <nav className="wide-nav" aria-label={t("Điều hướng chính","Main navigation")}>
                 {links.map(([href, name]) => (
                   <Link
                     prefetch={false}
@@ -286,7 +289,7 @@ function SessionShell({
                   </Link>
                 ))}
                 <button onClick={() => open("more")}>
-                  {t("Khám phá", "Explore")}
+                  {t("Thêm", "More")}
                   <ChevronDown size={15} />
                 </button>
               </nav>
@@ -333,6 +336,9 @@ function SessionShell({
             path === "/" ? "" : path === "/demo" ? "demo" : "work wrap"
           }
         >
+          {sample && !demo && path !== "/" && path !== "/sources" && (
+            <p className="privacy-note no-print">{t("Dữ liệu mô phỏng. Chỉ nhập ví dụ giả định, không nhập thông tin cá nhân. Nội dung được gửi đến máy chủ để tính.","Simulation. Only use fictional data. Your input is sent to the server for processing.")}</p>
+          )}
           {children}
         </main>
         {path != "/demo" && (
@@ -341,10 +347,11 @@ function SessionShell({
               <Logo />
               <p>
                 {t(
-                  "DNTU SKYROOTS · Dữ liệu minh họa, không dùng để tuyển dụng.",
+                  "DNTU SKYROOTS · Trường Đại học Công nghệ Đồng Nai",
                   "DNTU SKYROOTS · Illustrative data only. Vietnamese source records.",
                 )}
               </p>
+              <SurveyLink compact />
               <Link prefetch={false} href="/sources">
                 {t("Nguồn dữ liệu", "Data sources")}
               </Link>

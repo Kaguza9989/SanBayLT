@@ -288,8 +288,8 @@ test("Home navigation, sign-in failure, demo entry and exit", async ({
   await dialog.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await expect(dialog.getByRole("alert")).toContainText("không đúng");
   await page.keyboard.press("Escape");
-  await button(page, "Khám phá").click();
-  await dialog.getByRole("link", { name: "Nguồn và minh chứng" }).click();
+  await button(page, "Thêm").click();
+  await dialog.getByRole("link", { name: "Minh chứng" }).click();
   await expect(page).toHaveURL(/\/sources$/);
   await page
     .locator("footer")
@@ -300,7 +300,7 @@ test("Home navigation, sign-in failure, demo entry and exit", async ({
   await expect(page.locator("#impact")).toBeVisible();
   await page.locator("a.logo").click();
   await expect(page).toHaveURL("/");
-  await page.getByRole("link", { name: /Trải nghiệm 90 giây/ }).click();
+  await page.locator(".hero").getByRole("link", { name: /Trải nghiệm 90 giây/ }).click();
   await expect(button(page, "Phân tích kỹ năng")).toBeVisible();
 });
 

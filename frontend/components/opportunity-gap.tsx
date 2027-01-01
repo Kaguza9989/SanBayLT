@@ -117,32 +117,38 @@ export function evaluateOpportunityGap(
   });
 
   // 3. Chi phí đào tạo
-  const overBudget = p.weeks > 0 && profile.budget > 0 && p.tuition > profile.budget;
+  const fees = cash.tuition + cash.certCost;
+  const funds = c.reserve + cash.grant;
+  const overBudget = fees > funds;
   items.push({
     id: "tuition",
     group: "Chi phí đào tạo",
-    status: p.tuition === 0 ? "met" : overBudget ? "fixable" : "met",
-    statusLabel: p.tuition === 0 ? "Đáp ứng" : overBudget ? "Có thể khắc phục" : "Đáp ứng",
+    status: overBudget ? "fixable" : "met",
+    statusLabel: overBudget ? "Có thể khắc phục" : "Đáp ứng",
     cause: overBudget
-      ? `Học phí dự kiến (${money(p.tuition)}) vượt ngân sách dự kiến (${money(profile.budget)}).`
-      : `Học phí dự kiến ${money(p.tuition)} nằm trong ngân sách sẵn có (${money(c.reserve)}).`,
-    current: `Ngân sách sẵn có ${money(c.reserve)}`,
-    target: `Học phí ${money(p.tuition)}${(c.certCost ?? 0) > 0 ? ` + chứng chỉ ${money(c.certCost ?? 0)}` : ""}`,
+      ? `Thiếu ${money(fees - funds)} để trả học phí và phí chứng chỉ.`
+      : `Đủ chi trả ${money(fees)} tiền học và chứng chỉ. Vé, sinh hoạt và thu nhập giảm được tính riêng trong mục tài chính.`,
+    current: `Quỹ ${money(c.reserve)} + hỗ trợ ${money(cash.grant)}`,
+    target: `Học phí ${money(cash.tuition)}${(c.certCost ?? 0) > 0 ? ` + chứng chỉ ${money(c.certCost ?? 0)}` : ""}`,
     action: overBudget
       ? "Thử tăng hỗ trợ một lần hoặc chọn phương án lộ trình ít học phí hơn trong What If."
       : "Xác nhận lại học phí thực tế với cơ sở đào tạo.",
-    basis: money(p.tuition + (c.certCost ?? 0)),
+    basis: money(fees),
     priority: overBudget ? 6 : 0,
   });
 
   // 4. Thời gian học
-  const conflict = job.schedule_conflicts.length > 0 || Boolean(item?.lesson.reason && p.weeks > 0);
+  const unknownClass = p.weeks > 0 && (!item || !p.service);
+  const skipped = !p.weeks && (job.plan.weeks > 0 || !job.plan.feasible);
+  const full = p.weeks > 0 && p.seats === 0;
+  const conflict = p.weeks > 0 && (job.schedule_conflicts.length > 0 || Boolean(item?.lesson.reason));
   items.push({
     id: "study_time",
     group: "Thời gian & lịch học",
-    status: p.weeks === 0 ? "met" : conflict ? "fixable" : "met",
-    statusLabel: p.weeks === 0 ? "Đáp ứng" : conflict ? "Có thể khắc phục" : "Đáp ứng",
+    status: full || skipped ? "unmet" : unknownClass ? "insufficient" : conflict ? "fixable" : "met",
+    statusLabel: full || skipped ? "Chưa đáp ứng" : unknownClass ? "Chưa đủ dữ liệu" : conflict ? "Có thể khắc phục" : "Đáp ứng",
     cause:
+      full ? "Hết chỗ học theo sức chứa đã chọn." : skipped ? "Bạn đang bỏ qua đào tạo, điều kiện nghề vẫn cần xác nhận." : unknownClass ? "Chưa có lịch xe để kiểm tra giờ học." :
       p.weeks === 0
         ? "Không cần bổ sung khóa học bắt buộc trong kịch bản hiện tại."
         : item?.lesson.reason
@@ -152,11 +158,11 @@ export function evaluateOpportunityGap(
             : `Thời lượng ${p.weeks} tuần khớp lịch di chuyển hai chiều.`,
     current: profile.availability || "Chưa giới hạn khung giờ",
     target: p.weeks > 0 ? `${p.weeks} tuần · 3 buổi/tuần` : "0 tuần",
-    action: conflict
+    action: full ? "Kiểm tra số chỗ học hoặc đổi lớp." : skipped ? "Xem lại khóa học cần bổ sung." : conflict
       ? "Dời giờ học trong ShiftWay hoặc hỏi cơ sở đào tạo về lớp cuối tuần/buổi tối."
       : "Xác nhận lịch khai giảng thực tế.",
     basis: `${p.weeks} tuần`,
-    priority: conflict ? 6 : 0,
+    priority: full || skipped ? 8 : unknownClass || conflict ? 6 : 0,
   });
 
   // 5. Điều kiện tuyển dụng
@@ -165,11 +171,11 @@ export function evaluateOpportunityGap(
     group: "Điều kiện tuyển dụng thực tế",
     status: "insufficient",
     statusLabel: "Chưa đủ dữ liệu",
-    cause: "Danh mục ứng dụng dùng dữ liệu mô phỏng (0/9 tin Đồng Nai trong sổ xác nhận còn đang mở).",
+    cause: "Đây là phương án tham khảo. Cần xác minh vị trí còn tuyển và điều kiện cụ thể.",
     current: `Mã tin mẫu ${job.id} (${job.source})`,
     target: "Thông báo tuyển dụng còn hiệu lực có xác nhận của doanh nghiệp",
     action: "Đối chiếu trực tiếp yêu cầu sức khỏe, ngoại ngữ, lý lịch và hạn nộp với nhà tuyển dụng.",
-    basis: "Nguồn công khai tại /sources",
+    basis: "Xem Trung tâm minh chứng",
     priority: 1,
   });
 
@@ -178,8 +184,8 @@ export function evaluateOpportunityGap(
   items.push({
     id: "transport",
     group: "Phương tiện & sức chứa xe",
-    status: noBus ? "unmet" : "met",
-    statusLabel: noBus ? "Chưa đáp ứng" : "Đáp ứng",
+    status: !p.service ? "insufficient" : noBus ? "unmet" : "met",
+    statusLabel: !p.service ? "Chưa đủ dữ liệu" : noBus ? "Chưa đáp ứng" : "Đáp ứng",
     cause: !p.service
       ? "Chưa có dữ liệu tuyến xe cho hành lang này."
       : p.holiday
@@ -190,7 +196,7 @@ export function evaluateOpportunityGap(
     current: p.service && !p.holiday ? `${p.bus} ghế/chuyến · đi bộ ${p.walk}p` : "Không có dịch vụ",
     target: "Có chuyến hai chiều còn ghế trống",
     action: noBus
-      ? "Bật dịch vụ / tăng số ghế trong What If hoặc xác minh phương tiện thay thế."
+      ? "Kiểm tra lịch xe trong ShiftWay, số ghế trong Policy Lab hoặc hỏi phương tiện khác."
       : "Xác nhận điểm đón thực tế với đơn vị vận chuyển.",
     basis: `Vé giả định ${money(p.fare)}/lượt`,
     priority: noBus ? 8 : 0,
@@ -276,7 +282,7 @@ export function evaluateOpportunityGap(
           ? `Chênh lệch thu nhập ròng sau vé là ${money(cash.monthly)}/tháng (không hoàn vốn).`
           : cash.gap > 0
             ? `Thiếu hụt dòng tiền trong giai đoạn học khoảng ${money(cash.gap)}.`
-            : `Đủ quỹ đệm; dự tính hoàn vốn sau ${cash.payback} tháng đi làm liên tục.`,
+            : `Đủ quỹ đệm. Dự tính hoàn vốn sau ${cash.payback} tháng kể từ khi học xong, gồm thời gian chờ.`,
     current: `Quỹ đệm ${money(c.reserve)} · thiếu kỳ học ${money(cash.gap)}`,
     target: `Tổng chi phí sau hỗ trợ ${money(cash.cost)} · chênh ròng > 0`,
     action:
@@ -285,7 +291,7 @@ export function evaluateOpportunityGap(
         : cash.monthly !== null && cash.monthly <= 0
           ? "Cân nhắc nghề khác có mức lương ròng tốt hơn sau tiền vé."
           : "Theo dõi sát thu nhập giảm thực tế trong thời gian học.",
-    basis: `Tổng kinh tế ${money(cash.gross)} · hoàn vốn ${cash.payback ? cash.payback + " tháng" : "chưa xác định"}`,
+    basis: `Tổng kinh tế ${money(cash.gross)} · hoàn vốn ${cash.payback !== null ? cash.payback + " tháng" : cash.monthly === null ? "chưa xác định" : "không đạt"}`,
     priority: cash.monthly !== null && cash.monthly <= 0 ? 8 : cash.gap > 0 ? 7 : 0,
   });
 

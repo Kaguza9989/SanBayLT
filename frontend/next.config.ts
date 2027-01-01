@@ -31,7 +31,10 @@ const config: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           {
             key: "Permissions-Policy",
-            value: "geolocation=(), camera=(), microphone=()",
+            // The initial document's policy persists on client-side navigation.
+            // VoiceToCareer is the only caller. It needs a user action and
+            // the browser's permission. Never delegate to external frames.
+            value: "geolocation=(), camera=(), microphone=(self)",
           },
           {
             key: "Content-Security-Policy",

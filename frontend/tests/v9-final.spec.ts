@@ -47,15 +47,15 @@ test("Income planner supports certificate cost, waiting months, 24-month horizon
   expect(missing.payback).toBeNull();
 });
 
-test("Simplified navigation, 5-second homepage, and zero horizontal overflow across all 11 widths", async ({
+test("Five main destinations, visible first actions and zero horizontal overflow at 12 widths", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: /Tìm nghề phù hợp/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Trải nghiệm 90 giây/ })).toBeVisible();
-  await expect(page.locator("header nav.wide-nav a")).toHaveCount(4);
+  await expect(page.locator(".hero").getByRole("link", { name: /Trải nghiệm 90 giây/ })).toBeVisible();
+  await expect(page.locator("header nav.wide-nav a")).toHaveCount(5);
 
-  for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1366, 1440, 1920]) {
+  for (const width of [320, 360, 375, 390, 412, 430, 768, 1024, 1280, 1366, 1440, 1920]) {
     await page.setViewportSize({ width, height: 844 });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth + 2,
@@ -121,7 +121,7 @@ test("ShiftWay 24h clock, +5/+10/+30 quick shift, Leaflet toggle, Opportunity Ga
   await expect(zoomed).toBeVisible();
   // Capture zoomed QR for independent zxingcpp decode proof
   await zoomed.locator("svg[role=img]").screenshot({
-    path: "../.runtime/v9/passport_qr_proof.png",
+    path: "../.runtime/v10/passport_qr_proof.png",
   });
   await page.getByRole("button", { name: "Đóng mã QR" }).click();
 
@@ -141,6 +141,8 @@ test("Demo 90s supports 30s condensed mode, API error recovery, and closing Pass
   await page.getByRole("button", { name: "Rút gọn 30 giây" }).click();
   await expect(page.getByText(/\/ 30 s/)).toBeVisible();
   await page.getByRole("button", { name: "6 · Chính sách" }).click();
+  await expect(page.getByRole("button",{name:"6 · Chính sách"})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button",{name:"7 · Kết thúc"}).click();
   await expect(
     page.getByText("Khi sân bay cất cánh, người dân Đồng Nai cũng có cơ hội vươn lên."),
   ).toBeVisible();

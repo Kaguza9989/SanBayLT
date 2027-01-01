@@ -216,7 +216,7 @@ PERSONAS = [
 ]
 
 
-def test_all_12_personas_plus_insufficient_data_refusal():
+def test_all_12_personas_plus_insufficient_data_refusal(tmp_path: Path):
     report = []
     for case in PERSONAS:
         res = ai.match(case["profile"])
@@ -246,7 +246,6 @@ def test_all_12_personas_plus_insufficient_data_refusal():
         )
         assert ok, f"Persona {case['id']} ({case['label']}) failed!"
 
-    out = Path("docs/qa/v9/personas_12_results.json")
-    out.parent.mkdir(parents=True, exist_ok=True)
+    out = tmp_path / "personas_12_results.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     assert len(report) == 13

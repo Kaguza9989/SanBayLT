@@ -30,7 +30,7 @@ import {
   type Plan,
 } from "@/lib/types";
 import dynamic from "next/dynamic";
-import { setPlan } from "@/lib/active-plan";
+import { setPlan, readPlan, type Plan as TransferPlan } from "@/lib/active-plan";
 import { VoiceToCareer } from "./voice";
 const Transition = dynamic(
   () => import("./transition").then((m) => m.Transition),
@@ -103,6 +103,13 @@ export function Career({
 }) {
   const { data, error } = useCatalog(demo),
     { user, loading } = useApp();
+  const [transfer] = useState(() => {
+    const plan=readPlan();
+    return !demo && !target && plan?.fromQuick ? plan : undefined;
+  });
+  useEffect(()=>{
+    if(transfer && readPlan()===transfer) setPlan({...transfer,fromQuick:false});
+  },[transfer]);
   if (!data || (!demo && loading)) return <Loading error={error} />;
   return (
     <Advisor
@@ -112,6 +119,7 @@ export function Career({
       onManage={onManage}
       onExample={onExample}
       data={data}
+      transfer={transfer}
       initial={
         demo
           ? { ...examples[0], target: "" }
@@ -128,6 +136,7 @@ function Advisor({
   demo,
   data,
   initial,
+  transfer,
   onStage,
   onManage,
   onExample,
@@ -135,18 +144,26 @@ function Advisor({
   demo: boolean;
   data: Catalog;
   initial: Profile;
+  transfer?:TransferPlan;
   onStage?: (stage: number) => void;
   onManage?: () => void;
   onExample?: (index: number) => void;
 }) {
   const { t, user, notice, setUser, login } = useApp();
-  const [p, set] = useState(initial),
+  const [p, set] = useState(transfer?.profile ?? initial),
     [hints, suggest] = useState<Hint[]>(),
-    [rejected, reject] = useState<string[]>([]),
+    [rejected, reject] = useState<string[]>(transfer?.rejected ?? []),
     [cv, read] = useState(""),
-    [result, show] = useState<Result>(),
+    [result, show] = useState<Result | undefined>(transfer?.result),
     [busy, wait] = useState(false),
     [example, setExample] = useState(0);
+  useEffect(()=>{
+    if(transfer) {
+      const summary = document.getElementById("career-results");
+      summary?.focus({preventScroll:true});
+      summary?.scrollIntoView({block:"start",behavior:"instant"});
+    }
+  },[transfer]);
   const still = useStill();
   const routes = useRef(new Map<string, Plan["mode"]>());
   const [mode, optimize] = useState<Plan["mode"]>("cost");
@@ -359,6 +376,7 @@ function Advisor({
           </p>
         </div>
         <div className="between no-print" id="career-results" tabIndex={-1}>
+          {transfer && <strong>Hồ sơ mẫu · {active.title}</strong>}
           <Button
             variant="outline"
             disabled={busy}
@@ -944,7 +962,7 @@ function Advisor({
           </div>
         </section>
         <Transition
-          key={JSON.stringify([active.id, mode, p.completed, result.skills])}
+          key={JSON.stringify([active.id, mode, p.completed, result.skills, p.budget, p.availability, p.certificates, p.area, active.plan.cost, active.plan.weeks])}
           result={result}
           demo={demo}
           profile={p}

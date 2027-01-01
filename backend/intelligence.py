@@ -9,6 +9,7 @@ import os
 import re
 import threading
 import unicodedata
+from collections.abc import Iterator
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -81,12 +82,18 @@ ALIASES.update(
         "kiem hang": "Kiểm kê hàng hóa",
         "sap xep hang": "Quản lý tồn kho",
         "bao quan nong san": "Bảo quản hàng hóa",
-        "sua may": "Vận hành thiết bị",
     }
 )
 TERMS = re.compile(r"\b(?:" + "|".join(sorted(ALIASES, key=len, reverse=True)) + r")\b")
+# Keep "hàng không" as a sector name but recognise "bán hàng không biết …".
+DENIAL = r"(?<!hang )khong|khong(?= (?:biet|the|co|muon))|ko|k biet|chua|no|never|not"
 NEGATIVE = re.compile(
-    r"\b(?:(?<!hang )khong|ko|khong biet|k biet|chua|muon hoc|dinh hoc|no|never|not)(?: \w+){0,4} $"
+    rf"\b(?:{DENIAL}|(?:muon|dinh) (?:hoc|lam|chuyen sang|tro thanh))\b"
+)
+EXCLUDED = re.compile(rf"\b(?:{DENIAL}|tranh|ngoai tru)\b")
+AFFIRMATIVE = re.compile(
+    r"^(?:(?:toi|em|minh) )?(?:da|tung|biet|thanh thao|co the|co kinh nghiem|"
+    r"thich|muon|ranh|lam duoc|su dung duoc)\b"
 )
 # These occupation associations are hypotheses. They never grant a credential or skill.
 BRIDGES = {
@@ -167,33 +174,44 @@ def canonical(items: list[str]) -> list[str]:
     )
 
 
-def _clauses(text: str) -> list[str]:
-    return [
-        part
-        for chunk in re.split(r"[,.!?;\n:]", text)
-        for part in re.split(r"\b(?:nhung|tuy nhien|bu lai)\b", fold(chunk))
-        if part.strip()
-    ]
+def claim_parts(
+    text: str, negative: re.Pattern = NEGATIVE
+) -> Iterator[tuple[str, str, int | None]]:
+    """Keep denials across lists until a new assertion or sentence.
+
+    The third item marks the start of the denied suffix in the folded string.
+    The original fragment is retained for the multilingual sentence encoder.
+    """
+    for sentence in re.split(
+        r"[.!?;\n]|\b(?:nhưng|nhung|tuy nhiên|tuy nhien|bù lại|bu lai|but)\b",
+        text,
+        flags=re.IGNORECASE,
+    ):
+        denied = False
+        for part in sentence.split(","):
+            clean = fold(part)
+            if not clean:
+                continue
+            if denied and not AFFIRMATIVE.match(clean):
+                yield part, clean, 0
+                continue
+            marker = negative.search(clean)
+            denied = marker is not None
+            yield part, clean, marker.start() if marker else None
 
 
-def _mentions(text: str) -> tuple[list[str], set[str]]:
+def _mentions(text: str) -> tuple[list[str], set[str], list[str]]:
     found: dict[str, None] = {}
     denied: set[str] = set()
-    # Keep comma-separated skill lists together, including after a colon.
-    # "Chưa biết: Excel, SQL và Python" is one denial, not three claims.
-    for clean in _clauses(text.replace(",", " ").replace(":", " ")):
-        denied_end: int | None = None
+    positive = []
+    for _, clean, start in claim_parts(text):
+        if start != 0:
+            positive.append(clean[:start])
         for term in TERMS.finditer(clean):
-            continued = denied_end is not None and clean[
-                denied_end : term.start()
-            ].strip() in {"", "va", "hay", "hoac", "lan", "cung nhu"}
-            start = max(denied_end or 0, term.start() - 50)
-            if continued or NEGATIVE.search(clean[start : term.start()]):
+            if start is not None and term.start() >= start:
                 denied.add(ALIASES[term.group()])
-                denied_end = term.end()
             else:
                 found[ALIASES[term.group()]] = None
-                denied_end = None
     # Ambiguous or contradictory statements need explicit user confirmation.
     clean_all = fold(text)
     if re.search(
@@ -201,7 +219,7 @@ def _mentions(text: str) -> tuple[list[str], set[str]]:
         clean_all,
     ):
         denied.add("Vận hành xe nâng")
-    return [skill for skill in found if skill not in denied], denied
+    return [skill for skill in found if skill not in denied], denied, positive
 
 
 def extract(text: str) -> list[str]:
@@ -209,19 +227,14 @@ def extract(text: str) -> list[str]:
 
 
 def infer(text: str, *, semantic_hints: bool = True) -> list[Record]:
-    explicit, denied = _mentions(text)
+    explicit, denied, chunks = _mentions(text)
     hints = {
         skill: "Có từ khóa tương ứng trong mô tả. Hãy xác nhận nếu bạn đã thực hành."
         for skill in explicit
     }
-    chunks = _clauses(text)
     for field, (terms, skills) in BRIDGES.items():
         pattern = r"\b(?:" + "|".join(map(fold, terms)) + r")\b"
-        if any(
-            not NEGATIVE.search(chunk[max(0, hit.start() - 50) : hit.start()])
-            for chunk in chunks
-            for hit in re.finditer(pattern, chunk)
-        ):
+        if any(re.search(pattern, chunk) for chunk in chunks):
             for skill in skills:
                 if skill in denied:
                     continue
@@ -349,15 +362,16 @@ def _skill_vectors() -> np.ndarray:
 def semantic_candidates(text: str) -> dict[str, str]:
     """Suggest novel phrasing locally, without writing or ranking unconfirmed traits."""
     fragments = []
-    for fragment in re.split(r"[,.!?;\n:]", text):
-        clean = fold(fragment)
+    for fragment, clean, denied in claim_parts(text):
+        if denied is not None:
+            continue
         if not 2 <= len(clean.split()) <= 18 or len(fragment) > 160:
             continue
         if TERMS.search(clean) or re.search(r"[@\d]", fragment):
             continue
         if re.search(
-            r"\b(khong|ko|k biet|chua|dinh hoc|no|not|never|dia chi|gioi tinh|gia dinh|nam|nu|tai dinh cu|"
-            r"khuyet tat|dan toc|ton giao|tuoi|mong muon|muon hoc|tim viec)\b",
+            r"\b(dia chi|gioi tinh|gia dinh|nam|nu|tai dinh cu|"
+            r"khuyet tat|dan toc|ton giao|tuoi|mong muon|tim viec)\b",
             clean,
         ):
             continue
@@ -597,10 +611,8 @@ def _positive_clauses(text: str) -> list[str]:
     """Only positive preferences can earn interest or availability points."""
     return [
         f" {clause} "
-        for clause in _clauses(text.replace(":", " "))
-        if not re.search(
-            r"\b(?:(?<!hang )khong|ko|chua|tranh|ngoai tru|no|not|never)\b", clause
-        )
+        for _, clause, denied in claim_parts(text, EXCLUDED)
+        if denied is None
     ]
 
 

@@ -215,16 +215,9 @@
 .map figcaption strong {
   color: #7ef0cd;
 }
-.bus {
-  animation: route 3.8s ease-in-out 1 both;
-}
-@keyframes route {
-  0% {
-    offset-distance: 0%;
-  }
-  100% {
-    offset-distance: 100%;
-  }
+.transitWrap:fullscreen {overflow:auto; padding:16px; background:var(--bg)}
+@media(prefers-reduced-motion:no-preference){
+ .bus {transition: cx 150ms linear, cy 150ms linear}
 }
 .statusBanner {
   padding: 14px 16px;
@@ -698,4 +691,29 @@
     margin-top: 14pt;
     break-inside: avoid;
   }
+}
+
+.policyReadout {
+  display:grid;gap:6px;
+  padding:15px 18px;
+  border-left:4px solid var(--green);
+  background:var(--mint);
+}
+.policyReadout b{color:var(--green)}
+.table tr[data-selected=true] {background:var(--soft);font-weight:600}
+.table tr[data-selected=true] th {color:var(--blue)}
+.table caption {padding-block:10px}
+.table:focus-visible {outline-offset:-2px}
+.side[aria-busy=true] .bars,.transitWrap[aria-busy=true] :is(.map,.timeline,.shiftStrip){opacity:.48}
+@media(prefers-reduced-motion:no-preference){
+ .beforeAfter .baCard:last-child {animation:compare var(--settle) var(--ease-arrive)}
+ .stripTrack>div{transition:width var(--settle) var(--ease-arrive)}
+ @keyframes compare{from{opacity:.65;transform:translateY(5px)}}
+}
+@media(max-width:420px){
+ .bars button{grid-template-columns:auto 1fr auto;gap:7px}
+ .bars button strong{font-size:.88rem}
+ .bars strong em{display:block}
+ .summary b{font-size:1.2rem}
+ .table th,.table td{padding:10px 7px}
 }

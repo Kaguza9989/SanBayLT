@@ -49,19 +49,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: restoreAppearance }} />
       </head>
       <body>
-        {process.env.NEXT_PUBLIC_SAMPLE === "1" && (
-          <div
-            style={{
-              background: "#082851",
-              color: "white",
-              padding: 8,
-              textAlign: "center",
-            }}
-          >
-            Chỉ dùng ví dụ giả định. Không nhập thông tin cá nhân. Bản công khai
-            tắt tài khoản và tải tệp.
-          </div>
-        )}
         <Shell>{children}</Shell>
       </body>
     </html>

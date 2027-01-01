@@ -11,7 +11,7 @@ assert(local || preview || origin === "https://aerolink-dntu.vercel.app");
 assert(/^[a-z0-9-]+$/.test(label));
 const access = preview && process.env.TW_TEST_ACCESS;
 assert(!preview || access);
-const out = ".runtime/v6/" + label;
+const out = ".runtime/v10/" + label;
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const issues = [],
@@ -123,7 +123,9 @@ try {
                 for (const a of d.methods) {
                   const spent = config.budget - a.remaining;
                   assert(spent >= 0 && spent <= config.budget);
+                  assert.equal(spent, a.spent);
                   assert(a.both <= a.eligible && a.eligible <= a.total);
+                  assert.equal(a.support_groups.reduce((sum,g)=>sum+g.selected,0),a.both);
                   assert.equal(a.both, new Set(a.ids).size);
                   assert(
                     a.both
@@ -172,7 +174,10 @@ try {
       assert.equal(r.status(), 200);
       assert.equal(new URL(page.url()).origin, origin);
       assert.match(await page.title(), /TerraWing/);
-      await visible(/Chỉ dùng ví dụ giả định/);
+      if(path==="/")await visible("Bản trải nghiệm sử dụng dữ liệu mô phỏng.");
+      else if(path.startsWith("/sources"))await visible("Kết quả mô phỏng");
+      else await visible(/Chỉ nhập ví dụ giả định/);
+      assert.equal(await page.locator('input[type=file]').count(),0);
     };
     const snap = async (name) => {
       await page.evaluate(() => document.fonts.ready);
@@ -212,6 +217,18 @@ try {
       await page.keyboard.press("Escape");
     }
     await snap("home");
+    assert.equal(await page.locator('header .wide-nav a').count(),5);
+    assert.equal(await page.locator('#journey [role=group] button').count(),5);
+    assert.equal(await page.locator('main .hero a[href="/demo"]').count(),1);
+    assert.equal(await page.locator('main a[href="https://forms.gle/Kmvwy9Giiq8DvqGb9"][target="_blank"][rel~=noreferrer]').count(),1);
+    const release=await page.evaluate(async()=>{
+      const [web,api]=await Promise.all([fetch("/version.json",{cache:"no-store"}),fetch("/api/health",{cache:"no-store"})]);
+      return [(await web.json()).version,api.headers.get("x-terrawing-release"),(await api.json()).ok];
+    });
+    assert.match(release[0],/^tw10\.1-[a-f0-9]{16}$/);
+    assert.deepEqual(release,[release[0],release[0],true]);
+    if(process.env.TW_RELEASE)assert.equal(release[0],process.env.TW_RELEASE);
+    record("Web + API " + release[0]);
     const robots = await page.evaluate(async () => {
       const r = await fetch("/robots.txt");
       return [r.status, r.headers.get("content-type"), await r.text()];
@@ -228,7 +245,11 @@ try {
       await page.locator('meta[property="og:title"]').getAttribute("content"),
       /TerraWing/,
     );
-    if (!local) assert.equal(new URL(og).origin, origin);
+    if (!local)
+      assert.equal(
+        new URL(og).origin,
+        preview ? origin : "https://aerolink-dntu.vercel.app",
+      );
     const assets = await page.evaluate(async (ogPath) => {
       const urls = [
         ogPath,
@@ -239,6 +260,9 @@ try {
         "/sw.js",
         "/offline.html",
         "/paired45.csv",
+        "/paired-policy.csv",
+        "/support-groups.csv",
+        "/version.json",
         "/api/health",
       ];
       return Promise.all(
@@ -259,12 +283,15 @@ try {
     await go("/demo");
     await click("Phát hành trình 90 giây");
     await click("Tạm dừng");
-    await click("4 · Ca làm");
+    await click("5 · Ca làm");
+    await click("Ca chiều · Giờ gốc");
     await visible("Lỡ lượt về");
-    await click("5 · Đổi lịch");
+    await click("Ca chiều · Dời +30p");
     await visible("Có cả lượt đi và về");
     await snap("demo");
     await click("6 · Chính sách");
+    await visible(/Với .*có thể hỗ trợ bao nhiêu suất/);
+    await click("7 · Kết thúc");
     await visible(/Khi sân bay cất cánh/);
     await go("/career");
     assert.equal(await page.locator("input[type=file]").count(), 0);
@@ -280,7 +307,7 @@ try {
     await snap("career");
     if (!dark) {
       await page
-        .getByRole("link", { name: "ShiftWay", exact: true })
+        .getByRole("link", { name: "Lộ trình chuyển nghề", exact: true })
         .first()
         .click();
       await click("Áp dụng hồ sơ của bạn");
@@ -324,8 +351,9 @@ try {
     await visible(/3\.060\.000/);
     await snap("income");
     await click("Policy Lab");
-    await visible("OPTIMAL");
     await visible(/So sánh 3 thuật toán/);
+    await page.locator("summary").filter({hasText:"So sánh 3 thuật toán"}).click();
+    await visible("OPTIMAL");
     await snap("policy");
     await click("Passport");
     await page.evaluate(() => {
@@ -351,7 +379,9 @@ try {
     await page.locator("#impact").waitFor();
     await snap("simulation");
     await go("/sources#proof");
-    await visible(/Trung tâm minh chứng · TerraWing/);
+    await visible(/Trung tâm minh chứng/);
+    await visible(/30,70/);
+    await visible(/36,00/);
     await page.locator("#proof").scrollIntoViewIfNeeded();
     await snap("sources");
     await go("/jobs");

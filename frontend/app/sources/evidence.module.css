@@ -114,3 +114,96 @@
   background: var(--paper);
   border-color: color-mix(in srgb, var(--blue) 38%, var(--line));
 }
+
+.proofCard > :is(p, dl, .proofGrid) {
+  margin-block: 12px;
+}
+.compare {
+  display: grid;
+  gap: 13px;
+  padding: clamp(14px, 2.5vw, 28px);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.compare figcaption {
+  font-weight: 700;
+}
+.compare div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 10em minmax(0, 1fr) 4em;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.compare b {
+  text-align: right;
+}
+.compare div span + span,
+.compare i {
+  display: block;
+  height: 14px;
+  background: var(--line);
+  border-radius: 3px;
+}
+.compare div i {
+  background: var(--blue);
+}
+.compare div:last-of-type i {
+  background: var(--green);
+}
+.studies {
+  display: grid;
+  gap: 10px;
+}
+.studies summary {
+  padding-block: 3px;
+  cursor: pointer;
+}
+.studies summary span {
+  padding-left: 5px;
+}
+.studies dl div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+}
+.studies dt {
+  color: var(--green);
+  font-weight: 700;
+}
+.layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+  font-size: 0.94rem;
+}
+.layers li {
+  border-top: 2px solid var(--line);
+  padding-top: 10px;
+}
+.layers p {
+  margin-top: 5px;
+}
+@media (max-width: 800px) {
+  .proofGrid,
+  .studies dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studies dl div {
+    gap: 4px;
+  }
+  .compare div {
+    grid-template-columns: minmax(0, 1fr) 3.4em;
+    gap: 6px;
+  }
+  .compare span + span {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .compare b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

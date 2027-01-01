@@ -64,15 +64,21 @@ test("guided story uses the timetable, slow response, no external data or WebGL"
     page.getByRole("button", { name, exact: true }).click();
   await click("Phát hành trình 90 giây");
   await click("Tạm dừng");
-  await click("4 · Ca làm");
+  await click("5 · Ca làm");
+  await click("Ca chiều · Giờ gốc");
   await expect(page.getByText("Lỡ lượt về", { exact: true })).toBeVisible();
-  await page.keyboard.press("ArrowRight");
+  await click("Ca chiều · Dời +30p");
   await expect(
     page.getByText("Có cả lượt đi và về", { exact: true }),
   ).toBeVisible();
   await page.getByLabel("Dời xe về sau ca").press("Home");
   await expect(page.getByText("Lỡ lượt về", { exact: true })).toBeVisible();
-  await click("6 · Chính sách");
+  await page.getByRole("button", { name: "5 · Ca làm" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("button", { name: "6 · Chính sách" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await click("7 · Kết thúc");
   await expect(page.getByText(/Khi sân bay cất cánh/)).toBeVisible();
   await click("Từ đầu");
   await expect(
@@ -113,8 +119,11 @@ test("resident can compare, change fare, lose service, and export the same scena
   );
   await click("Policy Lab");
   await page.getByLabel("Quỹ hỗ trợ").press("Home");
+  await page.getByText(/So sánh 3 thuật toán/).click();
   await expect(
-    page.getByRole("cell", { name: "0 ₫", exact: true }),
+    page
+      .getByRole("region", { name: "Kết quả ba phương pháp" })
+      .getByRole("cell", { name: "0 ₫", exact: true }),
   ).toHaveCount(3);
   await click("Passport");
   await page.evaluate(() => {

@@ -300,8 +300,48 @@ def allocate(
     }
 
 
+def _breakdown(
+    pool: list[Candidate], selected: set[int], field: str, values: list[int]
+) -> list[dict[str, int]]:
+    """Count admission and schedule eligibility separately from funded places."""
+    groups = {}
+    for candidate, value in zip(pool, values, strict=True):
+        group = groups.setdefault(
+            value, {field: value, "total": 0, "eligible": 0, "selected": 0}
+        )
+        group["total"] += 1
+        group["eligible"] += int(not candidate.reason)
+        group["selected"] += int(candidate.person in selected)
+    return [groups[key] for key in sorted(groups)]
+
+
+def _minimum_shuttle(s: Scenario) -> int | None:
+    """Earliest five-minute return delay from the base schedule, for one worker."""
+    if not s.service or not s.bus:
+        return None
+    for delay in range(0, 121, 5):
+        work = journey(
+            "work",
+            s.start,
+            s.end,
+            s.walk,
+            s.buffer,
+            delay,
+            transfer=s.transfer,
+            holiday=s.holiday,
+        )
+        if not work["reason"]:
+            return delay
+        if not work["out"]:
+            break  # Delaying a return service can never fix a missed outbound.
+    return None
+
+
 def compare(s: Scenario):
     rows = cohort(12, 45)
+    minimum = _minimum_shuttle(s)
+    # Use the requested percentages, not percentages inferred from rounded grants.
+    shares = [row[-1] for row in rows] if s.weeks and (s.tuition or s.fare) else []
     results = []
     for key, delay, shuttle in (
         ("A", 0, 0),
@@ -310,19 +350,27 @@ def compare(s: Scenario):
         ("D", s.delay, s.shuttle),
     ):
         sample, pool = evaluate(s, rows, delay, shuttle)
+        methods = []
+        for method in ("fifo", "cheap", "cp"):
+            result = allocate(
+                pool, s.budget, s.seats, s.bus, s.cap, method, training=s.weeks > 0
+            )
+            selected = set(result["ids"])
+            result["spent"] = s.budget - result["remaining"]
+            result["zones"] = _breakdown(pool, selected, "zone", [r.zone for r in pool])
+            result["support_groups"] = (
+                _breakdown(pool, selected, "share", shares) if shares else []
+            )
+            methods.append(result)
         results.append(
             {
                 "key": key,
+                "min_shuttle": minimum,
                 **sample,
                 "blocked": [
                     sum(r.zone == z and not r.reachable for r in pool) for z in (0, 1)
                 ],
-                "methods": [
-                    allocate(
-                        pool, s.budget, s.seats, s.bus, s.cap, m, training=s.weeks > 0
-                    )
-                    for m in ("fifo", "cheap", "cp")
-                ],
+                "methods": methods,
             }
         )
     return results

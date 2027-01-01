@@ -39,7 +39,11 @@ export type Leg = {
   back: number[] | null;
   reason: string;
 };
+type Group = { total: number; eligible: number; selected: number };
 export type Allocation = {
+  spent: number;
+  zones: (Group & { zone: 0 | 1 })[];
+  support_groups: (Group & { share: number })[];
   method: string;
   total: number;
   trained: number;
@@ -54,6 +58,7 @@ export type Allocation = {
   ids: number[];
 };
 export type Schedule = {
+  min_shuttle: number | null;
   blocked: number[];
   key: string;
   lesson: Leg;
@@ -147,10 +152,10 @@ export function cashflowComparison(
   for (let m = 0; m <= horizon; m++) {
     const stay = c.current * m;
     const workMonths = Math.max(0, m - wait);
-    const delta =
-      r.monthly === null
-        ? -r.cost
-        : -r.cost + r.monthly * workMonths;
+    // Month zero is the end of training. Lost income during the waiting
+    // period accrues once per month, only until the first working month.
+    const unreachedLoss = Math.min(c.current, c.lost) * Math.max(0, wait - m);
+    const delta = -r.cost + unreachedLoss + (r.monthly ?? 0) * workMonths;
     const switchNet = stay + delta;
     points.push({ month: m, stay, switchNet, delta });
   }
@@ -162,5 +167,5 @@ export function minGrantForZeroGap(s: Params, c: Cash) {
   if (base.gap === 0) return 0;
   // Minimum additional one-time grant to cover shortfall, bounded by remaining gross cost.
   const maxUseful = Math.max(0, base.gross - base.grant);
-  return Math.min(base.gap, maxUseful);
+  return base.gap <= maxUseful ? base.gap : null;
 }

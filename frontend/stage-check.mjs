@@ -55,13 +55,15 @@ try {
   await p.getByLabel("Thu nhập mới / tháng").fill("0");
   assert.equal(await p.getByText("Không hoàn vốn", { exact: true }).count(), 3);
   await click("Policy Lab");
+  await p.locator("summary").filter({hasText:"So sánh 3 thuật toán"}).click();
   await p.getByText("OPTIMAL", { exact: true }).waitFor();
   await p.goto("/demo");
   await click("Phát hành trình 90 giây");
   await click("Tạm dừng");
-  await click("4 · Ca làm");
+  await click("5 · Ca làm");
+  await click("Ca chiều · Giờ gốc");
   await p.getByRole("heading", { name: "Lỡ lượt về" }).waitFor();
-  await click("5 · Đổi lịch");
+  await click("Ca chiều · Dời +30p");
   await p.getByRole("heading", { name: "Có cả lượt đi và về" }).waitFor();
   assert.deepEqual(issues, []);
   console.log(

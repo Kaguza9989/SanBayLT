@@ -46,3 +46,6 @@ playwright-report/
 .pytest_cache/
 .ruff_cache/
 next-env.d.ts
+
+# Local competition release, private proofs, drafts and backups
+/PRELIMINARY_RELEASE/

@@ -15,7 +15,8 @@ type SpeechRecognitionCtor = new () => {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
-  onresult: ((e: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null;
+  onresult:
+    ((e: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
@@ -38,7 +39,17 @@ export function VoiceToCareer({
   onApply: (data: VoiceExtracted) => void;
 }) {
   const { t } = useApp();
-  const supported = useSyncExternalStore(emptySubscribe, speechAvailable, () => false);
+  const supported = useSyncExternalStore(
+    emptySubscribe,
+    speechAvailable,
+    () => false,
+  );
+  const canRead = useSyncExternalStore(
+    emptySubscribe,
+    () => Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance),
+    () => false,
+  );
+  const saying = useRef<SpeechSynthesisUtterance | null>(null);
   const [listening, setListening] = useState(false);
   const [raw, setRaw] = useState("");
   const [parsed, setParsed] = useState<VoiceExtracted | null>(null);
@@ -47,7 +58,10 @@ export function VoiceToCareer({
 
   useEffect(() => {
     return () => {
-      recRef.current?.abort();
+      const active = recRef.current;
+      recRef.current = null;
+      active?.abort();
+      if (saying.current) window.speechSynthesis.cancel();
     };
   }, []);
 
@@ -73,14 +87,18 @@ export function VoiceToCareer({
       rec.continuous = true;
       rec.interimResults = true;
       rec.onresult = (event) => {
+        if (recRef.current !== rec) return;
         const text = Array.from(event.results)
           .map((r) => r[0].transcript)
           .join(" ")
-          .trim();
+          .trim()
+          .slice(0, 500);
         setRaw(text);
-        if (text) setParsed(parseVoiceTranscript(text));
+        setParsed(text ? parseVoiceTranscript(text) : null);
       };
       rec.onerror = (event) => {
+        if (recRef.current !== rec) return;
+        recRef.current = null;
         setListening(false);
         setErr(
           event.error === "not-allowed"
@@ -94,11 +112,17 @@ export function VoiceToCareer({
               ),
         );
       };
-      rec.onend = () => setListening(false);
+      rec.onend = () => {
+        if (recRef.current === rec) {
+          recRef.current = null;
+          setListening(false);
+        }
+      };
       recRef.current = rec;
-      rec.start();
       setListening(true);
+      rec.start();
     } catch {
+      recRef.current = null;
       setListening(false);
       setErr(
         t(
@@ -116,7 +140,10 @@ export function VoiceToCareer({
   }
 
   function cancelAll() {
-    recRef.current?.abort();
+    const active = recRef.current;
+    recRef.current = null;
+    active?.abort();
+    if (saying.current) window.speechSynthesis.cancel();
     setListening(false);
     setRaw("");
     setParsed(null);
@@ -124,10 +151,31 @@ export function VoiceToCareer({
   }
 
   function speakBack() {
-    if (!raw.trim() || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (
+      !raw.trim() ||
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window)
+    )
+      return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(raw);
     u.lang = "vi-VN";
+    saying.current = u;
+    u.onend = () => {
+      if (saying.current === u) saying.current = null;
+    };
+    u.onerror = (event) => {
+      if (saying.current === u) {
+        saying.current = null;
+        if (event.error !== "canceled" && event.error !== "interrupted")
+          setErr(
+            t(
+              "Trình duyệt không đọc được đoạn này. Bạn vẫn có thể xem văn bản.",
+              "Read aloud is unavailable.",
+            ),
+          );
+      }
+    };
     window.speechSynthesis.speak(u);
   }
 
@@ -157,14 +205,25 @@ export function VoiceToCareer({
           </strong>
           <small style={{ display: "block", marginTop: 2 }}>
             {t(
-              "Hỗ trợ giọng nói tiếng Việt (vi-VN) cho người ít dùng bàn phím · Micro chỉ bật khi bạn bấm · Không lưu âm thanh mặc định.",
-              "Vietnamese speech input (vi-VN) · Mic only starts when clicked · Audio is not saved.",
+              "Chỉ nhập tình huống giả định. Không cung cấp tên, số điện thoại hoặc giấy tờ cá nhân.",
+              "Use fictional examples only. Avoid names, phone numbers or IDs.",
             )}
+          </small>
+          <small style={{ display: "block", marginTop: 5 }}>
+            {supported
+              ? t(
+                  "Micro chỉ bật khi bạn bấm. Trình duyệt có thể gửi âm thanh tới dịch vụ nhận dạng trên mạng. TerraWing không lưu âm thanh.",
+                  "The microphone starts only on request. Your browser may process audio online. TerraWing does not store it.",
+                )
+              : t(
+                  "Trình duyệt chưa hỗ trợ nhận dạng giọng nói. Bạn có thể gõ chữ hoặc chọn một ví dụ bên dưới.",
+                  "Speech recognition unavailable. Type directly or try an example.",
+                )}
           </small>
         </div>
         <div className="row">
           {!listening ? (
-            <Button type="button" onClick={startMic}>
+            <Button type="button" onClick={startMic} disabled={!supported}>
               <Mic size={17} />
               {t("Bắt đầu nói", "Start speaking")}
             </Button>
@@ -185,7 +244,10 @@ export function VoiceToCareer({
 
       <div className="row" style={{ gap: 8 }}>
         <small className="muted">
-          {t("Ví dụ mẫu dự phòng (dữ liệu mô phỏng):", "Fallback samples (simulated):")}
+          {t(
+            "Ví dụ mẫu dự phòng (dữ liệu mô phỏng):",
+            "Fallback samples (simulated):",
+          )}
         </small>
         {VOICE_SAMPLES.map((sample) => (
           <Button
@@ -193,106 +255,121 @@ export function VoiceToCareer({
             type="button"
             size="sm"
             variant="outline"
+            disabled={listening}
             onClick={() => updateRaw(sample.transcript)}
           >
             {sample.id === "V1"
-              ? t("Mẫu 1: Chú ở Lộc An (làm vườn, 3tr)", "Sample 1: Lộc An farmer (3M)")
-              : t("Mẫu 2: Chị ở Long Thành (về trước 22h)", "Sample 2: Long Thành packer (home <22:00)")}
+              ? t(
+                  "Mẫu 1: Chú ở Lộc An (làm vườn, 3tr)",
+                  "Sample 1: Lộc An farmer (3M)",
+                )
+              : t(
+                  "Mẫu 2: Chị ở Long Thành (về trước 22h)",
+                  "Sample 2: Long Thành packer (home <22:00)",
+                )}
           </Button>
         ))}
       </div>
 
-      {!supported && (
-        <small className="muted">
-          {t(
-            "Trình duyệt hiện tại không bật Web Speech API — bạn vẫn gõ chữ hoặc bấm 2 mẫu mô phỏng bên trên bình thường.",
-            "Web Speech API not detected — typing and simulated samples work offline.",
-          )}
-        </small>
-      )}
-      {supported && (
-        <small className="muted">
-          {t(
-            "Lưu ý quyền riêng tư: khi dùng nhận dạng giọng nói, trình duyệt có thể xử lý giọng nói qua dịch vụ nhận dạng trên mạng. Chỉ nói ví dụ giả định, không đọc số điện thoại hay CCCD.",
-            "Privacy note: browser speech recognition may process audio online. Avoid sharing phone numbers or IDs.",
-          )}
-        </small>
-      )}
-
       {err && (
-        <p role="alert" className="alert" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <p
+          role="alert"
+          className="alert"
+          style={{ display: "flex", alignItems: "center", gap: 8 }}
+        >
           <AlertCircle size={16} aria-hidden="true" />
           {err}
         </p>
       )}
 
-      {(raw || listening) && (
-        <div className="stack" style={{ gap: 10 }}>
-          <label>
-            {t("Nội dung đã nghe (có thể sửa lại bằng bàn phím)", "Transcript (editable)")}
-            <textarea
-              rows={2}
-              value={raw}
-              onChange={(e) => updateRaw(e.target.value)}
-              placeholder={VOICE_SAMPLES[0].transcript}
-            />
-          </label>
-          {parsed && (
-            <div className="note stack" style={{ gap: 6 }}>
-              <strong>
-                {t("Thông tin trích xuất dự kiến (chưa tự xác nhận kỹ năng):", "Extracted draft fields (skills still need confirmation):")}
-              </strong>
-              <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-                <span className="tag">
-                  {t("Khu vực:", "Area:")} {parsed.area || t("Chưa rõ", "Unspecified")}
-                </span>
-                <span className="tag">
-                  {t("Kinh nghiệm:", "Work:")} {parsed.occupation || t("Theo lời kể", "From text")}
-                </span>
-                <span className="tag">
-                  {t("Ngân sách:", "Budget:")}{" "}
-                  {parsed.budget !== null ? money(parsed.budget) : t("Chưa rõ", "Unspecified")}
-                </span>
-                <span className="tag">
-                  {t("Khung giờ:", "Schedule:")} {parsed.availability || t("Chưa rõ", "Unspecified")}
-                </span>
-                {parsed.constraints.map((c) => (
-                  <span key={c} className="tag warn">
-                    {c}
-                  </span>
-                ))}
-              </div>
-              {parsed.timeNote && <small>{parsed.timeNote}</small>}
-              {parsed.licenceWarning && (
-                <small style={{ color: "var(--orange)", fontWeight: 600 }}>
-                  {parsed.licenceWarning}
-                </small>
+      <div className="stack" style={{ gap: 10 }}>
+        <label>
+          {t(
+            "Kể bằng chữ hoặc sửa nội dung đã nghe",
+            "Type here or edit your transcript",
+          )}
+          <textarea
+            rows={2}
+            maxLength={500}
+            readOnly={listening}
+            value={raw}
+            onChange={(e) => updateRaw(e.target.value)}
+            placeholder={VOICE_SAMPLES[0].transcript}
+          />
+        </label>
+        {parsed && (
+          <div className="note stack" style={{ gap: 6 }}>
+            <strong>
+              {t(
+                "Thông tin trích xuất dự kiến (chưa tự xác nhận kỹ năng):",
+                "Extracted draft fields (skills still need confirmation):",
               )}
-              {parsed.clarification && (
-                <small style={{ color: "var(--blue)", fontWeight: 600 }}>
-                  {t("Cần làm rõ thêm:", "Quick follow-up:")} {parsed.clarification}
-                </small>
-              )}
-              <div className="row" style={{ marginTop: 4 }}>
+            </strong>
+            <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+              <span className="tag">
+                {t("Khu vực:", "Area:")}{" "}
+                {parsed.area || t("Chưa rõ", "Unspecified")}
+              </span>
+              <span className="tag">
+                {t("Kinh nghiệm:", "Work:")}{" "}
+                {parsed.occupation || t("Theo lời kể", "From text")}
+              </span>
+              <span className="tag">
+                {t("Ngân sách:", "Budget:")}{" "}
+                {parsed.budget !== null
+                  ? money(parsed.budget)
+                  : t("Chưa rõ", "Unspecified")}
+              </span>
+              <span className="tag">
+                {t("Khung giờ:", "Schedule:")}{" "}
+                {parsed.availability || t("Chưa rõ", "Unspecified")}
+              </span>
+              {parsed.constraints.map((c) => (
+                <span key={c} className="tag warn">
+                  {c}
+                </span>
+              ))}
+            </div>
+            {parsed.timeNote && <small>{parsed.timeNote}</small>}
+            {parsed.licenceWarning && (
+              <small style={{ color: "var(--orange)", fontWeight: 600 }}>
+                {parsed.licenceWarning}
+              </small>
+            )}
+            {parsed.clarification && (
+              <small style={{ color: "var(--blue)", fontWeight: 600 }}>
+                {t("Cần làm rõ thêm:", "Quick follow-up:")}{" "}
+                {parsed.clarification}
+              </small>
+            )}
+            <div className="row" style={{ marginTop: 4 }}>
+              <Button
+                type="button"
+                size="sm"
+                disabled={listening}
+                onClick={() => {
+                  onApply(parsed);
+                }}
+              >
+                <Check size={15} />
+                {t("Xác nhận & điền vào hồ sơ", "Confirm & fill profile")}
+              </Button>
+              {canRead && (
                 <Button
                   type="button"
                   size="sm"
-                  onClick={() => {
-                    onApply(parsed);
-                  }}
+                  variant="outline"
+                  disabled={listening}
+                  onClick={speakBack}
                 >
-                  <Check size={15} />
-                  {t("Xác nhận & điền vào hồ sơ", "Confirm & fill profile")}
-                </Button>
-                <Button type="button" size="sm" variant="outline" onClick={speakBack}>
                   <Volume2 size={15} />
                   {t("Nghe lại", "Read aloud")}
                 </Button>
-              </div>
+              )}
             </div>
-          )}
-        </div>
-      )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

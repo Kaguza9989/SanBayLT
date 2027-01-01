@@ -66,7 +66,7 @@ const WORD_NUM: Record<string, number> = {
 
 export function parseBudgetVnd(clean: string): number | null {
   // Numeric millions: "3,5 trieu", "3.5 tr", "3 trieu ruoi"
-  const numMil = clean.match(/(\d+(?:[.,]\d{1,2})?)\s*(?:trieu|tr)(?:\s*ruoi)?/);
+  const numMil = clean.match(/(\d+(?:[.,]\d{1,2})?)\s*(?:trieu|tr)\b(?:\s*ruoi)?/);
   if (numMil) {
     const base = parseFloat(numMil[1].replace(",", "."));
     const hasHalf = /ruoi/.test(numMil[0]) && !/[.,]/.test(numMil[1]);
@@ -74,7 +74,7 @@ export function parseBudgetVnd(clean: string): number | null {
   }
   // Spoken Vietnamese millions: "ba trieu", "hai trieu ruoi", "ba trieu nam tram"
   const wordMil = clean.match(
-    /\b(mot|hai|ba|bon|tu|nam|sau|bay|tam|chin|muoi)\s*(?:trieu|tr)(?:\s*(ruoi|(mot|hai|ba|bon|nam|sau|bay|tam|chin)\s*tram))?/,
+    /\b(mot|hai|ba|bon|tu|nam|sau|bay|tam|chin|muoi)\s*(?:trieu|tr)\b(?:\s*(ruoi|(mot|hai|ba|bon|nam|sau|bay|tam|chin)\s*tram))?/,
   );
   if (wordMil) {
     let val = WORD_NUM[wordMil[1]] * 1_000_000;
@@ -82,6 +82,8 @@ export function parseBudgetVnd(clean: string): number | null {
     else if (wordMil[3]) val += WORD_NUM[wordMil[3]] * 100_000;
     return val;
   }
+  const hundreds = clean.match(/\b([1-9]|mot|hai|ba|bon|nam|sau|bay|tam|chin)\s+tram\s+(?:nghin|ngan)\b/);
+  if (hundreds) return (WORD_NUM[hundreds[1]] ?? Number(hundreds[1])) * 100_000;
   // Numeric thousands: "500 nghin", "800 ngan", "500k"
   const numK = clean.match(/(\d{2,4})\s*(?:nghin|ngan|k)\b/);
   if (numK) return parseInt(numK[1], 10) * 1_000;
@@ -92,37 +94,38 @@ export function parseVoiceTranscript(raw: string): VoiceExtracted {
   const transcript = raw.trim();
   const c = norm(transcript);
 
+  // A list following a denial stays negative up to a new positive
+  // statement. Don't treat a goal as an occupation or a certificate.
+  const affirmed = c.split(/[.!?;]|\b(?:nhung|tuy nhien)\b|,(?=\s*(?:(?:toi|chu|chi|em|minh)\s+)?(?:da|tung|muon|co|o|hien|dang|truoc)\b)/)
+    .map(clause => clause.split(/\b(?:khong|chua|ko|chang)\b/)[0]).join(" ");
+  const history = affirmed.split(/\b(?:muon|dinh|mong|tim viec|du kien|du dinh)\b/)[0];
   // 1. Area extraction
   let area = "";
-  if (c.includes("loc an") || c.includes("binh son")) area = "Lộc An – Bình Sơn";
-  else if (c.includes("nhon trach")) area = "Nhơn Trạch";
-  else if (c.includes("trang bom")) area = "Trảng Bom";
-  else if (c.includes("bien hoa")) area = "Biên Hòa";
-  else if (c.includes("long thanh")) area = "Long Thành";
-  else if (c.includes("cam my")) area = "Cẩm Mỹ";
+  if (affirmed.includes("loc an") || affirmed.includes("binh son")) area = "Lộc An – Bình Sơn";
+  else if (affirmed.includes("nhon trach")) area = "Nhơn Trạch";
+  else if (affirmed.includes("trang bom")) area = "Trảng Bom";
+  else if (affirmed.includes("bien hoa")) area = "Biên Hòa";
+  else if (affirmed.includes("long thanh")) area = "Long Thành";
+  else if (affirmed.includes("cam my")) area = "Cẩm Mỹ";
 
   // 2. Occupation & interests
   let occupation = "";
-  if (c.includes("lam vuon") || c.includes("trong tieu") || c.includes("lam nong"))
+  if (/\b(lam vuon|trong tieu|lam nong)\b/.test(history))
     occupation = "Làm vườn / Nông nghiệp";
-  else if (c.includes("phu kho") || c.includes("dong goi"))
+  else if (/\b(phu kho|dong goi)\b/.test(history))
     occupation = "Phụ kho / Đóng gói nông sản";
-  else if (c.includes("xe tai") || c.includes("cho hang") || c.includes("tai xe"))
+  else if (/\b(xe tai|cho hang|tai xe)\b/.test(history))
     occupation = "Chở hàng / Lái xe tải nhỏ";
-  else if (c.includes("ban hang") || c.includes("tap hoa"))
-    occupation = "Bán hàng";
-  else if (c.includes("cong nhan")) occupation = "Công nhân sản xuất";
+  else if (/\b(ban hang|tap hoa)\b/.test(history)) occupation = "Bán hàng";
+  else if (/\bcong nhan\b/.test(history)) occupation = "Công nhân sản xuất";
 
   let interests = "";
-  if (c.includes("kho van") || c.includes("kho") || c.includes("xe tai") || c.includes("cho hang"))
-    interests = "Kho vận";
-  else if (c.includes("mat dat") || c.includes("nha ga") || c.includes("hanh khach"))
-    interests = "Dịch vụ mặt đất";
-  else if (c.includes("ky thuat") || c.includes("bao tri"))
-    interests = "Kỹ thuật hàng không";
+  if (/\b(kho van|kho|xe tai|cho hang)\b/.test(affirmed)) interests = "Kho vận";
+  else if (/\b(mat dat|nha ga|hanh khach)\b/.test(affirmed)) interests = "Dịch vụ mặt đất";
+  else if (/\b(ky thuat|bao tri)\b/.test(affirmed)) interests = "Kỹ thuật hàng không";
 
   // 3. Budget
-  const budget = parseBudgetVnd(c);
+  const budget = parseBudgetVnd(affirmed);
 
   // 4. Three distinct 22:00 / shift constraints (Section 10)
   let timeConstraint: TimeConstraintKind = "none";
@@ -145,11 +148,11 @@ export function parseVoiceTranscript(raw: string): VoiceExtracted {
     timeNote = "Không muốn làm việc sau 22:00 (ưu tiên ca ngày hoặc ca kết thúc trước 22:00).";
     availability = "Ban ngày";
     constraints.push("Không làm sau 22:00");
-  } else if (c.includes("buoi toi")) {
+  } else if (affirmed.includes("buoi toi")) {
     availability = "Buổi tối";
-  } else if (c.includes("cuoi tuan")) {
+  } else if (affirmed.includes("cuoi tuan")) {
     availability = "Cuối tuần";
-  } else if (c.includes("ban ngay") || c.includes("buoi sang")) {
+  } else if (affirmed.includes("ban ngay") || affirmed.includes("buoi sang")) {
     availability = "Ban ngày";
   }
 
@@ -165,7 +168,7 @@ export function parseVoiceTranscript(raw: string): VoiceExtracted {
 
   // 6. Short clarification question if key constraints are ambiguous
   let clarification = "";
-  if (!area && !budget) {
+  if (!area && budget === null) {
     clarification = "Bạn ở khu vực nào quanh Long Thành và có thể dành khoảng bao nhiêu tiền để học nghề?";
   } else if (c.includes("22") && timeConstraint === "none") {
     clarification = "Mốc 22 giờ bạn nêu là không muốn làm việc sau 22:00, phải về đến nhà trước 22:00, hay không thể bắt đầu ca lúc 22:00?";

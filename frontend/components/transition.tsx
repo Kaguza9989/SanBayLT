@@ -1,12 +1,10 @@
 "use client";
-import { useState, useEffect, useSyncExternalStore } from "react";
-import { readPlan, subscribePlan, setPlan } from "@/lib/active-plan";
+import { useState, useEffect, useRef } from "react";
 import { api } from "@/lib/client";
 import { type Profile, type Result, money } from "@/lib/types";
 import {
   params,
   defaults,
-  example,
   income,
   type Cash,
   type Schedule,
@@ -17,26 +15,20 @@ import { Planner, Passport, barriers, QrSvg } from "./planner";
 import { OpportunityGapPanel } from "./opportunity-gap";
 import { WhatIfPanel } from "./what-if";
 import { Button } from "./ui/button";
-import { Loading } from "./common";
 import s from "./transition.module.css";
 
 const beats = [
   "Một gia đình ở Lộc An – Bình Sơn",
   "Từ làm nông đến kho vận",
+  "Nghề nào tận dụng được kinh nghiệm ấy?",
   "Học nghề có vừa túi tiền?",
   "Tan ca rồi, về bằng cách nào?",
-  "Thử thay đổi giờ đón",
   "Cùng ngân sách, thêm bao nhiêu cơ hội?",
+  "Từ cánh đồng đến cánh bay.",
 ];
-const phases = [
-  "Mở đầu",
-  "Vấn đề",
-  "Lộ trình & chi phí",
-  "Rào cản thực tế",
-  "Giải pháp ShiftWay",
-  "Kết quả & kết luận",
-];
+const phases = ["Hồ sơ mô phỏng", "Kỹ năng có thể chuyển đổi", "Nghề và điều kiện", "Chi phí và thu nhập", "Thử đổi lịch", "Hỗ trợ cộng đồng", "Bước tiếp theo"];
 
+type Snapshot = { p: Params; c: Cash; revision?: Result; idx: number };
 
 type Props = {
   profile: Profile;
@@ -45,6 +37,7 @@ type Props = {
   step?: number;
   rejected?: string[];
   onInteract?: () => void;
+  onPending?: (pending: boolean) => void;
 };
 
 export function Transition({
@@ -54,16 +47,30 @@ export function Transition({
   step,
   rejected = [],
   onInteract,
+  onPending,
 }: Props) {
   const job = result.matches.find((j) => j.id === result.target)!;
-  const [baselineP] = useState(() => params(job));
+  const [initial] = useState(() => params(job));
+  const [baselineP] = useState(() => ({...initial, delay: 0, shuttle: 0}));
   const [baselineC] = useState(() => defaults(job, profile.budget));
-  const [p, set] = useState(() => params(job)),
-    [cash, setCash] = useState<Cash>(() => defaults(job, profile.budget)),
-    [historyStack, setHistoryStack] = useState<{ p: Params; c: Cash }[]>([]);
-  const [data, receive] = useState<{ request: Params; cases: Schedule[] }>(),
+  const [p, set] = useState(initial),
+    [cash, setCash] = useState<Cash>(baselineC),
+    [historyStack, setHistoryStack] = useState<Snapshot[]>([]);
+  const baselineRef = useRef<Schedule | undefined>(undefined);
+  const skillRequest = useRef<AbortController | null>(null);
+  const [data, receive] = useState<{ request: Params; cases: Schedule[]; baseline: Schedule }>(),
     [idx, choose] = useState(3),
     [tab, open] = useState(0);
+  useEffect(()=>{
+    if(step!==undefined || location.pathname!=="/shiftway") return;
+    const sync = () => {
+      const index=({ "#income":2,"#policy":3,"#passport":5,"#compare":4 } as Record<string,number>)[location.hash];
+      if(index!==undefined) open(index);
+    };
+    const frame=requestAnimationFrame(sync);
+    window.addEventListener("hashchange",sync);
+    return ()=>{cancelAnimationFrame(frame);window.removeEventListener("hashchange",sync);};
+  },[step]);
   const [error, fail] = useState(""),
     [retry, again] = useState(0),
     [revision, changeRevision] = useState<Result>(),
@@ -73,16 +80,22 @@ export function Transition({
   useEffect(() => {
     const c = new AbortController();
     const timer = setTimeout(() => {
-      api<Schedule[]>("shiftway", p, "POST", c.signal)
-        .then((cases) => {
+      // A in each response reflects that request, including changed work
+      // hours and capacity. Preserve A from the original input for What If.
+      const calculate = async (input: Params) => {
+        const cases = await api<Schedule[]>("shiftway", input, "POST", c.signal);
+        if (!Array.isArray(cases) || cases.length !== 4 ||
+          cases.some((x, i) => x.key !== "ABCD"[i] || !x.methods?.[2] || !x.work || !x.lesson))
+          throw Error("Thiếu kết quả lịch trình.");
+        return cases;
+      };
+      const now = calculate(p);
+      const original = baselineRef.current ?? (p === initial ? now : calculate(initial)).then(rows => rows[0]);
+      Promise.all([now, original])
+        .then(([cases, baseline]) => {
           if (c.signal.aborted) return;
-          if (
-            !Array.isArray(cases) ||
-            cases.length !== 4 ||
-            cases.some((x) => !x.methods?.[2] || !x.work || !x.lesson)
-          )
-            throw Error("Thiếu kết quả lịch trình.");
-          receive({ request: p, cases });
+          baselineRef.current = baseline;
+          receive({ request: p, cases, baseline });
           fail("");
         })
         .catch((e) => {
@@ -93,46 +106,70 @@ export function Transition({
       clearTimeout(timer);
       c.abort();
     };
-  }, [p, retry]);
+  }, [p, retry, initial]);
+  useEffect(() => () => skillRequest.current?.abort(), []);
 
   const guided = step !== undefined;
-  const current = step === 3 ? 0 : idx;
-  const item = data?.cases[current],
-    baseline = data?.cases[0],
-    base = income(p, cash, 100);
+  const current = idx;
+  const ready = data?.request === p && !error;
+  const item = ready ? data.cases[current] : undefined;
+  const baseline = data?.baseline;
+  const base = income(p, cash, 100);
+  const next = revision?.matches.find((j) => j.id === job.id);
+  const active = next ?? job;
+  const activeResult = revision ?? result;
+  const effective = {
+    ...p,
+    delay: current === 0 || current === 2 ? 0 : p.delay,
+    shuttle: current === 0 || current === 1 ? 0 : p.shuttle,
+  };
+  useEffect(() => { onPending?.(!ready || busy); }, [ready, busy, onPending]);
 
   function pushHistory() {
-    setHistoryStack((h) => [...h.slice(-14), { p, c: cash }]);
+    setHistoryStack((h) => [...h.slice(-14), { p, c: cash, revision, idx }]);
+    onInteract?.();
+    skillRequest.current?.abort();
+    wait(false);
+    setMatchError("");
   }
 
   function update(k: Exclude<keyof Params, "service" | "holiday" | "conflict">, value: number) {
-    onInteract?.();
     pushHistory();
-    set((old) => ({ ...old, [k]: value, ...(k === "weeks" && !value ? { tuition: 0 } : {}) }));
-    choose(3);
+    // Keep the fee while training is suspended. The income and allocation
+    // functions ignore training costs when weeks is zero.
+    if (["budget", "seats", "bus", "cap"].includes(k)) {
+      set({...p, [k]:value});
+    } else {
+      set({...effective, [k]:value});
+      choose(3);
+    }
     fail("");
   }
 
-  function patch(next: Partial<Params>) {
-    onInteract?.();
+  function patch(changes: Partial<Params>) {
     pushHistory();
-    set((old) => ({ ...old, ...next }));
-    choose(next.delay === 0 && next.shuttle === 0 ? 0 : 3);
+    set({...effective, ...changes});
+    choose(changes.delay === 0 && changes.shuttle === 0 ? 0 : 3);
     fail("");
   }
 
   function updateCash(nextCash: Cash) {
-    onInteract?.();
     pushHistory();
     setCash(nextCash);
   }
 
   function undo() {
-    const prev = historyStack[historyStack.length - 1];
+    const prev = historyStack.at(-1);
     if (!prev) return;
+    skillRequest.current?.abort();
+    wait(false);
+    setMatchError("");
+    fail("");
     setHistoryStack((h) => h.slice(0, -1));
     set(prev.p);
     setCash(prev.c);
+    choose(prev.idx);
+    changeRevision(prev.revision);
   }
 
   function resetWhatIf() {
@@ -140,14 +177,15 @@ export function Transition({
     set(baselineP);
     setCash(baselineC);
     changeRevision(undefined);
-    choose(3);
+    fail("");
+    choose(0);
   }
-
-  const ready = data?.request === p;
-  const next = revision?.matches.find((j) => j.id === job.id);
 
   async function addSkills() {
     onInteract?.();
+    const controller = new AbortController();
+    skillRequest.current?.abort();
+    skillRequest.current = controller;
     wait(true);
     setMatchError("");
     try {
@@ -160,27 +198,33 @@ export function Transition({
         mode: job.plan.mode,
         demo,
         rejected: rejected.filter((x) => !job.missing.includes(x)),
-      });
-      if (!proposed.matches.some((x) => x.id === job.id))
-        throw Error("Nghề không còn trong danh mục.");
+      }, "POST", controller.signal);
+      if(controller.signal.aborted) return;
+      const updated = proposed.matches.find((x) => x.id === job.id);
+      if (!updated) throw Error("Nghề không còn trong danh mục.");
+      skillRequest.current = null;
+      pushHistory();
       changeRevision(proposed);
+      set({...p, weeks: updated.plan.weeks, tuition: updated.plan.cost});
+      fail("");
     } catch (e) {
-      setMatchError((e as Error).message);
+      if (!controller.signal.aborted) setMatchError((e as Error).message);
     } finally {
-      wait(false);
+      if (!controller.signal.aborted) wait(false);
     }
   }
 
-  const travel = !error && item && (
+  const travel = !error && data && (
     <Transit
       key={step}
-      item={item}
+      item={data.cases[current]}
       baseline={baseline}
-      p={p}
+      p={effective}
+      pending={!ready}
       update={update}
       patch={patch}
       area={profile.area}
-      schoolArea={Array.from(new Set(job.plan.courses.map((v) => v.area))).join(
+      schoolArea={Array.from(new Set(active.plan.courses.map((v) => v.area))).join(
         ", ",
       )}
       workArea={job.area}
@@ -191,6 +235,7 @@ export function Transition({
   const policy = !error && data && (
     <Policy
       cases={data.cases}
+      pending={!ready}
       p={p}
       current={current}
       choose={(i) => {
@@ -208,7 +253,7 @@ export function Transition({
         <h3>
           {job.title} · {job.score}/100
         </h3>
-        <small>{result.model} · Điểm phù hợp, không phải xác suất tuyển.</small>
+        <small>Điểm so khớp kỹ năng và điều kiện, không phải xác suất tuyển.</small>
       </div>
       <div className={s.skillMeter}>
         <div className="between">
@@ -236,7 +281,7 @@ export function Transition({
         Điều kiện · {job.education || "Cần hỏi nơi tuyển"} ·{" "}
         {job.required.join(", ")}
       </p>
-      {job.missing.length > 0 && (
+      {job.missing.length > 0 && !next && (
         <div>
           <Button disabled={busy} onClick={addSkills}>
             {busy ? "Đang tính…" : "Thử bổ sung kỹ năng còn thiếu"}
@@ -298,9 +343,9 @@ export function Transition({
   if (guided)
     return (
       <div className={s.workspace}>
-        <div className={s.storyHead}>
+        <div key={step} className={s.storyHead}>
           <span className={s.phaseTag}>
-            Bước {step + 1}/6 · {phases[step]}
+            Bước {step + 1}/7 · {phases[step]}
           </span>
           <h1>{beats[step]}</h1>
         </div>
@@ -316,13 +361,21 @@ export function Transition({
             </p>
           </div>
         ) : step === 1 ? (
-          comparison
-        ) : step === 2 ? (
           <div className={s.side}>
-            <p>{job.plan.courses.map((c) => c.title).join(" → ")}</p>
+            <p>Kinh nghiệm quản lý vật tư có thể dùng khi kiểm đếm hàng trong kho. Biết vận hành thiết bị là điểm khởi đầu để học quy trình làm việc an toàn.</p>
+            <div className={s.summary}>
+              {result.skills.map((skill) => <div key={skill}><small>Kỹ năng đã xác nhận</small><b>{skill}</b></div>)}
+            </div>
+            <p>Chỉ tính kỹ năng đã xác nhận. Biết vận hành thiết bị chưa thay thế được chứng chỉ nghề.</p>
+          </div>
+        ) : step === 2 ? (
+          comparison
+        ) : step === 3 ? (
+          <div className={s.side}>
+            <p>{active.plan.courses.map((c) => c.title).join(" → ") || (active.plan.feasible ? "Không cần học thêm theo danh mục mẫu." : "Chưa tìm được lộ trình đầy đủ.")}</p>
             <div className={s.summary}>
               <div>
-                {p.weeks} tuần học<b>{money(p.tuition)}</b>
+                {p.weeks} tuần học<b>{money(base.tuition)}</b>
               </div>
               <div>
                 Học, vé và thu nhập giảm<b>{money(base.gross)}</b>
@@ -331,25 +384,25 @@ export function Transition({
                 Chênh lệch ròng / tháng<b>{base.monthly === null ? "Chưa rõ" : money(base.monthly)}</b>
               </div>
             </div>
+            <p>Quỹ ban đầu {money(cash.reserve)}. {base.gap ? "Cần thêm " + money(base.gap) : "Đủ chi trả trong thời gian học theo giả định"}. {base.payback !== null && base.payback > 0 && "Dự kiến hoàn vốn sau " + base.payback + " tháng kể từ khi học xong."}</p>
             <p>
               Thu nhập giả định {money(cash.current)} → {cash.expected === null ? "Chưa rõ" : money(cash.expected)}.
-              Mỗi tháng học giảm {money(cash.lost)}. Vé {money(p.fare)}/lượt, 3
+              Giảm {money(base.loss)} trong thời gian học. Vé {money(p.fare)}/lượt, 3
               buổi học/tuần, 22 ca/tháng.
             </p>
           </div>
         ) : (
           <>
             {status}
-            {step === 5 ? (
+            {step === 5 ? policy : step === 6 ? item && (
               <>
-                {policy}
                 <div
                   className="panel between"
                   style={{ padding: "14px 18px", gap: 14, flexWrap: "wrap" }}
                   aria-label="Tóm tắt Passport và mã QR kết thúc hành trình"
                 >
                   <div className="stack" style={{ gap: 4, flex: 1, minWidth: 220 }}>
-                    <strong>TerraWing Passport · {job.title} (Kịch bản {item?.key ?? "D"})</strong>
+                    <strong>TerraWing Passport · {job.title} (Kịch bản {item.key})</strong>
                     <small>
                       Quét mã mẫu không chứa dữ liệu cá nhân để mở lại demo, hoặc xem bản in A4 30–60–90 ngày trong ShiftWay.
                     </small>
@@ -358,7 +411,7 @@ export function Transition({
                     </h3>
                   </div>
                   <QrSvg
-                    value={`https://aerolink-dntu.vercel.app/demo?ref=${encodeURIComponent(job.id)}-${encodeURIComponent(item?.key ?? "D")}`}
+                    value={`https://aerolink-dntu.vercel.app/demo?ref=${encodeURIComponent(job.id)}-${encodeURIComponent(item.key)}`}
                     size={104}
                   />
                 </div>
@@ -374,7 +427,7 @@ export function Transition({
   return (
     <section id="shiftway" className={"panel no-print " + s.workspace}>
       <div>
-        <small>DNTU SKYROOTS　/　MÔ PHỎNG</small>
+        <small>Dữ liệu mô phỏng · Lịch và giá vé giả định</small>
         <h2>Khả năng tiếp cận việc làm theo ca</h2>
         <p>
           {job.title} ·{" "}
@@ -410,10 +463,7 @@ export function Transition({
             <input
               type="checkbox"
               checked={p.service}
-              onChange={() => {
-                set({ ...p, service: !p.service });
-                fail("");
-              }}
+              onChange={() => patch({service: !p.service})}
             />{" "}
             Có dữ liệu lịch xe
           </label>
@@ -439,10 +489,10 @@ export function Transition({
       )}
       {tab === 1 && (
         <OpportunityGapPanel
-          job={job}
+          job={active}
           profile={profile}
           item={item}
-          p={p}
+          p={effective}
           c={cash}
           onOpenWhatIf={() => open(4)}
         />
@@ -455,7 +505,7 @@ export function Transition({
         <WhatIfPanel
           job={job}
           result={result}
-          p={p}
+          p={effective}
           c={cash}
           baselineP={baselineP}
           baselineC={baselineC}
@@ -474,17 +524,18 @@ export function Transition({
       )}
       {tab === 5 && ready && item && (
         <Passport
-          job={job}
-          result={result}
+          job={active}
+          result={activeResult}
           profile={profile}
           item={item}
-          p={p}
+          hypothetical={!!next}
+          p={effective}
           c={cash}
         />
       )}
       {item && ready && tab !== 5 && (
         <p className={s.note} aria-live="polite">
-          Kịch bản {item.key} · {barriers(job, item, p, cash)}
+          Kịch bản {item.key} · {next && "Giả định đã bổ sung kỹ năng · "}{barriers(active, item, effective, cash)}
         </p>
       )}
       <small>
@@ -493,328 +544,6 @@ export function Transition({
           Xem nguồn và giới hạn ↗
         </a>
       </small>
-    </section>
-  );
-}
-
-export function Sample({
-  story = false,
-  exit,
-}: {
-  story?: boolean;
-  exit?: () => void;
-}) {
-  const [result, store] = useState<Result>(),
-    [error, fail] = useState(""),
-    [retry, refresh] = useState(0);
-  const [seconds, seek] = useState(0),
-    [durationMode, setDurationMode] = useState<90 | 30>(90),
-    [playing, play] = useState(story),
-    [liveMode, setLiveMode] = useState(false),
-    [cycle, reset] = useState(0);
-  const [useSaved, setUseSaved] = useState(false);
-
-  const activePlan = useSyncExternalStore(subscribePlan, readPlan, () => null);
-  const savedPlan = story ? null : activePlan;
-
-  const stepSec = durationMode / 6;
-  const step = Math.min(5, Math.floor(seconds / stepSec));
-
-  useEffect(() => {
-    const c = new AbortController();
-    api<Result>(
-      "demo/match",
-      { demo: true, profile: example, target: example.target, mode: "cost" },
-      "POST",
-      c.signal,
-    )
-      .then((r) => {
-        if (!r.matches?.some((j) => j.id === r.target))
-          throw Error("Chưa có kết quả phù hợp.");
-        if (!c.signal.aborted) store(r);
-      })
-      .catch((e) => {
-        if (!c.signal.aborted) fail(e.message);
-      });
-    return () => c.abort();
-  }, [retry]);
-
-  const running = playing && !!result && seconds < durationMode;
-  useEffect(() => {
-    if (!running) return;
-    const start = performance.now();
-    let ticks = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    const advance = () => {
-      const now = performance.now();
-      const elapsed = Math.floor((now - start) / 1000);
-      const delta = elapsed - ticks;
-      if (delta > 0) seek((previous) => Math.min(durationMode, previous + delta));
-      ticks = elapsed;
-      timer = setTimeout(
-        advance,
-        Math.max(1, start + (ticks + 1) * 1000 - now),
-      );
-    };
-    timer = setTimeout(advance, 1000);
-    return () => clearTimeout(timer);
-  }, [running, cycle, durationMode]);
-
-  useEffect(() => {
-    if (!story) return;
-    const handle = (event: KeyboardEvent) => {
-      if (
-        event.target instanceof HTMLElement &&
-        (event.target.closest("input,select,a,textarea,summary") ||
-          (event.key === " " && event.target.closest("button")))
-      )
-        return;
-      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-        event.preventDefault();
-        play(false);
-        seek(
-          Math.max(
-            0,
-            Math.min(
-              stepSec * 5,
-              stepSec * (step + (event.key === "ArrowRight" ? 1 : -1)),
-            ),
-          ),
-        );
-      } else if (event.key === " ") {
-        event.preventDefault();
-        setLiveMode(false);
-        play((v) => !v);
-      } else if (event.key >= "1" && event.key <= "6") {
-        event.preventDefault();
-        play(false);
-        seek((Number(event.key) - 1) * stepSec);
-      } else if (event.key.toLowerCase() === "r" && !event.ctrlKey && !event.metaKey) {
-        event.preventDefault();
-        setLiveMode(false);
-        reset((c) => c + 1);
-        seek(0);
-        play(true);
-      }
-    };
-    window.addEventListener("keydown", handle);
-    return () => window.removeEventListener("keydown", handle);
-  }, [story, step, stepSec]);
-
-  if (!story && !result && !error)
-    return (
-      <section
-        className={"panel " + s.workspace}
-        style={{ minHeight: "76svh" }}
-      >
-        <div>
-          <small>DNTU SKYROOTS　/　MÔ PHỎNG</small>
-          <h2>Khả năng tiếp cận việc làm theo ca</h2>
-          <p>Đang đối chiếu kỹ năng và lộ trình học…</p>
-        </div>
-        <Loading />
-      </section>
-    );
-
-  if (!story && result) {
-    const activeProfile = useSaved && savedPlan ? savedPlan.profile : example;
-    const activeResult = useSaved && savedPlan ? savedPlan.result : result;
-    const savedJob = savedPlan?.result.matches.find(
-      (j) => j.id === savedPlan.result.target,
-    );
-    return (
-      <div className="stack">
-        {savedPlan && savedJob && (
-          <div className="note between">
-            <span>
-              {useSaved
-                ? `Đang dùng hồ sơ từ Tư vấn AI: ${savedJob.title} (${savedPlan.profile.area || savedJob.area})`
-                : `Có sẵn hồ sơ bạn vừa phân tích: ${savedJob.title} (${savedPlan.profile.area || savedJob.area})`}
-            </span>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => setUseSaved((v) => !v)}
-            >
-              {useSaved ? "Quay về hồ sơ mẫu" : "Áp dụng hồ sơ của bạn"}
-            </Button>
-            <small>Hồ sơ tạm chỉ giữ khi điều hướng trong trang. Tải lại sẽ bỏ hồ sơ này.</small>
-            <Button size="sm" variant="outline" onClick={() => {
-              setUseSaved(false);
-              setPlan(null);
-            }}>Bỏ hồ sơ tạm</Button>
-          </div>
-        )}
-        <Transition
-          key={useSaved && savedPlan ? "saved-" + activeResult.target : "sample"}
-          result={activeResult}
-          profile={activeProfile}
-          demo={!(useSaved && savedPlan)}
-          rejected={useSaved ? savedPlan?.rejected : undefined}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <section className={"panel " + s.workspace}>
-      <div className="between">
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <strong>
-            DNTU SKYROOTS　/　MÔ PHỎNG {story && ` · ${seconds} / ${durationMode} s`}
-          </strong>
-          {story && (
-            <div className="row" style={{ gap: 4 }}>
-              <Button
-                size="sm"
-                variant={durationMode === 90 ? "default" : "outline"}
-                onClick={() => {
-                  setDurationMode(90);
-                  seek(step * 15);
-                }}
-              >
-                90 giây
-              </Button>
-              <Button
-                size="sm"
-                variant={durationMode === 30 ? "default" : "outline"}
-                onClick={() => {
-                  setDurationMode(30);
-                  seek(step * 5);
-                }}
-              >
-                Rút gọn 30 giây
-              </Button>
-            </div>
-          )}
-          {liveMode && (
-            <span className="tag ok">Thao tác trực tiếp · Giữ dữ liệu khi đổi bước</span>
-          )}
-        </div>
-        {story && (
-          <div className="row">
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                play(false);
-                seek((step - 1) * stepSec);
-              }}
-              disabled={!step}
-            >
-              Trước
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                setLiveMode(false);
-                if (seconds >= durationMode) {
-                  seek(0);
-                  reset(cycle + 1);
-                  play(true);
-                } else play(!playing);
-              }}
-            >
-              {seconds >= durationMode ? "Phát lại" : playing ? "Tạm dừng" : "Tiếp tục"}
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                play(false);
-                seek((step + 1) * stepSec);
-              }}
-              disabled={step === 5}
-            >
-              Sau
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                setLiveMode(false);
-                reset(cycle + 1);
-                seek(0);
-                play(true);
-              }}
-            >
-              Từ đầu
-            </Button>
-            <Button size="sm" variant="ghost" onClick={exit}>
-              Thoát kịch bản
-            </Button>
-          </div>
-        )}
-      </div>
-
-      {story && (
-        <div className={s.storyProgress} aria-hidden="true">
-          <div style={{ transform: `scaleX(${Math.min(1, seconds / durationMode)})` }} />
-        </div>
-      )}
-
-      {story && (
-        <div className={s.beats}>
-          {[
-            "Hồ sơ",
-            "Kỹ năng",
-            "Thu nhập",
-            "Ca làm",
-            "Đổi lịch",
-            "Chính sách",
-          ].map((label, i) => (
-            <button
-              type="button"
-              key={label}
-              aria-pressed={step === i}
-              onClick={() => {
-                play(false);
-                seek(i * stepSec);
-              }}
-            >
-              {i + 1} · {label}
-            </button>
-          ))}
-        </div>
-      )}
-      {error ? (
-        <div role="alert" className="alert">
-          {error}{" "}
-          <Button
-            size="sm"
-            onClick={() => {
-              fail("");
-              refresh(retry + 1);
-            }}
-          >
-            Thử lại
-          </Button>
-        </div>
-      ) : result ? (
-        <Transition
-          key={cycle}
-          result={result}
-          profile={example}
-          demo
-          step={story ? step : undefined}
-          onInteract={() => {
-            if (story && playing) {
-              play(false);
-              setLiveMode(true);
-            } else if (story) {
-              setLiveMode(true);
-            }
-          }}
-        />
-      ) : (
-        <Loading />
-      )}
-      {story && (
-        <small>
-          Phím ← → hoặc 1–6 đổi bước · Space phát/dừng · R từ đầu · Kéo trực tiếp
-          thanh trượt bất cứ lúc nào để giám khảo quan sát tác động. Dữ liệu mô phỏng.
-        </small>
-      )}
     </section>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Original } from "./local-records";
+import { careerFamilies, sampleJourney } from "@/lib/preliminary-evidence";
 import e from "@/lib/evidence.json";
 import { useApp } from "@/lib/client";
 import { useReveal } from "@/lib/use-reveal";
@@ -25,10 +25,43 @@ export function Pathway() {
   const { t } = useApp();
   return (
     <section id="pathway" className="panel stack">
+      <h2>
+        {t(
+          "Ba hướng nghề quanh Long Thành",
+          "Three job families around Long Thành",
+        )}
+      </h2>
+      <p>
+        Vị trí tại sân bay, công việc trong chuỗi cung ứng và dịch vụ ở khu vực
+        lân cận có điều kiện khác nhau. Đây là ví dụ để tra cứu, chưa xác nhận
+        tuyển dụng.
+      </p>
+      <div className="grid3">
+        {careerFamilies.map((f) => (
+          <article className={styles.family} key={f.id}>
+            <h3>{f.title}</h3>
+            <p>{f.connection}</p>
+            <b>{f.examples.join(" · ")}</b>
+            <p>{f.requirements}</p>
+            <details>
+              <summary>Nguồn về {f.title.toLowerCase()}</summary>
+              {f.sources.map((x) => (
+                <a
+                  key={x.url}
+                  className="link"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  href={x.url}
+                >
+                  {x.label} ↗
+                </a>
+              ))}
+            </details>
+          </article>
+        ))}
+      </div>
       <div className="between">
-        <h2>
-          {t("Từ làm nông đến kho vận", "From farming to warehouse work")}
-        </h2>
+        <h3>{t(sampleJourney.title, "From farming to warehouse work")}</h3>
         <span className="tag">
           {t(
             "Hồ sơ giả lập · Nguồn công khai",
@@ -37,42 +70,33 @@ export function Pathway() {
         </span>
       </div>
       <ol className={styles.steps}>
-        <li>
-          <b>01　Việc đã làm</b>
-          <p>
-            Người làm nông trong demo xác nhận quản lý vật tư và vận hành thiết
-            bị. Thao tác với máy nông nghiệp chưa chứng minh biết lái xe nâng.
-          </p>
-          <a className="link" href="/demo">
-            Thử với hồ sơ mẫu →
-          </a>
-        </li>
-        <li>
-          <b>02　Tin tại Long Thành</b>
-          <p>
-            Optima từng nêu vị trí kho – xe nâng tại KCN Lộc An – Bình Sơn. Chưa
-            rõ hạn nộp và yêu cầu chứng chỉ. Cần hỏi lại trước khi dự tuyển.
-          </p>
-          <Original id="DN01" />
-        </li>
-        <li>
-          <b>03　Nội dung cần học</b>
-          <p>
-            Xem kỹ thuật lái an toàn và xếp dỡ tại LILAMA 2. Hỏi học phí, lịch
-            thực hành và loại giấy tờ được cấp trước khi trả tiền.
-          </p>
-          <Original id="DT01" />
-        </li>
-        <li>
-          <b>04　Điều kiện khác nhau</b>
-          <p>
-            Tin Yong Miao đã hết hạn còn yêu cầu chứng chỉ, kinh nghiệm và tiếng
-            Trung. Không áp các yêu cầu này cho Optima. Học xong chưa bảo đảm có
-            việc.
-          </p>
-          <Original id="DN05" />
-        </li>
+        {sampleJourney.steps.map((step, i) => {
+          const src = sampleJourney.sources[i - 1];
+          return (
+            <li key={step.title}>
+              <b>
+                0{i + 1}　{step.title}
+              </b>
+              <p>{step.text}</p>
+              {src ? (
+                <a
+                  className="link"
+                  href={src.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {src.label} ↗
+                </a>
+              ) : (
+                <a className="link" href="/demo">
+                  Thử với hồ sơ mẫu →
+                </a>
+              )}
+            </li>
+          );
+        })}
       </ol>
+      <small>{sampleJourney.limit}</small>
     </section>
   );
 }
@@ -86,9 +110,13 @@ export function Research() {
   return (
     <section id="research" className="panel stack" ref={chart}>
       <div className="between">
-        <h2>{t("Minh chứng nghiên cứu", "Research evidence")}</h2>
-        <span className="tag">V3 · 30/12/2026</span>
+        <h2>{t("Kiểm tra bổ sung", "Additional checks")}</h2>
+        <span className="tag">Thử nghiệm trước đây · 30/12/2026</span>
       </div>
+      <p>
+        Các phép thử dưới đây dùng bộ dữ liệu và giới hạn chi khác. Không cộng
+        với số suất ở thí nghiệm phối hợp lịch.
+      </p>
       <div className={styles.options}>
         {[
           ["budget", "Suất đào tạo"],
@@ -156,8 +184,8 @@ export function Research() {
             ))}
             <small>
               Độ phù hợp tính trung bình phần kỹ năng bắt buộc đã có của người
-              được chọn. Thời gian loại bước dựng dữ liệu. Nguồn nội bộ ·
-              research/policy_v3.csv và JSON cùng tên.
+              được chọn. Thời gian loại bước dựng dữ liệu. Đội tính từ bảng kết
+              quả so sánh phân bổ suất đào tạo.
             </small>
           </details>
         </>
@@ -193,17 +221,18 @@ export function Research() {
             “ecxel”.
           </p>
           <small>
-            Nguồn nội bộ · research/holdout_v3.json, baseline_v3.json và
-            validation_v3.json. Không sử dụng lời kể cá nhân.
+            Đội đối chiếu tập kiểm tra tách riêng với kết quả ban đầu. Không sử
+            dụng lời kể cá nhân.
           </small>
         </>
       ) : (
         <>
-          <h3>12 tuần tại khu tái định cư Lộc An – Bình Sơn</h3>
+          <h3>Phương án riêng trong 12 tuần tại Lộc An – Bình Sơn</h3>
           <p>
-            Tuần 1–4 xin đồng thuận và đối chiếu với trường, doanh nghiệp. Tuần
-            5–6 thử trên máy riêng. Tuần 7–10 so sánh tin gốc và công cụ, đảo
-            thứ tự. Tuần 11–12 kiểm tra và công bố kết quả tổng hợp.
+            Dự toán theo tháng dưới đây độc lập với thí điểm 6 tuần. Tuần 1–4
+            xin đồng thuận và đối chiếu với trường, doanh nghiệp. Tuần 5–6 thử
+            trên máy riêng. Tuần 7–10 so sánh tin gốc và công cụ, đảo thứ tự.
+            Tuần 11–12 kiểm tra và công bố kết quả tổng hợp.
           </p>
           <div className={styles.cost}>
             <div>
@@ -237,8 +266,8 @@ export function Research() {
           </p>
           <small>
             Chỉ mở rộng sau khi xác nhận nguồn tại địa bàn mới, thử lại lịch học
-            và đánh giá sai lệch giữa nhóm cần hỗ trợ và nhóm tự dùng. Căn cứ dự
-            toán · docs/CHI_PHI.md.
+            và đánh giá sai lệch giữa nhóm cần hỗ trợ và nhóm tự dùng. Chi phí
+            trên là giả định của đội.
           </small>
         </>
       )}

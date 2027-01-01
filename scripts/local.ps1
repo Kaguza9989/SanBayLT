@@ -63,7 +63,11 @@ if($Action -eq 'stop'){
 }
 if($stage){
  if((Get-ProjectProcess 'api') -or (Get-ProjectProcess 'web')){throw 'Stop staging before rebuilding.'}
- & $python scripts\prepare_stage.py
+ $stageName=$env:TERRAWING_STAGE_NAME
+ if(!$stageName){$stageName='tw-local-'+[guid]::NewGuid().ToString('N').Substring(0,12)}
+ if($stageName -cnotmatch '^[A-Za-z0-9]+[A-Za-z0-9-]*$'){throw 'Invalid stage name.'}
+ $stageRoot=Join-Path $installState $stageName
+ & $python scripts\prepare_stage.py --release $stageName
  Assert-Success 'Stage sources'
  $env:BACKEND_URL='http://127.0.0.1:8110'
  $env:SITE_URL='http://localhost:3100'
@@ -71,15 +75,15 @@ if($stage){
  $env:NEXT_PUBLIC_SAMPLE='1'
  $env:OPENBLAS_NUM_THREADS='1'
  $env:OMP_NUM_THREADS='1'
- if(!(Test-Path "$run\frontend\node_modules\next\dist\bin\next")){
-  npm.cmd ci --prefix "$run\frontend" --no-audit --no-fund
+ if(!(Test-Path "$stageRoot\frontend\node_modules\next\dist\bin\next")){
+  npm.cmd ci --prefix "$stageRoot\frontend" --no-audit --no-fund
   Assert-Success 'Stage npm'
  }
- npm.cmd run build --prefix "$run\frontend"
+ npm.cmd run build --prefix "$stageRoot\frontend"
  Assert-Success 'Stage build'
- Start-ProjectProcess 'api' $python '-m uvicorn api.index:app --host 127.0.0.1 --port 8110 --no-access-log' "$run\service" 8110
+ Start-ProjectProcess 'api' $python '-m uvicorn api.index:app --host 127.0.0.1 --port 8110 --no-access-log' "$stageRoot\service" 8110
  Wait-ProjectUrl 'http://127.0.0.1:8110/api/health' 'api'
- Start-ProjectProcess 'web' (Get-Command node.exe).Source 'node_modules/next/dist/bin/next start -p 3100 -H 127.0.0.1' "$run\frontend" 3100
+ Start-ProjectProcess 'web' (Get-Command node.exe).Source 'node_modules/next/dist/bin/next start -p 3100 -H 127.0.0.1' "$stageRoot\frontend" 3100
  Wait-ProjectUrl 'http://127.0.0.1:3100' 'web'
  Write-Host 'TerraWing staging ready at http://localhost:3100'
  exit 0

@@ -92,9 +92,12 @@ test("Map layers and job, area, skill, education and course filters", async ({
   await page.getByRole("link", { name: "Danh sách", exact: true }).click();
   await expect(page).toHaveURL(/\/jobs$/);
   await page
-    .getByRole("navigation")
+    .getByRole("navigation", { name: "Điều hướng chính" })
+    .getByRole("button", { name: "Thêm" })
+    .click();
+  await page
+    .getByRole("dialog")
     .getByRole("link", { name: "Khóa học", exact: true })
-    .first()
     .click();
   const skill = page.getByLabel("Kỹ năng cần học");
   await skill.selectOption("Vận hành xe nâng");
@@ -170,7 +173,10 @@ test("Document preview cleanup and desktop preferences, menu and fullscreen", as
   await button(page, "Sáng").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.keyboard.press("Escape");
-  await button(page, "Khám phá").click();
+  await page
+    .getByRole("navigation", { name: "Điều hướng chính" })
+    .getByRole("button", { name: "Thêm" })
+    .click();
   await page
     .getByRole("dialog")
     .getByRole("link", { name: "Trình diễn 90 giây" })
