@@ -1,2 +1,5 @@
-import { Courses } from "@/components/listings";
-export default Courses;
+import { redirect } from "next/navigation";
+
+export default function CoursesRedirectPage() {
+  redirect("/jobs?tab=courses");
+}

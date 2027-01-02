@@ -12,7 +12,7 @@ import { Shell } from "@/components/shell";
 export const metadata: Metadata = {
   title: "TerraWing Đồng Nai | Từ cánh đồng đến cánh bay.",
   description:
-    "Định hướng chuyển nghề, đào tạo và kết nối việc làm quanh sân bay Long Thành.",
+    "Nền tảng AI định hướng nghề nghiệp, tính hoàn vốn chính sách tái định cư, kết nối việc làm – đào tạo nghề, chống lừa đảo và bản đồ sinh kế quanh Sân bay Quốc tế Long Thành.",
   metadataBase: new URL(
     process.env.SITE_URL ||
       (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TerraWing Đồng Nai · From Fields to Flight",
     description:
-      "DNTU SKYROOTS • Mô phỏng chuyển nghề, thu nhập và hành trình theo ca ở Long Thành.",
+      "DNTU SKYROOTS • Chuyển đổi nghề nghiệp, tính hoàn vốn đào tạo, kết nối việc làm – doanh nghiệp và chống lừa đảo tuyển dụng quanh sân bay Long Thành.",
     locale: "vi_VN",
     type: "website",
   },

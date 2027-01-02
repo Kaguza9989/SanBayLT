@@ -1,17 +1,19 @@
 "use client";
+
+import * as Dialog from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useApp } from "@/lib/client";
-import { AlertTriangle, ArrowRight, UploadCloud, X } from "lucide-react";
-import * as Dialog from "@radix-ui/react-dialog";
-import { useState } from "react";
-import { api } from "@/lib/client";
+
 export function Modal({
   title,
   close,
+  wide = false,
   children,
 }: {
   title: string;
   close: () => void;
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   const { t } = useApp();
@@ -26,7 +28,7 @@ export function Modal({
         <Dialog.Overlay className="overlay" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="modal panel stack"
+          className={`modal panel stack${wide ? " modal-wide" : ""}`}
         >
           <div className="between">
             <Dialog.Title asChild>
@@ -48,34 +50,22 @@ export function Modal({
     </Dialog.Root>
   );
 }
-export function Loading({ error }: { error?: string }) {
-  const { t } = useApp();
-  return error ? (
-    <div className="alert" role="alert">
-      <AlertTriangle />
-      {error}{" "}
-      <button onClick={() => location.reload()}>{t("Thử lại", "Retry")}</button>
-    </div>
-  ) : (
-    <div
-      className="skeleton"
-      role="status"
-      aria-label={t("Đang tải", "Loading")}
-    />
-  );
-}
+
 export function Heading({
   title,
   lead,
+  badge,
   children,
 }: {
   title: string;
   lead: string;
+  badge?: string;
   children?: React.ReactNode;
 }) {
   return (
     <div className="between heading">
       <div>
+        {badge && <span className="eyebrow">{badge}</span>}
         <h1>{title}</h1>
         <p>{lead}</p>
       </div>
@@ -83,23 +73,7 @@ export function Heading({
     </div>
   );
 }
-export function Gate() {
-  const { login, t, loading, user } = useApp();
-  return loading ? (
-    <Loading />
-  ) : (
-    <div className="panel stack">
-      <h2>
-        {user
-          ? t("Tài khoản không có quyền truy cập", "Access restricted")
-          : t("Đăng nhập để tiếp tục", "Sign in to continue")}
-      </h2>
-      <Button onClick={() => login()}>
-        {t("Đăng nhập", "Sign in")} <ArrowRight />
-      </Button>
-    </div>
-  );
-}
+
 export function Select({
   label,
   value,
@@ -109,7 +83,7 @@ export function Select({
 }: {
   label: string;
   value: string;
-  options: string[];
+  options: Array<string | { value: string; label: string }>;
   change: (v: string) => void;
   all?: string;
 }) {
@@ -118,66 +92,33 @@ export function Select({
       {label}
       <select value={value} onChange={(e) => change(e.target.value)}>
         {all !== undefined && <option value="">{all}</option>}
-        {options.map((v) => (
-          <option key={v}>{v}</option>
-        ))}
+        {options.map((opt) => {
+          const v = typeof opt === "string" ? opt : opt.value;
+          const lbl = typeof opt === "string" ? opt : opt.label;
+          return (
+            <option key={v} value={v}>
+              {lbl}
+            </option>
+          );
+        })}
       </select>
     </label>
   );
 }
-export function Upload<T>({
-  cv,
-  done,
-}: {
-  cv?: boolean;
-  done: (d: T) => void;
-}) {
-  const { t, notice } = useApp(),
-    [busy, set] = useState(false);
-  return (
-    <label className="btn outline-btn medium upload">
-      <UploadCloud />
-      {busy
-        ? t("Đang đọc…", "Reading…")
-        : cv
-          ? t("Nhập CV PDF, DOCX", "Import PDF, DOCX")
-          : t("Tải ảnh hoặc PDF", "Upload photo or PDF")}
-      <input
-        type="file"
-        disabled={busy}
-        accept={cv ? ".pdf,.docx" : ".png,.jpg,.jpeg,.pdf"}
-        onChange={async (e) => {
-          const f = e.target.files?.[0];
-          e.target.value = "";
-          if (!f) return;
-          if (f.size > 5242880)
-            return notice(t("Tệp vượt quá 5 MB", "File exceeds 5 MB"));
-          set(true);
-          const data = new FormData();
-          data.append("file", f);
-          try {
-            done(await api<T>(cv ? "cv" : "ocr", data));
-          } catch (e) {
-            notice((e as Error).message);
-          } finally {
-            set(false);
-          }
-        }}
-      />
-    </label>
-  );
-}
+
 export function Metric({
   label,
   value,
   hint,
+  tone,
 }: {
   label: string;
   value: React.ReactNode;
   hint?: string;
+  tone?: "blue" | "green" | "orange";
 }) {
   return (
-    <div className="metric">
+    <div className={`metric${tone ? ` metric-${tone}` : ""}`}>
       <span>{label}</span>
       <strong
         key={
@@ -192,6 +133,7 @@ export function Metric({
     </div>
   );
 }
+
 export function Tags({ items, tone = "" }: { items: string[]; tone?: string }) {
   return items.length ? (
     <div className="row tags">

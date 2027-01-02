@@ -12,7 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from . import auth, documents, listings, reports, shield
+from . import auth, documents, listings, reports, shield, v13
 from .auth import DB
 from .contracts import Content, MatchInput
 from .db import SessionLocal, migrate
@@ -37,7 +37,7 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     lifespan=lifespan,
 )
-for module in (auth, documents, listings, reports, shield):
+for module in (auth, documents, listings, reports, shield, v13):
     app.include_router(module.router, prefix="/api")
 
 ORIGINS = set(

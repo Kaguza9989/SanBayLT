@@ -25,9 +25,23 @@ def get(path: str, payload: dict | None = None) -> dict:
 
 
 def main() -> None:
-    for path in ("/", "/demo", "/sources", "/map", "/career"):
+    for path in (
+        "/",
+        "/career",
+        "/practice",
+        "/finance",
+        "/jobs",
+        "/shield",
+        "/map",
+        "/profile",
+        "/partner",
+        "/governance",
+        "/sources",
+        "/demo",
+    ):
         get(path)
     assert get("/api/health")["ok"]
+    assert "policyReference" in get("/api/v13/governance/summary")
     catalog = get("/api/catalog?demo=true")
     counts = {
         key: len(catalog[key]) for key in ("jobs", "courses", "sectors", "skills")
@@ -57,9 +71,6 @@ def main() -> None:
     assert plan["vs_greedy"]["trained"] == plan["trained"] - greedy["trained"]
     assert all(0 <= m["skill_fit_pct"] <= 100 for m in plan["methods"])
     print({k: plan[k] for k in ("status", "population", "trained", "spent")})
-    get("/shiftway")
-    cases = get("/api/shiftway", {})
-    assert cases[0]["work"]["back"] is None and cases[3]["work"]["back"]
     print("TerraWing smoke OK")
 
 

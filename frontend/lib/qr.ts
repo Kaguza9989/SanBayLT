@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Pure TypeScript QR Code (ISO/IEC 18004) Byte-mode generator (Versions 1..6, ECC Level M).
  * Zero external network calls, 100% deterministic offline SVG rendering.
  */

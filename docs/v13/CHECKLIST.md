@@ -1,0 +1,24 @@
+# TerraWing Đồng Nai V13 — Checklist Nghiệm Thu
+
+- [x] **0.1** Tạo kế hoạch và cấu trúc `docs/v13/`
+- [x] **0.2** Hoàn tất sao lưu V12 working tree tại `.runtime/v13-backup/v12-working-tree.zip` (1.966 tệp) & xác minh `.runtime/pgdata`
+- [x] **0.3** Xác minh nguồn chính thức Đồng Nai 2025–2026 (Sở Nội vụ hợp nhất LĐ-TB&XH `01/03/2025`; NQ `1662/NQ-UBTVQH15` xã Long Thành; QĐ `366`/`12`/`46`; NĐ `27`/`61`)
+- [x] **1.1** Giữ nguyên `0` dòng sửa đổi `airport.tsx`, `motion.css`, `lib/motion.ts`, `globals.css`
+- [x] **2.1** Tinh gọn trang chủ 5 giây (3 hành động chính, bỏ thuật ngữ kỹ thuật ở giao diện chính)
+- [x] **3.1** Alembic migration `0002` + API `/api/v13/*` hai chế độ (Trải nghiệm phiên cô lập đa thiết bị + Vận hành RBAC PostgreSQL)
+- [x] **4.1** Siêu dữ liệu nguồn đầy đủ & phân loại 5 trạng thái (`verified | reference | estimate | simulated | expired`)
+- [x] **5.1** Thuật toán định hướng nghề công bằng (bỏ 38–96% & phạt tuổi), tách 5 nhóm kỹ năng, 3 phương án tối ưu khóa học
+- [x] **6.1** Trang `/practice` với 6 bài thử nghề tương tác (bàn phím + cảm ứng + lưu hồ sơ)
+- [x] **7.1** Trang `/profile` hồ sơ kỹ năng, kế hoạch tuần/tháng & in PDF A4 *"Kế hoạch chuyển nghề cá nhân của tôi"*
+- [x] **8.1** Một hàm tính tài chính duy nhất dùng chung toàn hệ thống + 3 kịch bản *Thận trọng / Cơ sở / Thuận lợi*
+- [x] **9.1** Nâng cấp `/jobs` 4 tab, phân biệt tin nội bộ vs tin ngoài dẫn nguồn thật
+- [x] **10.1** Nâng cấp Shield (3 mức trung thực, phủ định, phân biệt tên miền/URL, ẩn PII & kiểm duyệt báo cáo)
+- [x] **11.1** Hoàn thiện `/map` (đường thẳng vs ước tính đường bộ, chỉ đường, fallback ngoại tuyến)
+- [x] **12.1** Hoàn thiện `/partner` (xem CV khi được cho phép, lịch sử trạng thái, human-in-the-loop, duyệt báo cáo Shield)
+- [x] **13.1** Hoàn thiện `/governance` (tách thực tế/demo/mô phỏng, bỏ 78% cứng, so sánh Greedy vs CP-SAT, chỉ số liệu tổng hợp)
+- [x] **14.1** Nâng cấp Trợ lý TerraWing dùng ngữ cảnh cho phép + dẫn trang & điền trước khi đồng ý
+- [x] **15.1** Khu vực khảo sát tại `/sources` + trình nhập CSV ẩn danh + tài liệu khảo sát thực địa 4 nhóm (`docs/v13/FIELD_SURVEY_GUIDE.md`)
+- [x] **16.1** Khu vực Minh bạch công nghệ & kiểm thử thuật toán tái lập (`research/v13_validation.py` → `docs/v13/ALGORITHM_VALIDATION.md`)
+- [x] **17.1** Trang `/demo` 10 bước trình diễn 90–120s dùng giao diện thật + mã/QR đa thiết bị
+- [x] **18.1** Chạy toàn bộ QA (Ruff, 206 Pytest, ESLint 0/0, TS 0, Build 18/18, Smoke 12/12, Playwright 2-context sync, 7 viewport, Light/Dark screenshots)
+- [x] **20.1** Cập nhật `docs/v13/*`, `PROGRESS.md` và chạy local tại `http://localhost:3000`

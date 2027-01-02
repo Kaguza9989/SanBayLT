@@ -1,34 +1,38 @@
 "use client";
-import { SurveyLink } from "./survey";
-import { setPlan } from "@/lib/active-plan";
-import { localDemo } from "@/lib/local-demo";
+
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  ChevronDown,
+  ArrowRight,
+  Building2,
+  Landmark,
+  Languages,
+  Lock,
+  LogOut,
   Menu,
   Moon,
+  Presentation,
+  QrCode,
+  RotateCcw,
+  ShieldCheck,
   Sun,
-  X,
-  Languages,
-  UserRound,
-  LogOut,
-  Trash2,
-  ArrowRight,
   Type,
+  UserRound,
+  X,
 } from "lucide-react";
-import { Button } from "./ui/button";
-import { AppContext, api, useApp, useData } from "@/lib/client";
-import { Modal } from "./common";
-import {
-  personal,
-  roles,
-  type Role,
-  type User,
-  type Profile,
-} from "@/lib/types";
 import { motion, MotionConfig } from "framer-motion";
+import { Button } from "./ui/button";
+import { Modal } from "./common";
+import { TransparencyModal } from "./transparency-modal";
+import { AssistantWidget } from "./assistant-widget";
+import { QrCodeSvg } from "./qr-code";
+import { AppContext } from "@/lib/client";
+import {
+  TerraWingStoreProvider,
+  useTerraWingStore,
+  type PortalRole,
+} from "@/lib/store";
 
 export function Logo() {
   return (
@@ -50,79 +54,96 @@ export function Logo() {
     </Link>
   );
 }
+
 export function Shell({ children }: { children: React.ReactNode }) {
-  const demo = usePathname() === "/demo";
   return (
-    <SessionShell key={demo ? "demo" : "app"} demo={demo}>
-      {children}
-    </SessionShell>
+    <TerraWingStoreProvider>
+      <ShellInner>{children}</ShellInner>
+    </TerraWingStoreProvider>
   );
 }
-function SessionShell({
-  demo,
-  children,
-}: {
-  demo: boolean;
-  children: React.ReactNode;
-}) {
-  const [en, lang] = useState(false),
-    [dark, theme] = useState(false),
-    [large, font] = useState(false);
-  const [user, setUser] = useState<User | null>(null),
-    [loading, load] = useState(true),
-    [modal, open] = useState(""),
-    [message, notice] = useState("");
-  const path = usePathname(),
-    router = useRouter();
-  const t = (v: string, e: string) => (en ? e : v);
-  const prefs = (d: boolean, l: boolean, e: boolean, save = true) => {
+
+function readSavedDisplay(): [boolean, boolean, boolean] {
+  if (typeof window === "undefined") return [false, false, false];
+  try {
+    const saved = JSON.parse(localStorage.getItem("aero-display") || "[]");
+    if (Array.isArray(saved)) {
+      return [Boolean(saved[0]), Boolean(saved[1]), Boolean(saved[2])];
+    }
+  } catch {
+    // Ignore parse error
+  }
+  return [false, false, false];
+}
+
+function ShellInner({ children }: { children: React.ReactNode }) {
+  const {
+    state,
+    setAppMode,
+    setRole,
+    createNewDemoSession,
+    joinDemoSession,
+    resetDemoSession,
+    loginOperational,
+    logoutOperational,
+  } = useTerraWingStore();
+
+  const path = usePathname();
+  const router = useRouter();
+  const isDemoStage = path === "/demo";
+
+  const [display, setDisplay] = useState<[boolean, boolean, boolean]>([
+    false,
+    false,
+    false,
+  ]);
+  const [dark, large, en] = display;
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [showTransparency, setShowTransparency] = useState(false);
+  const [showSessionModal, setShowSessionModal] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [joinInput, setJoinInput] = useState("");
+  const [loginEmail, setLoginEmail] = useState("worker@aerolink.test");
+  const [loginPass, setLoginPass] = useState("AeroLink!2026");
+  const [modalErr, setModalErr] = useState("");
+  const [message, setMessage] = useState("");
+
+  const t = (vi: string, enStr: string) => (en ? enStr : vi);
+
+  const applyPrefs = (d: boolean, l: boolean, e: boolean, save = true) => {
     document.documentElement.dataset.theme = d ? "dark" : "light";
     document.documentElement.dataset.size = l ? "large" : "regular";
     document.documentElement.lang = e ? "en" : "vi";
-    theme(d);
-    font(l);
-    lang(e);
+    setDisplay([d, l, e]);
     if (save) {
       try {
         localStorage.setItem("aero-display", JSON.stringify([d, l, e]));
       } catch {
-        /* Session-only display settings. */
+        // Ignore storage errors
       }
     }
   };
+
   useEffect(() => {
-    const controller = new AbortController();
-    const init = async () => {
-      let a: unknown[] = [];
-      try {
-        const stored = JSON.parse(localStorage.getItem("aero-display") || "[]");
-        if (Array.isArray(stored)) a = stored;
-      } catch {}
-      prefs(!!a[0], !!a[1], !!a[2], false);
-      if (demo) {
-        load(false);
-        return;
-      }
-      try {
-        const user = await api<User | null>("me", undefined, "GET", controller.signal);
-        if (!controller.signal.aborted) setUser(user);
-      } catch (e) {
-        if (!controller.signal.aborted) notice((e as Error).message);
-      } finally {
-        if (!controller.signal.aborted) load(false);
-      }
-    };
-    void init();
-    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production")
-      navigator.serviceWorker.register("/sw.js", { updateViaCache:"none" }).catch(() => {});
-    return () => controller.abort();
-  }, [demo]);
-  useEffect(() => {
-    if (message) {
-      const id = setTimeout(() => notice(""), 4800);
-      return () => clearTimeout(id);
+    const [d, l, e] = readSavedDisplay();
+    document.documentElement.dataset.theme = d ? "dark" : "light";
+    document.documentElement.dataset.size = l ? "large" : "regular";
+    document.documentElement.lang = e ? "en" : "vi";
+    const raf = window.requestAnimationFrame(() => setDisplay([d, l, e]));
+    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+      navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .catch(() => {});
     }
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
+
+  useEffect(() => {
+    if (!message) return;
+    const id = setTimeout(() => setMessage(""), 4200);
+    return () => clearTimeout(id);
   }, [message]);
+
   useEffect(() => {
     if (path !== "/") return;
     const header = document.querySelector(".site");
@@ -135,138 +156,170 @@ function SessionShell({
       header?.removeAttribute("data-raised");
     };
   }, [path]);
-  const [draft, keep] = useState<Profile>();
-  const links = [
-    ["/", t("Trang chủ", "Home")],
-    ["/career", t("Khám phá nghề", "Careers")],
-    ["/shiftway", t("Lộ trình chuyển nghề", "Career plan")],
-    ["/simulation",t("Mô phỏng","Simulation")],
-    ["/sources",t("Minh chứng","Evidence")],
-  ];
-  const sample = process.env.NEXT_PUBLIC_SAMPLE === "1";
-  const more = [
-    ["/jobs", t("Việc làm", "Jobs")],
-    ["/courses", t("Khóa học", "Courses")],
-    ["/map", t("Bản đồ việc làm", "Job map")],
-    ["/shield", t("Kiểm tra tin tuyển dụng", "Job notice check")],
-    ["/shiftway#income", t("Ca làm & thu nhập", "Shifts & pay")],
-    ["/demo", t("Trình diễn 90 giây", "90-second demo")],
-    ["/shiftway#policy", t("So sánh hỗ trợ", "Compare support")],
-    ["/workspace", t("Cổng tổ chức", "Organizations")],
-    ["/dashboard", t("Phân tích nhân lực", "Workforce insights")],
-  ].filter(([url]) => !sample || !["/workspace", "/dashboard"].includes(url));
-  const close = () => {
-    open("");
-    keep(undefined);
-  };
-  const settings = (
-    <div className="row settings">
-      <Button
-        size="sm"
-        variant="outline"
-        aria-pressed={large}
-        onClick={() => prefs(dark, !large, en)}
-      >
-        <Type />
-        {t("Chữ lớn", "Large text")}
-      </Button>
-      <Button
-        size="sm"
-        variant="outline"
-        onClick={() => prefs(dark, large, !en)}
-      >
-        <Languages />
-        {t("English", "Tiếng Việt")}
-      </Button>
-      <Button
-        size="sm"
-        variant="outline"
-        onClick={() => prefs(!dark, large, en)}
-      >
-        {dark ? <Sun /> : <Moon />}
-        {dark ? t("Sáng", "Light") : t("Tối", "Dark")}
-      </Button>
-    </div>
-  );
-  const authButton = sample ? (
-    <Button className="nav-demo" asChild><Link prefetch={false} href="/demo">
-      <span>{t("Trải nghiệm 90 giây","90-second experience")}</span><span>{t("Demo 90s","90s demo")}</span>
-    </Link></Button>
-  ) : (
-    <>
-      <Button
-        size="sm"
-        variant="outline"
-        className="desktop-tools"
-        onClick={() => router.push("/demo")}
-      >
-        {t("Trải nghiệm 90 giây", "90-second experience")}
-      </Button>
-      <Button onClick={() => open(user ? "account" : "login")}>
-        {user ? (
-          <>
-            <UserRound />
-            {t("Tài khoản", "Account")}
-          </>
-        ) : (
-          t("Đăng nhập", "Sign in")
-        )}
-      </Button>
-    </>
-  );
-  const end = async (remove: boolean) => {
-    try {
-      if (
-        remove &&
-        !confirm(
-          t(
-            "Xóa vĩnh viễn tài khoản cùng dữ liệu cá nhân?",
-            "Permanently delete account and personal data?",
-          ),
-        )
-      )
-        return;
-      await api(
-        remove ? "me" : "logout",
-        undefined,
-        remove ? "DELETE" : "POST",
-      );
-      setPlan(null);
-      setUser(null);
-      close();
-      router.replace("/");
-      notice(t("Đã kết thúc phiên", "Session ended"));
-    } catch (e) {
-      notice((e as Error).message);
+
+  const isAuthenticatedOperational =
+    state.appMode === "operational" && Boolean(state.authUser);
+
+  const authMappedRole: PortalRole | null = state.authUser
+    ? state.authUser.role === "admin"
+      ? "governance"
+      : state.authUser.role === "employer" || state.authUser.role === "school"
+        ? "partner"
+        : "resident"
+    : null;
+
+  // When logged in (Operational mode), lock strictly to the authenticated user's single role!
+  const effectiveRole: PortalRole =
+    isAuthenticatedOperational && authMappedRole
+      ? authMappedRole
+      : path === "/partner"
+        ? "partner"
+        : path === "/governance"
+          ? "governance"
+          : state.role;
+
+  const switchRole = (nextRole: PortalRole) => {
+    if (isAuthenticatedOperational) return;
+    setRole(nextRole);
+    setMobileMenu(false);
+    if (nextRole === "partner") {
+      router.push("/partner");
+    } else if (nextRole === "governance") {
+      router.push("/governance");
+    } else {
+      if (path === "/partner" || path === "/governance") {
+        router.push("/");
+      }
     }
   };
+
+  // Strict 1-Role = 1-Focused-Menu: hide irrelevant tabs for Partner & Governance users!
+  const navLinks: Array<[string, string]> =
+    effectiveRole === "partner"
+      ? [
+          ["/partner", t("Hồ sơ & Đăng tuyển", "Partner Hub")],
+          ["/shield", t("Kiểm tra tin", "Shield")],
+          ["/map", t("Bản đồ KCN & Trường", "Area Map")],
+          ["/sources", t("Nguồn dữ liệu", "Sources")],
+        ]
+      : effectiveRole === "governance"
+        ? [
+            ["/governance", t("Tổng quan Nhân lực", "Workforce Overview")],
+            ["/map", t("Bản đồ Quy hoạch", "Regional Map")],
+            ["/sources", t("Nguồn & Khảo sát", "Sources & Survey")],
+            ["/shield", t("Kiểm tra tin", "Shield")],
+          ]
+        : [
+            ["/", t("Trang chủ", "Home")],
+            ["/career", t("Tìm nghề", "Careers")],
+            ["/practice", t("Thử nghề", "Try Work")],
+            ["/finance", t("Tài chính", "Finance")],
+            ["/jobs", t("Việc làm", "Jobs")],
+            ["/shield", t("Kiểm tra tin", "Safety")],
+            ["/map", t("Bản đồ", "Map")],
+            ["/profile", t("Hồ sơ", "My Plan")],
+          ];
+
+  const roleDisplayName = (role: PortalRole) =>
+    role === "partner"
+      ? t("Doanh nghiệp & Trường nghề", "Partner")
+      : role === "governance"
+        ? t("Cơ quan quản lý (Sở Nội vụ)", "Governance")
+        : t("Người dân / Ứng viên", "Resident");
+
+  const portalRoles: Array<{
+    id: PortalRole;
+    label: string;
+    shortLabel: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      id: "resident",
+      label: t("Người dân / Ứng viên", "Resident"),
+      shortLabel: t("Người dân", "Resident"),
+      icon: <UserRound size={15} />,
+    },
+    {
+      id: "partner",
+      label: t("Doanh nghiệp & Trường nghề", "Partner"),
+      shortLabel: t("Doanh nghiệp", "Partner"),
+      icon: <Building2 size={15} />,
+    },
+    {
+      id: "governance",
+      label: t("Cơ quan quản lý", "Governance"),
+      shortLabel: t("Quản lý", "Gov"),
+      icon: <Landmark size={15} />,
+    },
+  ];
+
+  const handleJoinSession = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setModalErr("");
+    const res = await joinDemoSession(joinInput);
+    if (!res.ok) {
+      setModalErr(res.error || "Không tìm thấy mã phiên.");
+      return;
+    }
+    setJoinInput("");
+    setShowSessionModal(false);
+    setMessage(
+      t("Đã tham gia phiên trải nghiệm đa thiết bị!", "Joined shared demo session!"),
+    );
+  };
+
+  const handleOperationalLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setModalErr("");
+    const res = await loginOperational(loginEmail, loginPass);
+    if (!res.ok) {
+      setModalErr(res.error || "Đăng nhập không thành công.");
+      return;
+    }
+    setShowLoginModal(false);
+    // Navigate straight into the authenticated user's single dedicated workspace
+    if (loginEmail.startsWith("admin@")) {
+      router.push("/governance");
+    } else if (
+      loginEmail.startsWith("employer@") ||
+      loginEmail.startsWith("school@")
+    ) {
+      router.push("/partner");
+    } else {
+      router.push("/career");
+    }
+    setMessage(
+      t(
+        "Đã đăng nhập tài khoản — giao diện đã khóa riêng theo đúng chức năng vai trò của bạn.",
+        "Signed in — workspace locked to your role.",
+      ),
+    );
+  };
+
   return (
     <AppContext.Provider
       value={{
-        user,
-        setUser,
-        loading,
         t,
         en,
-        login: (r, d) => {
-          if (demo) return;
-          if (sample) return notice("Tài khoản chỉ có ở bản cục bộ.");
-          if (d) keep(d);
-          open(r ? "register" : "login");
-        },
-        notice,
+        notice: setMessage,
+        openTransparency: () => setShowTransparency(true),
       }}
     >
       <MotionConfig reducedMotion="user">
         <a className="skip-link" href="#main-content">
           {t("Bỏ qua điều hướng", "Skip navigation")}
         </a>
-        {path != "/demo" && (
-          <header className="site">
+
+        {!isDemoStage && (
+          <header className="site no-print">
             <div className="wrap between">
               <Logo />
-              <nav className="wide-nav" aria-label={t("Điều hướng chính","Main navigation")}>
-                {links.map(([href, name]) => (
+
+              <nav
+                className="wide-nav"
+                aria-label={t("Điều hướng chính", "Main navigation")}
+              >
+                {navLinks.map(([href, name]) => (
                   <Link
                     prefetch={false}
                     className={path === href ? "active" : ""}
@@ -281,296 +334,481 @@ function SessionShell({
                         className="nav-indicator"
                         layoutId="primary-nav"
                         transition={{
-                          duration: 0.32,
+                          duration: 0.28,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                       />
                     )}
                   </Link>
                 ))}
-                <button onClick={() => open("more")}>
-                  {t("Thêm", "More")}
-                  <ChevronDown size={15} />
-                </button>
               </nav>
+
               <div className="row actions">
                 <div className="desktop-tools">
                   <button
-                    className="plain"
-                    onClick={() => open("settings")}
-                    aria-label={t(
-                      "VI – Ngôn ngữ và hiển thị",
-                      "EN – Language and display",
-                    )}
+                    type="button"
+                    className={`plain a11y-pill${large ? " active" : ""}`}
+                    aria-pressed={large}
+                    onClick={() => applyPrefs(dark, !large, en)}
+                    title={t("Bật hoặc tắt chữ lớn dễ đọc", "Toggle large text")}
                   >
-                    <Languages size={19} />
-                    {en ? "EN" : "VI"}
-                    <ChevronDown size={14} />
+                    <Type size={16} />
+                    {t("Chữ lớn", "A+")}
                   </button>
                   <button
+                    type="button"
                     className="plain"
-                    aria-label={t("Đổi giao diện", "Toggle theme")}
-                    onClick={() => prefs(!dark, large, en)}
+                    onClick={() => applyPrefs(dark, large, !en)}
+                    aria-label={t("VI — Đổi ngôn ngữ Việt / Anh", "EN — Switch language VI / EN")}
                   >
-                    {dark ? <Sun size={20} /> : <Moon size={20} />}
+                    <Languages size={17} />
+                    {en ? "EN" : "VI"}
+                  </button>
+                  <button
+                    type="button"
+                    className="plain"
+                    aria-label={t("Đổi chế độ Sáng / Tối", "Toggle Light / Dark mode")}
+                    onClick={() => applyPrefs(!dark, large, en)}
+                  >
+                    {dark ? <Sun size={18} /> : <Moon size={18} />}
                   </button>
                 </div>
-                {authButton}
+
                 <Button
                   size="icon"
                   variant="ghost"
                   aria-label="Menu"
                   className="mobile-menu"
-                  onClick={() => open("more")}
+                  onClick={() => setMobileMenu(true)}
                 >
                   <Menu />
                 </Button>
               </div>
             </div>
+
+            {/* Clean Role / Session Bar:
+                - Demo Mode: 1-tap switcher to preview 3 separate role workspaces.
+                - Operational Logged-in Mode: NO switcher! Shows ONLY this user's locked role workspace. */}
+            <div className="role-bar">
+              <div className="wrap between role-bar-inner">
+                {isAuthenticatedOperational && state.authUser ? (
+                  <div className="row" style={{ gap: 10 }}>
+                    <span className="role-locked-badge">
+                      <Lock size={13} />
+                      <span>
+                        <b>{state.authUser.name}</b> · {roleDisplayName(effectiveRole)}
+                      </span>
+                    </span>
+                    <small className="demo-badge">
+                      {t(
+                        "Tài khoản cá nhân chỉ hiển thị đúng chức năng của vai trò này",
+                        "Workspace scoped exclusively to your signed-in role",
+                      )}
+                    </small>
+                  </div>
+                ) : (
+                  <div
+                    className="role-switcher"
+                    role="group"
+                    aria-label={t("Xem thử theo vai trò", "Preview by role")}
+                  >
+                    <span className="role-bar-label">
+                      {t("Xem thử vai:", "Try role:")}
+                    </span>
+                    {portalRoles.map((r) => (
+                      <button
+                        key={r.id}
+                        type="button"
+                        aria-pressed={effectiveRole === r.id}
+                        className={`role-pill${effectiveRole === r.id ? " active" : ""}`}
+                        onClick={() => switchRole(r.id)}
+                      >
+                        {r.icon}
+                        <span className="role-full">{r.label}</span>
+                        <span className="role-short">{r.shortLabel}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div className="row role-meta">
+                  {state.appMode === "demo" ? (
+                    <>
+                      <button
+                        type="button"
+                        className="plain a11y-pill"
+                        onClick={() => {
+                          setModalErr("");
+                          setShowSessionModal(true);
+                        }}
+                        title={t(
+                          "Chia sẻ mã phiên thử nghiệm giữa điện thoại và máy tính",
+                          "Share demo session across devices",
+                        )}
+                      >
+                        <QrCode size={14} />
+                        {state.demoSessionCode
+                          ? `${t("Phiên mẫu:", "Demo:")} ${state.demoSessionCode}`
+                          : t("Phiên trải nghiệm", "Demo session")}
+                      </button>
+                      <button
+                        type="button"
+                        className="plain reset-demo-btn"
+                        onClick={() => {
+                          setModalErr("");
+                          setShowLoginModal(true);
+                        }}
+                      >
+                        <Lock size={13} />
+                        {t("Đăng nhập vận hành", "Sign in")}
+                      </button>
+                      <button
+                        type="button"
+                        className="plain reset-demo-btn"
+                        onClick={async () => {
+                          await resetDemoSession();
+                          setMessage(
+                            t("Đã khôi phục dữ liệu mẫu của phiên hiện tại.", "Demo session reset."),
+                          );
+                        }}
+                      >
+                        <RotateCcw size={13} />
+                        {t("Đặt lại mẫu", "Reset")}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      {state.authUser ? (
+                        <button
+                          type="button"
+                          className="plain a11y-pill"
+                          onClick={async () => {
+                            await logoutOperational();
+                            router.push("/");
+                            setMessage(t("Đã đăng xuất tài khoản.", "Signed out."));
+                          }}
+                        >
+                          <LogOut size={13} />
+                          {t("Đăng xuất", "Sign out")}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="plain a11y-pill"
+                          onClick={() => {
+                            setModalErr("");
+                            setShowLoginModal(true);
+                          }}
+                        >
+                          <Lock size={13} />
+                          {t("Đăng nhập", "Sign in")}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="plain reset-demo-btn"
+                        onClick={async () => {
+                          if (state.authUser) {
+                            await logoutOperational();
+                          }
+                          await setAppMode("demo");
+                          router.push("/");
+                          setMessage(
+                            t("Đã chuyển về Chế độ Trải nghiệm.", "Switched to Demo Mode."),
+                          );
+                        }}
+                      >
+                        {t("Chế độ Trải nghiệm", "Demo mode")}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
           </header>
         )}
+
         <main
           id="main-content"
           tabIndex={-1}
-          className={
-            path === "/" ? "" : path === "/demo" ? "demo" : "work wrap"
-          }
+          className={path === "/" || isDemoStage ? "" : "work wrap"}
         >
-          {sample && !demo && path !== "/" && path !== "/sources" && (
-            <p className="privacy-note no-print">{t("Dữ liệu mô phỏng. Chỉ nhập ví dụ giả định, không nhập thông tin cá nhân. Nội dung được gửi đến máy chủ để tính.","Simulation. Only use fictional data. Your input is sent to the server for processing.")}</p>
-          )}
           {children}
         </main>
-        {path != "/demo" && (
-          <footer>
+
+        {!isDemoStage && (
+          <footer className="no-print">
             <div className="wrap between">
-              <Logo />
-              <p>
-                {t(
-                  "DNTU SKYROOTS · Trường Đại học Công nghệ Đồng Nai",
-                  "DNTU SKYROOTS · Illustrative data only. Vietnamese source records.",
-                )}
-              </p>
-              <SurveyLink compact />
-              <Link prefetch={false} href="/sources">
-                {t("Nguồn dữ liệu", "Data sources")}
-              </Link>
-              <Link prefetch={false} href="/demo">
-                {t("Chế độ trình diễn", "Presentation")} ↗
-              </Link>
+              <div>
+                <Logo />
+                <p style={{ marginTop: 8 }}>
+                  {t(
+                    "DNTU SKYROOTS · Trường Đại học Công nghệ Đồng Nai — Từ cánh đồng đến cánh bay.",
+                    "DNTU SKYROOTS · Dong Nai Technology University — From Fields to Flight.",
+                  )}
+                </p>
+              </div>
+
+              <div className="row footer-links">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setShowTransparency(true)}
+                >
+                  <ShieldCheck size={16} />
+                  {t("Minh bạch công nghệ & AI", "Tech & AI Transparency")}
+                </Button>
+                <Link prefetch={false} href="/sources" className="link">
+                  {t("Nguồn dữ liệu & Khảo sát", "Sources & Survey")}
+                </Link>
+                <Link prefetch={false} href="/demo" className="link">
+                  <Presentation size={15} />
+                  {t("Trình diễn 90 giây", "90s Demo")}
+                </Link>
+              </div>
             </div>
           </footer>
         )}
-        {modal === "settings" && (
-          <Modal title={t("Hiển thị", "Display")} close={close}>
-            {settings}
+
+        <AssistantWidget />
+
+        {showTransparency && (
+          <TransparencyModal close={() => setShowTransparency(false)} />
+        )}
+
+        {/* Multi-Device Isolated Demo Session Modal */}
+        {showSessionModal && (
+          <Modal
+            title={t("Phiên trải nghiệm đa thiết bị (Dữ liệu mẫu)", "Multi-Device Demo Session")}
+            close={() => setShowSessionModal(false)}
+          >
+            <p>
+              {t(
+                "Mỗi phiên thử nghiệm được cách ly riêng và tự hết hạn sau 4 giờ. Mở cùng mã phiên trên điện thoại và máy tính để thử nộp CV mẫu và mời phỏng vấn trực tiếp.",
+                "Each demo session is isolated and expires after 4 hours. Share the code across phone & laptop to test live sync with sample data.",
+              )}
+            </p>
+            <div className="callout">
+              <div className="between" style={{ alignItems: "flex-start" }}>
+                <div className="stack" style={{ gap: 6, flex: 1 }}>
+                  <small>{t("Mã phiên hiện tại của bạn:", "Current session code:")}</small>
+                  <strong style={{ fontSize: "1.5rem", letterSpacing: "0.14em" }}>
+                    {state.demoSessionCode || "Đang tạo…"}
+                  </strong>
+                  {state.demoSessionCode && (
+                    <>
+                      <small>
+                        {t("Quét mã QR hoặc mở đường dẫn trên thiết bị khác:", "Scan QR or open path on another device:")}{" "}
+                        <code>/jobs?session={state.demoSessionCode}</code>
+                      </small>
+                      <small>
+                        {t("Cổng Doanh nghiệp cùng phiên:", "Partner portal in same session:")}{" "}
+                        <code>/partner?session={state.demoSessionCode}</code>
+                      </small>
+                      {state.demoSessionExpiresAt && (
+                        <small>
+                          {t("Hiệu lực tới:", "Expires at:")}{" "}
+                          <b>
+                            {new Date(state.demoSessionExpiresAt * 1000).toLocaleTimeString(
+                              "vi-VN",
+                              { hour: "2-digit", minute: "2-digit" },
+                            )}
+                          </b>{" "}
+                          (chỉ dùng dữ liệu mẫu)
+                        </small>
+                      )}
+                    </>
+                  )}
+                </div>
+                {state.demoSessionCode && (
+                  <QrCodeSvg
+                    value={`${typeof window !== "undefined" ? window.location.origin : "http://localhost:3000"}/jobs?session=${state.demoSessionCode}`}
+                    size={132}
+                    label={`Mã QR tham gia phiên mẫu ${state.demoSessionCode}`}
+                  />
+                )}
+              </div>
+              <div className="row" style={{ marginTop: 6 }}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={async () => {
+                    const code = await createNewDemoSession();
+                    if (code) {
+                      setMessage(t(`Đã tạo phiên mới: ${code}`, `Created session: ${code}`));
+                    }
+                  }}
+                >
+                  {t("Tạo mã phiên mới", "Create new code")}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={async () => {
+                    await resetDemoSession();
+                    setMessage(t("Đã đặt lại dữ liệu mẫu của phiên này.", "Reset session data."));
+                  }}
+                >
+                  <RotateCcw size={14} />
+                  {t("Khôi phục dữ liệu mẫu", "Reset sample data")}
+                </Button>
+              </div>
+            </div>
+
+            <form className="stack" onSubmit={handleJoinSession}>
+              <label>
+                {t("Hoặc nhập mã phiên từ thiết bị khác để kết nối cùng phiên", "Or enter a session code from another device")}
+                <input
+                  type="text"
+                  value={joinInput}
+                  onChange={(e) => setJoinInput(e.target.value.toUpperCase())}
+                  placeholder="VD: TW4K8P"
+                  maxLength={12}
+                  required
+                />
+              </label>
+              {modalErr && <div className="alert" role="alert">{modalErr}</div>}
+              <Button type="submit">{t("Tham gia phiên", "Join session")}</Button>
+            </form>
           </Modal>
         )}
-        {modal === "more" && (
-          <Modal title={t("Khám phá", "Explore")} close={close}>
+
+        {/* Real Operational Mode Server-Side Login Modal */}
+        {showLoginModal && (
+          <Modal
+            title={t("Đăng nhập Chế độ Vận hành (Xác thực máy chủ)", "Operational Mode Sign In")}
+            close={() => setShowLoginModal(false)}
+          >
+            <p>
+              {t(
+                "Ở chế độ vận hành thực tế, quyền xem hồ sơ ứng viên, mời phỏng vấn hoặc đăng tuyển được kiểm tra trực tiếp trên máy chủ (không dùng nút chuyển vai giao diện).",
+                "Operational mode enforces real server-side authentication and role authorization.",
+              )}
+            </p>
+            <form className="stack" onSubmit={handleOperationalLogin}>
+              <label>
+                Email
+                <input
+                  type="email"
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                />
+              </label>
+              <label>
+                {t("Mật khẩu", "Password")}
+                <input
+                  type="password"
+                  required
+                  minLength={10}
+                  value={loginPass}
+                  onChange={(e) => setLoginPass(e.target.value)}
+                />
+              </label>
+              {modalErr && <div className="alert" role="alert">{modalErr}</div>}
+              <Button type="submit">{t("Đăng nhập vào Chế độ Vận hành", "Sign in")}</Button>
+            </form>
+            <div className="callout">
+              <small style={{ fontWeight: 700 }}>
+                {t("Tài khoản thử nghiệm cục bộ (mật khẩu AeroLink!2026):", "Local test accounts:")}
+              </small>
+              <div className="row" style={{ gap: 6 }}>
+                {[
+                  ["worker@aerolink.test", "Người dân"],
+                  ["employer@aerolink.test", "Doanh nghiệp"],
+                  ["school@aerolink.test", "Trường nghề"],
+                  ["admin@aerolink.test", "Cơ quan quản lý"],
+                ].map(([em, lbl]) => (
+                  <Button
+                    key={em}
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setLoginEmail(em);
+                      setLoginPass("AeroLink!2026");
+                    }}
+                  >
+                    {lbl}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </Modal>
+        )}
+
+        {mobileMenu && (
+          <Modal
+            title={t("Điều hướng & Hiển thị", "Navigation & Display")}
+            close={() => setMobileMenu(false)}
+          >
             <nav className="menu">
-              {[...links, ...more].map(([href, name]) => (
-                <Link prefetch={false} key={href} href={href} onClick={close}>
+              {[
+                ...navLinks,
+                ...(!isAuthenticatedOperational
+                  ? ([
+                      ["/partner", t("Xem thử: Doanh nghiệp & Trường nghề", "Try: Partner Portal")],
+                      ["/governance", t("Xem thử: Cơ quan quản lý", "Try: Governance Portal")],
+                    ] as Array<[string, string]>)
+                  : []),
+                ["/sources", t("Nguồn dữ liệu & Khảo sát", "Sources & Survey")],
+                ["/demo", t("Trình diễn 90 giây", "90s Demo")],
+              ].map(([href, name]) => (
+                <Link
+                  prefetch={false}
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenu(false)}
+                >
                   {name}
                   <ArrowRight />
                 </Link>
               ))}
             </nav>
-            {settings}
-          </Modal>
-        )}
-        {modal === "account" && user && (
-          <Modal title={user.name} close={close}>
-            <p>
-              {user.email} · {t(roles[user.role][0], roles[user.role][1])}
-            </p>
-            <Button asChild>
-              <Link
-                prefetch={false}
-                href={personal(user.role) ? "/career" : "/workspace"}
-                onClick={close}
+
+            <div className="row settings">
+              <Button
+                size="sm"
+                variant="outline"
+                aria-pressed={large}
+                onClick={() => applyPrefs(dark, !large, en)}
               >
-                {t("Không gian của tôi", "My workspace")} <ArrowRight />
-              </Link>
-            </Button>
-            {settings}
-            <Button variant="outline" onClick={() => end(false)}>
-              <LogOut />
-              {t("Đăng xuất", "Sign out")}
-            </Button>
-            <Button
-              variant="ghost"
-              className="danger"
-              onClick={() => end(true)}
-            >
-              <Trash2 />
-              {t("Xóa dữ liệu cá nhân", "Delete personal data")}
-            </Button>
+                <Type size={16} />
+                {t("Chữ lớn", "Large text")}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => applyPrefs(dark, large, !en)}
+              >
+                <Languages size={16} />
+                {en ? "Tiếng Việt" : "English"}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => applyPrefs(!dark, large, en)}
+              >
+                {dark ? <Sun size={16} /> : <Moon size={16} />}
+                {dark ? t("Sáng", "Light") : t("Tối", "Dark")}
+              </Button>
+            </div>
           </Modal>
         )}
-        {!sample && (modal === "login" || modal === "register") && (
-          <Auth draft={draft} register={modal === "register"} close={close} />
-        )}
+
         {message && (
-          <div role="status" className="toast">
+          <div role="status" className="toast no-print">
             {message}
-            <button onClick={() => notice("")} aria-label={t("Đóng", "Close")}>
-              <X />
+            <button
+              type="button"
+              onClick={() => setMessage("")}
+              aria-label={t("Đóng thông báo", "Close notification")}
+            >
+              <X size={16} />
             </button>
           </div>
         )}
       </MotionConfig>
     </AppContext.Provider>
-  );
-}
-function Auth({
-  register,
-  close,
-  draft,
-}: {
-  register: boolean;
-  close: () => void;
-  draft?: Profile;
-}) {
-  const { t, setUser, login, notice } = useApp(),
-    router = useRouter();
-  const options = useData<{ sample_accounts: boolean }>(
-    register ? "" : "session-options",
-  );
-  const [busy, set] = useState(false),
-    [error, err] = useState("");
-  async function submit(data: Record<string, unknown>) {
-    set(true);
-    err("");
-    try {
-      let u = await api<User>(register ? "register" : "login", data);
-      if (
-        draft &&
-        personal(u.role) &&
-        confirm(
-          t(
-            "Lưu thông tin vừa nhập thay cho hồ sơ hiện có của ",
-            "Replace the saved profile with your draft for ",
-          ) +
-            u.name +
-            "?",
-        )
-      ) {
-        try {
-          u = await api<User>("profile", draft, "PUT");
-          notice(t("Đã lưu hồ sơ và tiến độ.", "Profile and progress saved."));
-        } catch (e) {
-          notice((e as Error).message);
-        }
-      }
-      setPlan(null);
-      setUser(u);
-      close();
-      router.push(
-        personal(u.role)
-          ? "/career"
-          : u.role === "admin"
-            ? "/dashboard"
-            : "/workspace",
-      );
-    } catch (e) {
-      err((e as Error).message);
-    } finally {
-      set(false);
-    }
-  }
-  return (
-    <Modal
-      title={
-        register
-          ? t("Tạo tài khoản", "Create an account")
-          : t("Đăng nhập", "Sign in")
-      }
-      close={close}
-    >
-      <form
-        className="stack"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void submit(Object.fromEntries(new FormData(e.currentTarget)));
-        }}
-      >
-        {register && (
-          <>
-            <label>
-              {t("Tên cá nhân hoặc tổ chức", "Name or organization")}
-              <input name="name" maxLength={120} required />
-            </label>
-            <label>
-              {t("Vai trò", "Role")}
-              <select name="role">
-                {(Object.keys(roles) as Role[])
-                  .filter((k) => k !== "admin")
-                  .map((k) => (
-                    <option key={k} value={k}>
-                      {t(roles[k][0], roles[k][1])}
-                    </option>
-                  ))}
-              </select>
-            </label>
-          </>
-        )}
-        <label>
-          Email
-          <input type="email" required name="email" autoComplete="email" />
-        </label>
-        <label>
-          {t(
-            "Mật khẩu · ít nhất 10 ký tự",
-            "Password · at least 10 characters",
-          )}
-          <input
-            type="password"
-            required
-            name="password"
-            autoComplete={register ? "new-password" : "current-password"}
-            minLength={10}
-            maxLength={128}
-          />
-        </label>
-        {error && (
-          <div className="alert" role="alert">
-            {error}
-          </div>
-        )}
-        <Button disabled={busy}>
-          {register ? t("Đăng ký", "Register") : t("Đăng nhập", "Sign in")}
-        </Button>
-      </form>
-      <button className="link" onClick={() => login(!register)}>
-        {register
-          ? t("Đã có tài khoản? Đăng nhập", "Already registered? Sign in")
-          : t("Chưa có tài khoản? Đăng ký", "New here? Register")}
-      </button>
-      {!register && options.data?.sample_accounts && (
-        <>
-          <h3>{t("Dùng thử theo vai trò", "Try a demo account")}</h3>
-          <small>
-            {t(
-              "Tài khoản dùng chung tại máy. Chỉ nhập dữ liệu giả lập.",
-              "Shared local accounts. Use fictional data only.",
-            )}
-          </small>
-          <div className="row">
-            {(Object.keys(roles) as Role[]).map((k) => (
-              <Button
-                disabled={busy}
-                size="sm"
-                variant="outline"
-                key={k}
-                onClick={() => submit(localDemo(k))}
-              >
-                {t(roles[k][0], roles[k][1])}
-              </Button>
-            ))}
-          </div>
-        </>
-      )}
-    </Modal>
   );
 }

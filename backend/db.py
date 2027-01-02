@@ -86,6 +86,79 @@ class Event(Base):
     timestamp: Mapped[int] = mapped_column(default=lambda: int(time.time()))
 
 
+class DemoSession(Base):
+    __tablename__ = "v13_demo_sessions"
+    code: Mapped[str] = mapped_column(String(12), primary_key=True)
+    expires_at: Mapped[int] = mapped_column(index=True)
+    created_at: Mapped[str] = mapped_column(String(25))
+
+
+class V13Application(Base):
+    __tablename__ = "v13_applications"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    scope_type: Mapped[str] = mapped_column(String(12), index=True)
+    session_code: Mapped[str | None] = mapped_column(String(12), index=True)
+    owner_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    idempotency_key: Mapped[str | None] = mapped_column(String(64), index=True)
+    job_id: Mapped[str] = mapped_column(String(64))
+    job_title: Mapped[str] = mapped_column(String(200))
+    company: Mapped[str] = mapped_column(String(200))
+    applicant_name: Mapped[str] = mapped_column(String(120))
+    phone: Mapped[str] = mapped_column(String(60))
+    area_id: Mapped[str] = mapped_column(String(40))
+    experience_summary: Mapped[str] = mapped_column(String(2000))
+    skills_text: Mapped[str] = mapped_column(String(600))
+    shared_with_employer: Mapped[bool] = mapped_column(default=True)
+    status: Mapped[str] = mapped_column(String(16), default="submitted")
+    status_history: Mapped[list] = mapped_column(JSON, default=list)
+    submitted_at: Mapped[str] = mapped_column(String(25))
+    updated_at: Mapped[str] = mapped_column(String(25))
+
+
+class V13PartnerPost(Base):
+    __tablename__ = "v13_partner_posts"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    scope_type: Mapped[str] = mapped_column(String(12), index=True)
+    session_code: Mapped[str | None] = mapped_column(String(12), index=True)
+    owner_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    kind: Mapped[str] = mapped_column(String(12))
+    payload: Mapped[dict] = mapped_column(JSON)
+    shield_score: Mapped[int] = mapped_column(default=0)
+    created_at: Mapped[str] = mapped_column(String(25))
+
+
+class V13ScamReport(Base):
+    __tablename__ = "v13_scam_reports"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    scope_type: Mapped[str] = mapped_column(String(12), index=True)
+    session_code: Mapped[str | None] = mapped_column(String(12), index=True)
+    source_channel: Mapped[str] = mapped_column(String(120))
+    excerpt_redacted: Mapped[str] = mapped_column(String(500))
+    risk_level: Mapped[str] = mapped_column(String(20))
+    score: Mapped[int] = mapped_column(default=0)
+    moderation_status: Mapped[str] = mapped_column(String(16), default="pending")
+    reported_at: Mapped[str] = mapped_column(String(25))
+
+
+class V13CourseEnrollment(Base):
+    __tablename__ = "v13_course_enrollments"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    scope_type: Mapped[str] = mapped_column(String(12), index=True)
+    session_code: Mapped[str | None] = mapped_column(String(12), index=True)
+    owner_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    course_id: Mapped[str] = mapped_column(String(64), index=True)
+    course_title: Mapped[str] = mapped_column(String(200))
+    career_id: Mapped[str] = mapped_column(String(64))
+    missing_skills: Mapped[list] = mapped_column(JSON, default=list)
+    created_at: Mapped[str] = mapped_column(String(25))
+
+
 def audit(db: Session, action: str, user: User | None = None) -> None:
     db.add(Event(actor=user.id if user else None, action=action))
 
