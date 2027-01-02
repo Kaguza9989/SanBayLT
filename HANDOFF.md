@@ -1,3 +1,11 @@
+# Bàn giao TerraWing Đồng Nai · V11 Production Release · 02/01/2027
+
+DNTU SKYROOTS · [Báo cáo phát hành V11](docs/qa/v11/RELEASE_REPORT.md) · [Quay lui V11](docs/qa/v11/ROLLBACK_GUIDE.md) · [Bàn giao chi tiết V11](docs/qa/v11/HANDOFF.md) · [Nhật ký V11](docs/qa/v11/PROGRESS.md) · [Bộ hồ sơ thi](COMPETITION_FINAL/HANDOFF.md).
+
+Bản **TerraWing Đồng Nai V11** (`tw10.1-c320a1bcddc2a952`, commit mã `d54bb5f`, Web `dpl_Fd92S3wKFsauBAAhg7dthuqcwiXf`, API `dpl_J6qUi8tHrpMXitX1ZknikSic48Hy`) đang phục vụ công khai tại [Trang chủ](https://aerolink-dntu.vercel.app) và [Demo 7 cảnh](https://aerolink-dntu.vercel.app/demo), bảo toàn 100% hoạt ảnh máy bay (`42/42` ma trận `.jet`), tách hoàn toàn khỏi dữ liệu, tài khoản và tải tệp cục bộ. Đã kiểm chứng trên QA `55433` (`203/203 pytest`, `91/91 Playwright`), staging `3100/8110` (`390/390` ảnh sáng/tối), Vercel Preview, Vercel Production ẩn danh mới (`861` HTTP 200) và phiên nâng cấp từ người dùng V10.1 cũ. Mốc quay lui V10.1 (`dpl_GZYfFb65P4fHfkgQGCdApRPtvNEj` / `dpl_BiAbf5XW7FNMDm8MYdFgyazVt7tF`) được ghi tại [ROLLBACK_GUIDE.md](docs/qa/v11/ROLLBACK_GUIDE.md). Dự phòng ngoại tuyến bằng `START.bat` rồi mở `http://localhost:3000/demo` (dừng bằng `STOP.bat`, giữ nguyên `.runtime/pgdata`). Nội dung dưới đây là lịch sử các phiên trước.
+
+---
+
 # Bàn giao TerraWing Đồng Nai · V10.1 Official Preliminary Release · 01/01/2027
 
 DNTU SKYROOTS · [Bàn giao chi tiết V10.1](docs/qa/v10-preliminary/HANDOFF.md) · [Báo cáo phát hành](docs/qa/v10-preliminary/RELEASE_REPORT.md) · [Quay lui](docs/qa/v10-preliminary/ROLLBACK_GUIDE.md) · [Nghiệm thu](docs/qa/v10-preliminary/ACCEPTANCE.md) · [Nhật ký](docs/qa/v10-preliminary/PROGRESS.md) · [Bộ hồ sơ thi](COMPETITION_FINAL/HANDOFF.md).

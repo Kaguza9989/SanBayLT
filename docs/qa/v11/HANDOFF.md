@@ -1,10 +1,10 @@
 # Bàn giao V11 · TerraWing Đồng Nai (DNTU SKYROOTS)
 
-**Hoàn tất nâng cấp và nghiệm thu cục bộ ngày 02/01/2027.** Xem chi tiết từng chặng tại [Nhật ký V11](PROGRESS.md) và [Đối soát giao diện](UI_REVIEW.md).
+**Hoàn tất nâng cấp cục bộ, đẩy GitHub và phát hành Production V11 ngày 02/01/2027.** Xem chi tiết tại [Báo cáo phát hành V11](RELEASE_REPORT.md), [Hướng dẫn quay lui V11](ROLLBACK_GUIDE.md), [Nhật ký V11](PROGRESS.md) và [Đối soát giao diện](UI_REVIEW.md).
 
-## 1. Phạm vi & Trạng thái bảo toàn
+## 1. Phạm vi & Trạng thái phát hành
 
-- **Chỉ nâng cấp tại máy cục bộ `C:\SanBayLT`:** Giữ nguyên commit `HEAD` (`4545937`) và tag `v10.1-preliminary`, **không** commit, **không** push GitHub, **không** deploy Vercel (Production vẫn phục vụ bản sơ khảo chính thức V10.1 `tw10.1-dc6cecf4e775a55e`). Xem mốc trước tại [Báo cáo phát hành V10.1](../v10-preliminary/RELEASE_REPORT.md).
+- **Đã đẩy GitHub & phát hành Production (`kaguza`):** Nhánh `main` đã đẩy mã V11 (`d54bb5f`) và triển khai cặp Production đồng bộ mã **`tw10.1-c320a1bcddc2a952`**: Web `aerolink-dntu` = `dpl_Fd92S3wKFsauBAAhg7dthuqcwiXf` (`https://aerolink-dntu.vercel.app`), API `aerolink-dntu-api` = `dpl_J6qUi8tHrpMXitX1ZknikSic48Hy` (`https://aerolink-dntu-api.vercel.app/api/health`). Mốc quay lui V10.1 (`dpl_GZYfFb65P4fHfkgQGCdApRPtvNEj` / `dpl_BiAbf5XW7FNMDm8MYdFgyazVt7tF`) được giữ nguyên (xem [ROLLBACK_GUIDE.md](ROLLBACK_GUIDE.md)). Toàn bộ khóa `protection-bypass` tạm thời của lượt kiểm Preview đã thu hồi (`0/0`).
 - **Bảo toàn dữ liệu & điểm khôi phục:** Giữ nguyên 100% `.runtime/pgdata` (cổng `55432`), khóa cục bộ và bộ hồ sơ dự thi `COMPETITION_FINAL/`. Bản sao mốc gốc V10.1 đã kiểm chứng tại `.runtime/v11/checkpoint/v10.1.bundle` (SHA-256 `1b8d1ce0bfaeb571b1ce3b749c4f25c8c0bacf6a31b874831bdd499cd37318cf`) và bằng chứng đối chứng gốc tại `.runtime/v11/before` (được giữ nguyên, mọi phép đo sau sửa ghi riêng vào `.runtime/v11/after*`).
 - **Bảo toàn 100% hoạt ảnh máy bay V10.1:** Không sửa `frontend/components/airport.tsx`, `frontend/app/globals.css` hay `frontend/app/motion.css`. Khớp `7/7` cấu hình Web Animations, `7/7` khung cắt `.sky` và `42/42` ma trận biến đổi `.jet` tại 6 mốc thời gian trên 7 kích thước màn hình.
 - **Trạng thái dịch vụ khi bàn giao:** Toàn bộ tiến trình QA (`3000/8100/55433`) và Staging (`3100/8110`) đã dừng sạch bằng `STOP.bat` trong đúng chế độ, khớp trạng thái hệ thống trước khi vào phiên.
