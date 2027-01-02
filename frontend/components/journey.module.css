@@ -37,3 +37,14 @@
 @media(max-width:620px){.profiles{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}.profiles button{font-size:.9rem;text-align:left}.profiles button:last-child{grid-column:1/-1}.result dl{gap:6px;grid-template-columns:1fr}.result dt{margin-top:6px}.conditions{gap:10px}}
 @media(max-width:420px){.conditions{grid-template-columns:1fr}.profiles button{font-size:.86rem;padding:8px;gap:7px}.profiles button svg{width:17px}}
 @media(prefers-reduced-motion:no-preference){.result[id]>h3{animation:show var(--settle) var(--ease-arrive)}@keyframes show{from{translate:0 5px;opacity:.5}}}
+
+
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.head h3{margin-top:7px}
+.head>strong{display:inline-flex;align-items:baseline;font-size:1.65rem;letter-spacing:-.03em;color:var(--blue-strong);font-variant-numeric:tabular-nums}
+.head strong small{letter-spacing:0;margin-left:2px}
+.workbench .result{background:color-mix(in srgb,var(--soft) 38%,var(--paper))}
+.workbench .result:focus{outline-offset:-3px}
+.workbench .result dl{line-height:1.55;font-size:.95rem}
+@media(min-width:901px){.workbench:has(.result[id]){grid-template-columns:.8fr 1.2fr;overflow:visible}.workbench:has(.result[id])>div:first-child{position:sticky;align-self:start;top:78px}.result{border-radius:0 var(--radius-lg) var(--radius-lg) 0}}
+@media(min-width:901px) and (max-height:720px){.workbench:has(.result[id])>div:first-child{position:static}}

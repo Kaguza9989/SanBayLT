@@ -11,25 +11,12 @@ import {
   type Schedule,
 } from "@/lib/shiftway";
 import { money, type Recommendation, type Result } from "@/lib/types";
+import { costChange, feasibility, resolvedIssues, shuttleOption } from "@/lib/decision";
 import s from "./transition.module.css";
 
-function feasibility(schedule: Schedule | undefined, job: Recommendation, p: Params, cash: ReturnType<typeof income>) {
-  if (!schedule) return { ok:false, text:"Chưa có kết quả lịch", reasons:[] };
-  const reasons = [
-    job.missing.length > 0 && "Cần học thêm " + job.missing.join(", "),
-    job.missing_certificates.length > 0 && "Chưa có " + job.missing_certificates.join(", "),
-    !job.education_met && "Chưa xác nhận đủ học vấn",
-    !job.plan.feasible && "Thiếu khóa học phù hợp",
-    p.weeks > 0 && job.schedule_conflicts.length > 0 && "Lịch khóa gốc chưa khớp giờ rảnh",
-    p.weeks > 0 && schedule.lesson.reason && "Lớp học · " + schedule.lesson.reason,
-    p.weeks > 0 && !p.seats && "Hết chỗ học",
-    !p.bus && "Hết ghế xe",
-    schedule.work.reason,
-    cash.gap > 0 && "Thiếu " + money(cash.gap),
-    cash.monthly === null ? "Chưa rõ thu nhập" : cash.monthly <= 0 && "Thu nhập ròng chưa tăng",
-    cash.afterLiving !== null && cash.afterLiving < 0 && "Thu nhập mới chưa đủ sinh hoạt",
-  ].filter((x): x is string => Boolean(x));
-  return { ok:!reasons.length, text: reasons.length ? "Còn điều kiện cần giải quyết" : "Khả thi theo giả định", reasons };
+function clampInt(raw: string, min: number, max: number, fallback = 0) {
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.trunc(n))) : fallback;
 }
 
 export function WhatIfPanel({
@@ -74,6 +61,8 @@ export function WhatIfPanel({
   const minShuttle = item?.min_shuttle ?? null;
   const before = feasibility(baseline, job, baselineP, beforeCash);
   const after = feasibility(item, next ?? job, p, afterCash);
+  const resolved = baseline && item ? resolvedIssues(before, after, p.weeks ? [] : ["lesson", "hours", "class"]) : [];
+  const option=shuttleOption(item,p);
   const difference = afterCash.cost - beforeCash.cost;
   const payback = (r: typeof afterCash) => r.monthly === null ? "Chưa rõ thu nhập" : r.payback === null ? "Không hoàn vốn" : r.payback + " tháng sau học";
   const minGrant = minGrantForZeroGap(p, c);
@@ -81,7 +70,7 @@ export function WhatIfPanel({
   const drivers: string[] = [];
   if (p.shuttle !== baselineP.shuttle)
     drivers.push(`Giờ xe về ${p.shuttle >= 0 ? "+" : ""}${p.shuttle} phút`);
-  if (p.delay !== baselineP.delay)
+  if (p.weeks > 0 && p.delay !== baselineP.delay)
     drivers.push(`Giờ học ${p.delay >= 0 ? "+" : ""}${p.delay} phút`);
   if (p.start !== baselineP.start || p.end !== baselineP.end)
     drivers.push(`Đổi ca sang ${clock(p.start)}–${clock(p.end < p.start ? p.end + 1440 : p.end)}`);
@@ -152,14 +141,14 @@ export function WhatIfPanel({
           )}
         </div>
         <div className="row" style={{ gap: 8, marginTop: 2 }}>
-          {minShuttle !== null && item?.work.reason && p.shuttle !== minShuttle && (
+          {option !== null && (
             <Button
               type="button"
               size="sm"
               variant="outline"
-              onClick={() => onPatchP({ shuttle: minShuttle })}
+              onClick={() => onPatchP({ shuttle: option })}
             >
-              Áp dụng dời xe +{minShuttle}p <ArrowRight size={14} />
+              {option > 0 ? `Áp dụng dời xe +${option}p` : "Trở về giờ xe gốc"} <ArrowRight size={14} />
             </Button>
           )}
           {minGrant !== null && minGrant > 0 && c.grant + minGrant <= 1000000000 && (
@@ -193,7 +182,7 @@ export function WhatIfPanel({
             step={250000}
             value={c.reserve}
             onChange={(e) =>
-              onChangeCash({ ...c, reserve: Math.min(1000000000, Math.max(0, Math.trunc(+e.target.value))) })
+              onChangeCash({ ...c, reserve: clampInt(e.target.value, 0, 1000000000) })
             }
           />
         </label>
@@ -206,7 +195,7 @@ export function WhatIfPanel({
             step={250000}
             value={c.grant}
             onChange={(e) =>
-              onChangeCash({ ...c, grant: Math.min(1000000000, Math.max(0, Math.trunc(+e.target.value))) })
+              onChangeCash({ ...c, grant: clampInt(e.target.value, 0, 1000000000) })
             }
           />
         </label>
@@ -221,7 +210,7 @@ export function WhatIfPanel({
             onChange={(e) =>
               onChangeCash({
                 ...c,
-                expected: e.target.value === "" ? null : Math.min(1000000000, Math.max(0, Math.trunc(+e.target.value))),
+                expected: e.target.value === "" ? null : clampInt(e.target.value, 0, 1000000000),
               })
             }
           />
@@ -234,14 +223,14 @@ export function WhatIfPanel({
             max={1000}
             value={p.weeks}
             onChange={(e) => {
-              onPatchP({ weeks: Math.min(1000, Math.max(0, Math.trunc(+e.target.value))) });
+              onPatchP({ weeks: clampInt(e.target.value, 0, 1000) });
             }}
           />
         </label>
         <label>
           Dời giờ học (phút)
           <input type="number" min={-60} max={90} step={5} disabled={!p.weeks}
-            value={p.delay} onChange={(e) => onPatchP({delay: Math.max(-60, Math.min(90, Math.trunc(+e.target.value)))})}/>
+            value={p.delay} onChange={(e) => onPatchP({delay: clampInt(e.target.value, -60, 90)})}/>
         </label>
         <label>
           Dời giờ xe về (phút)
@@ -253,7 +242,7 @@ export function WhatIfPanel({
             value={p.shuttle}
             onChange={(e) =>
               onPatchP({
-                shuttle: Math.min(120, Math.max(-60, Math.trunc(+e.target.value))),
+                shuttle: clampInt(e.target.value, -60, 120),
               })
             }
           />
@@ -273,7 +262,20 @@ export function WhatIfPanel({
             <option value="1320-360">Ca đêm (22:00 – 06:00 +1)</option>
           </select>
         </label>
+        <label>Đến điểm đón
+          <select aria-label="Đến điểm đón" value={p.walk===0?"pickup":"walk"} onChange={e=>onPatchP({walk:e.target.value==="pickup"?0:baselineP.walk})}>
+            <option value="walk">Đi bộ từ nhà</option>
+            <option value="pickup">Được đón tại nhà</option>
+          </select>
+        </label>
+        {p.walk>0 && <label>Đi bộ đến điểm đón (phút)
+          <input type="number" min={1} max={60} value={p.walk} onChange={e=>onPatchP({walk:clampInt(e.target.value, 1, 60, 1)})}/>
+        </label>}
+        <label>Tổng tiền đi lại mỗi lượt (₫)
+          <input type="number" min={0} max={100000} value={p.fare} onChange={e=>onPatchP({fare:clampInt(e.target.value, 0, 100000)})}/>
+        </label>
       </div>
+      <p className={s.note}>Bạn có thể tự đổi mức dự phòng, chọn kỹ năng cần học và tính lại tiền đi lại. Muốn đổi ca, lịch lớp, giờ xe hoặc xin hỗ trợ, hãy trao đổi với doanh nghiệp, trường, đơn vị vận tải hoặc địa phương. Đón tại nhà giả định 0 phút đi bộ ở đầu nhà. Nhập tổng tiền một lượt, kể cả phụ phí. Mô hình chỉ có tuyến xe chung.</p>
 
       <div className={s.beforeAfter}>
         <div className={s.baCard} data-state={before.ok ? "ok" : "bad"}>
@@ -292,7 +294,8 @@ export function WhatIfPanel({
           <small>Quỹ nhóm có thể hỗ trợ {item?.methods[2].both ?? "—"}/12 suất.</small>
         </div>
       </div>
-      <p>{item && !item.work.reason && p.bus > 0 && "Đã có lịch xe đi và về sau ca. "}Chi phí chuyển nghề {difference === 0 ? "không đổi" : (difference > 0 ? "tăng " : "giảm ") + money(Math.abs(difference))}. Phân bổ cho nhóm là mô phỏng riêng, không đảm bảo suất cho cá nhân.</p>
+      {!!resolved.length && <p className={s.resolved} role="status">Đã gỡ trong mô phỏng · {resolved.join(" · ")}</p>}
+      <p>{item && !item.work.reason && p.bus > 0 && "Đã có lịch xe đi và về sau ca. "}{costChange(difference)}. Phân bổ cho nhóm là mô phỏng riêng, không đảm bảo suất cho cá nhân.</p>
 
       <p role="status" className={s.note}>
         <b>Yếu tố tạo ra khác biệt:</b>{" "}

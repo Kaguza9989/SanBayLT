@@ -16,6 +16,7 @@ import {
   type Params,
   type Schedule,
 } from "@/lib/shiftway";
+import { shuttleOption } from "@/lib/decision";
 import { money, type Profile, type Recommendation } from "@/lib/types";
 
 export type BarrierStatus = "met" | "fixable" | "unmet" | "insufficient";
@@ -68,7 +69,7 @@ export function evaluateOpportunityGap(
     action: job.plan.feasible
       ? `Học lộ trình ${job.plan.courses.length} khóa (${job.plan.weeks} tuần).`
       : "Chưa đủ khóa học trong danh mục mô phỏng; cần tìm lớp bổ sung bên ngoài.",
-    basis: job.plan.feasible ? `${job.plan.weeks} tuần · ${money(job.plan.cost)}` : "Danh mục mẫu",
+    basis: job.plan.feasible && Number.isFinite(job.plan.cost) ? `${job.plan.weeks} tuần · ${money(job.plan.cost)}` : "Danh mục mẫu",
     priority: job.missing.length === 0 ? 0 : job.plan.feasible ? 3 : 8,
   });
 
@@ -204,6 +205,7 @@ export function evaluateOpportunityGap(
 
   // 7. Giờ xe (đi và về)
   const busBlocked = Boolean(item?.work.reason);
+  const min=shuttleOption(item,p);
   items.push({
     id: "bus_timing",
     group: "Giờ xe đi & xe về sau ca",
@@ -229,7 +231,11 @@ export function evaluateOpportunityGap(
       : item?.work.reason || "Chưa có chuyến",
     target: item ? `Có xe sau ${clock(item.work.end + 5)} và chờ ≤ 90 phút` : "Đủ 2 chiều",
     action: busBlocked
-      ? "Thử dời giờ xe về (+10 đến +30 phút) hoặc đổi ca trong ShiftWay / What If."
+      ? min === null
+        ? "Chỉ đổi giờ xe về chưa đủ. Kiểm tra giờ đi, ca, chuyển tuyến và số ghế."
+        : min === 0
+          ? "Trở về giờ xe gốc (0 phút) để kịp chuyến về."
+          : "Thử dời giờ xe về " + min + " phút so với lịch gốc. Cần đơn vị vận tải phối hợp."
       : "Kiểm tra khả năng trễ chuyến và ngày lễ.",
     basis: `Dời xe hiện tại: ${p.shuttle >= 0 ? "+" : ""}${p.shuttle} phút`,
     priority: busBlocked ? 10 : 0,
@@ -256,13 +262,14 @@ export function evaluateOpportunityGap(
   });
 
   // 9. Khả năng tài chính & sinh kế
+  const shortLiving = cash.afterLiving!==null && cash.afterLiving<0;
   items.push({
     id: "finance",
     group: "Khả năng tài chính & hoàn vốn",
     status:
       cash.monthly === null
         ? "insufficient"
-        : cash.monthly <= 0
+        : cash.monthly <= 0 || shortLiving
           ? "unmet"
           : cash.gap > 0
             ? "fixable"
@@ -270,7 +277,7 @@ export function evaluateOpportunityGap(
     statusLabel:
       cash.monthly === null
         ? "Chưa đủ dữ liệu"
-        : cash.monthly <= 0
+        : cash.monthly <= 0 || shortLiving
           ? "Chưa đáp ứng"
           : cash.gap > 0
             ? "Có thể khắc phục"
@@ -278,6 +285,7 @@ export function evaluateOpportunityGap(
     cause:
       cash.monthly === null
         ? "Chưa nhập thu nhập mới giả định nên không tính được hoàn vốn."
+        : shortLiving ? "Thu nhập mới sau vé còn thiếu "+money(-(cash.afterLiving??0))+"/tháng để trang trải sinh hoạt."
         : cash.monthly <= 0
           ? `Chênh lệch thu nhập ròng sau vé là ${money(cash.monthly)}/tháng (không hoàn vốn).`
           : cash.gap > 0
@@ -286,13 +294,13 @@ export function evaluateOpportunityGap(
     current: `Quỹ đệm ${money(c.reserve)} · thiếu kỳ học ${money(cash.gap)}`,
     target: `Tổng chi phí sau hỗ trợ ${money(cash.cost)} · chênh ròng > 0`,
     action:
-      cash.gap > 0
+      shortLiving ? "Đối chiếu lại thu nhập, tiền vé và sinh hoạt hằng tháng trước khi quyết định." : cash.gap > 0
         ? `Cần bổ sung hỗ trợ/quỹ tối thiểu ${money(cash.gap)} hoặc giảm phí phát sinh.`
         : cash.monthly !== null && cash.monthly <= 0
           ? "Cân nhắc nghề khác có mức lương ròng tốt hơn sau tiền vé."
           : "Theo dõi sát thu nhập giảm thực tế trong thời gian học.",
     basis: `Tổng kinh tế ${money(cash.gross)} · hoàn vốn ${cash.payback !== null ? cash.payback + " tháng" : cash.monthly === null ? "chưa xác định" : "không đạt"}`,
-    priority: cash.monthly !== null && cash.monthly <= 0 ? 8 : cash.gap > 0 ? 7 : 0,
+    priority: cash.monthly===null ? 6 : shortLiving || cash.monthly <= 0 ? 8 : cash.gap > 0 ? 7 : 0,
   });
 
   const nonMet = items.filter((x) => x.status !== "met" && x.priority >= 2);

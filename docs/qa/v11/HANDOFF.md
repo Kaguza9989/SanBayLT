@@ -1,0 +1,28 @@
+# Bàn giao V11 · TerraWing Đồng Nai (DNTU SKYROOTS)
+
+**Hoàn tất nâng cấp và nghiệm thu cục bộ ngày 02/01/2027.** Xem chi tiết từng chặng tại [Nhật ký V11](PROGRESS.md) và [Đối soát giao diện](UI_REVIEW.md).
+
+## 1. Phạm vi & Trạng thái bảo toàn
+
+- **Chỉ nâng cấp tại máy cục bộ `C:\SanBayLT`:** Giữ nguyên commit `HEAD` (`4545937`) và tag `v10.1-preliminary`, **không** commit, **không** push GitHub, **không** deploy Vercel (Production vẫn phục vụ bản sơ khảo chính thức V10.1 `tw10.1-dc6cecf4e775a55e`). Xem mốc trước tại [Báo cáo phát hành V10.1](../v10-preliminary/RELEASE_REPORT.md).
+- **Bảo toàn dữ liệu & điểm khôi phục:** Giữ nguyên 100% `.runtime/pgdata` (cổng `55432`), khóa cục bộ và bộ hồ sơ dự thi `COMPETITION_FINAL/`. Bản sao mốc gốc V10.1 đã kiểm chứng tại `.runtime/v11/checkpoint/v10.1.bundle` (SHA-256 `1b8d1ce0bfaeb571b1ce3b749c4f25c8c0bacf6a31b874831bdd499cd37318cf`) và bằng chứng đối chứng gốc tại `.runtime/v11/before` (được giữ nguyên, mọi phép đo sau sửa ghi riêng vào `.runtime/v11/after*`).
+- **Bảo toàn 100% hoạt ảnh máy bay V10.1:** Không sửa `frontend/components/airport.tsx`, `frontend/app/globals.css` hay `frontend/app/motion.css`. Khớp `7/7` cấu hình Web Animations, `7/7` khung cắt `.sky` và `42/42` ma trận biến đổi `.jet` tại 6 mốc thời gian trên 7 kích thước màn hình.
+- **Trạng thái dịch vụ khi bàn giao:** Toàn bộ tiến trình QA (`3000/8100/55433`) và Staging (`3100/8110`) đã dừng sạch bằng `STOP.bat` trong đúng chế độ, khớp trạng thái hệ thống trước khi vào phiên.
+
+## 2. Những nâng cấp chính trong V11
+
+1. **Hành trình 5 bước & thử giờ xe ngay tại chỗ (`/`, `/career`):** Chuyển phần dẫn dưới hero thành 5 chặng tương tác hỗ trợ bàn phím (`←/→/Home/End`), nối thẳng vào Passport không ghi hồ sơ lên URL hay bộ nhớ trình duyệt; thêm khung `Thử trước khi đổi nghề` thử trực tiếp mức dời xe tối thiểu (`+10 phút` → xe về `22:05`, về nhà `22:48`), giữ phương án và hoàn tác trong RAM, tự hủy phản hồi trễ khi đổi hồ sơ.
+2. **So sánh 2–3 nghề & kiểm tra đủ chi phí sinh hoạt (`/career`, `/shiftway`):** Cho phép đối chiếu đồng thời 2–3 nghề không trùng nhau, tách ước tính quãng đường khỏi giá vé ShiftWay; bổ sung kiểm tra thu nhập sau vé so với chi phí sinh hoạt (`afterLiving < 0` báo `Chưa đáp ứng` dù lương mới cao hơn việc cũ), chọn đón tại nhà (`walk = 0`) và chỉnh tổng phí mỗi lượt có hoàn tác.
+3. **Dòng thời gian ShiftWay 24h trung thực (`frontend/lib/day.ts`, `day-strip.tsx`, `transit.tsx`):** Chia chặng theo phút liên tục qua nửa đêm (`(+1)`), không tự vẽ chuyến về hoặc giờ nghỉ giả khi lỡ xe, ngày nghỉ, thiếu lịch, trùng lớp `18:00–18:30` hoặc hết ghế/chỗ học; thêm nút `Xem lịch gốc` / `Lịch đang thử` không làm mất lịch sử hoàn tác và sửa tràn ngang hộp con trỏ trên màn hình hẹp.
+4. **Policy Lab minh bạch đánh đổi & chống số cũ (`transit.tsx`, `transition.tsx`):** Mở đủ 7 thanh trượt lịch và nguồn lực ngay trên bảng 4 kịch bản mà không làm lệch phương án cá nhân đang chọn; ẩn số suất cũ khi quỹ/lịch mới đang tính; hiển thị vùng `Kết quả bố trí nguồn lực` tách bạch số đủ điều kiện, số chưa bố trí và nhóm hỗ trợ `75%` bị dịch chuyển khi `C` và `D` hòa `5/12` suất.
+5. **Demo 90 giây, Mô phỏng & Minh chứng (`/demo`, `/simulation`, `/sources`):** Ổn định bố cục giữa 7 cảnh trình diễn, nối mạch từ bài toán lỡ chuyến về tới lựa chọn chính sách và danh mục cần xác minh cuối hành trình; phân biệt rõ mô phỏng ngành `100–10.000` người với nhóm `12` hồ sơ theo ca; bổ sung khung 3 bước đọc nhanh trên `/sources#proof` dẫn tới hồ sơ địa phương, Policy Lab và CSV / kiểm thử kỹ thuật.
+
+## 3. Tóm tắt bằng chứng nghiệm thu
+
+- **Kiểm thử tự động (`scripts/verify.ps1`, QA `55433`, `.runtime/v11/logs/verify-v11-final.log`):** Thoát `0` · Ruff sạch · **`203/203 pytest`** (`20,27 s`) · ESLint `0` lỗi · TypeScript `0` lỗi · `next build` `17/17` · `smoke.py` OK · **`91/91 Playwright`** (`3,0 phút`, gồm toàn bộ `77` bài V10.1 và `14` bài V11 mới kiểm chứng đủ các ca cạnh: `Khôi phục phương án gốc`, `Đặt lại gốc` lặp, `shuttleOption = 0`, `weeks = 0` với `schedule_conflicts` và `Policy Lab`, `320 px` + `Chữ lớn`, tải trọng `null`/1 nghề trên `/career`, `CareerCompare` `minCellWidth > 200 px` ở `390 px`, xóa nhãn `Hồ sơ mẫu` sau `Sửa hồ sơ`, `TrialPreview` và `StoryArc`). Chạy lặp `competition.spec.ts:269 --repeat-each=15` đạt `15/15`; hai bộ tấn công cạnh `.runtime/v11/break-probe.cjs` và `break-probe-v2.cjs` đạt `0` lỗi ứng dụng.
+- **Giao diện & hiệu năng phòng thử cô lập (`tw11-final`, `3100/8110`, mã gói `tw10.1-c320a1bcddc2a952`, khớp trực tiếp cây mã cuối):** **`390/390` ảnh chụp sáng/tối** từ `320 px` đến `1920 px` đạt `0` lỗi, `0` tràn ngang (`max_ov = 0`), `0` nhãn bị cắt (`3.996` HTTP 200); đã mở xem trực tiếp 13 ảnh sáng/tối (phát hiện và khắc phục triệt để lỗi độ ưu tiên CSS bóp hẹp cột `CareerCompare` ở `≤968 px`); hoạt ảnh máy bay khớp `7/7` cấu hình Web Animations, `7/7` khung `.sky` và `42/42` ma trận `.jet` (`airport.tsx`, `globals.css`, `motion.css` giữ `0` thay đổi); QR Passport khớp tuyệt đối SHA-256 gốc; Lighthouse 13.9.1 di động đạt `92/100/100/100` tại `/`, `93/100/100/100` tại `/demo`, và **`100/100/100/100`** tại `/career`, `/shiftway`, `/sources`.
+
+## 4. Cách mở lại và giới hạn trung thực
+
+- Chạy `START.bat` để mở bản cục bộ tại `http://localhost:3000` (dừng bằng `STOP.bat`), hoặc chạy `VERIFY.bat` khi các cổng đang đóng để tự kiểm lại toàn bộ trên cụm QA `55433`.
+- Toàn bộ danh mục nghề, khóa học, lịch xe và phân bổ vẫn là dữ liệu mô phỏng. Chưa có khảo sát cư dân đã xác minh, nhãn chấm mù của chuyên gia độc lập, cam kết đối tác hay phép đo trên thiết bị di động thật tại thực địa Long Thành.

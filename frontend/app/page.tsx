@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { useApp } from "@/lib/client";
 import { Airport, terminal } from "@/components/airport";
 import { StoryArc, Community } from "@/components/story";
-import { Journey } from "@/components/journey";
+import { Journey, useQuickJourney } from "@/components/journey";
 import { SurveyInvitation } from "@/components/survey";
 
 export default function Home(){
   const {t}=useApp();
+  const session=useQuickJourney();
   return <>
     <link rel="preload" as="image" fetchPriority="high" href={terminal}/>
     <section className="hero" aria-labelledby="home-title">
@@ -27,8 +28,8 @@ export default function Home(){
         </div>
       </div>
     </section>
-    <StoryArc/>
-    <Journey/>
+    <StoryArc session={session}/>
+    <Journey session={session}/>
     <Community/>
     <section className="wrap home-close" aria-labelledby="proof-title">
       <div className="proof-invite">

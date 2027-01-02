@@ -278,3 +278,47 @@
     font-size: 0.77rem;
   }
 }
+
+
+.toolbar{scroll-margin-top:76px}
+.recommendation{gap:16px}
+.role{display:grid;gap:9px}
+.role p,.extraReasons{color:var(--muted);font-size:.92rem}
+.role .rank,.title{display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+.role .rank span:first-child{font-weight:600;color:var(--green)}
+.title h1{font-size:clamp(1.55rem,2.7vw,2.3rem);line-height:1.25;letter-spacing:-.04em;text-wrap:balance}
+.title strong{font-size:clamp(1.4rem,2.45vw,2rem);font-weight:700;color:var(--blue);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.title strong small{font-size:.95rem;color:var(--muted);font-weight:500;letter-spacing:0}
+.recommendation .keyStats{border:0;background:var(--bg);box-shadow:none;gap:14px 12px;padding:17px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.keyStats :global(.metric) strong{font-size:clamp(1rem,1.47vw,1.26rem);color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}
+.keyStats :global(.metric) span{font-size:.87rem}
+.recommendation .why{font-size:.95rem;gap:4px;padding-block:12px;background:color-mix(in srgb,var(--mint) 62%,var(--paper))}
+.extraReasons{display:grid;gap:6px}
+.extraReasons:empty{display:none}
+.preview{scroll-margin-top:82px}
+.preview:empty{min-height:220px}
+.preview:empty::before{content:"Đang đối chiếu lịch xe…";color:var(--muted)}
+.list :global(.choices) button{padding:12px 14px;gap:4px}
+@media(min-width:1150px){.recommendation .keyStats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:921px) and (min-height:780px){.list{position:sticky;top:88px}}
+@media(max-width:920px){
+ .list{gap:7px}
+ .list h2{font-size:1.1rem}
+ .list :global(.choices) button{padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-content:start;font-size:.88rem}
+ .list :global(.choices) strong,.list :global(.choices) span{grid-column:1/-1}
+ .list :global(.choices) small{font-size:.82rem}
+ .toolbar{gap:9px}
+ .toolbar>strong{font-size:.86rem}
+ .toolbar>div{gap:6px 12px}
+ .role .rank{font-size:.81rem}
+ .role{gap:7px}
+}
+@media(max-width:500px){
+ .recommendation{gap:13px}
+ .recommendation .keyStats{padding:13px;gap:12px}
+ .keyStats :global(.metric) span{font-size:.82rem}
+ .keyStats :global(.metric) strong{font-size:1rem}
+}
+@media(max-width:359px){.recommendation .keyStats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.role{animation:role .32s var(--ease-arrive)}@keyframes role{from{transform:translateY(6px);opacity:.55}}}
+@media print{.list,.preview{display:none!important}}

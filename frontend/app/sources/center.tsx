@@ -23,6 +23,38 @@ export function Center() {
         68 triệu đồng, số suất trung bình tăng đến khi chạm trần 36 ghế. Chưa đo
         số người tìm được việc.
       </p>
+      <div className="grid3" aria-label="Cách đọc minh chứng">
+        <div className="note">
+          <strong>1 · Nguồn công khai và tin cũ</strong>
+          <p>
+            Đề án tỉnh và các tin cũ cho thấy bối cảnh quanh Long Thành, không
+            xác nhận vị trí hiện còn tuyển.{" "}
+            <a className="link" href="#local">
+              Tra hồ sơ địa phương ↓
+            </a>
+          </p>
+        </div>
+        <div className="note">
+          <strong>2 · Thử điều kiện mô phỏng</strong>
+          <p>
+            Danh mục nghề, lịch xe và ví dụ 12 hồ sơ là dữ liệu giả lập để thử
+            trước khi quyết định.{" "}
+            <Link className="link" href="/shiftway#policy">
+              Mở Policy Lab →
+            </Link>
+          </p>
+        </div>
+        <div className="note">
+          <strong>3 · Tệp CSV và kiểm thử kỹ thuật</strong>
+          <p>
+            Mỗi thí nghiệm có bảng CSV tải về để tự kiểm. Phần cuối đối chiếu
+            CP-SAT, xếp hạng nghề và dự toán thí điểm.{" "}
+            <a className="link" href="#research">
+              Xem kiểm tra kỹ thuật ↓
+            </a>
+          </p>
+        </div>
+      </div>
       <figure className={styles.compare}>
         <figcaption>
           Suất hỗ trợ trung bình trên 30 bộ hồ sơ · CP-SAT

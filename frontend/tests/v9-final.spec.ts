@@ -121,7 +121,7 @@ test("ShiftWay 24h clock, +5/+10/+30 quick shift, Leaflet toggle, Opportunity Ga
   await expect(zoomed).toBeVisible();
   // Capture zoomed QR for independent zxingcpp decode proof
   await zoomed.locator("svg[role=img]").screenshot({
-    path: "../.runtime/v10/passport_qr_proof.png",
+    path: "../.runtime/v11/passport_qr_proof.png",
   });
   await page.getByRole("button", { name: "Đóng mã QR" }).click();
 

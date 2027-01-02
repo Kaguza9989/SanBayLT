@@ -20,6 +20,7 @@ import {
   type Schedule,
   type Leg,
 } from "@/lib/shiftway";
+import { feasibility } from "@/lib/decision";
 import { encodeQrMatrix } from "@/lib/qr";
 import s from "./transition.module.css";
 
@@ -378,18 +379,18 @@ export function Planner({
                 max={maxVal}
                 value={c[k] ?? ""}
                 onFocus={(e) => e.target.select()}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const n = Number(e.target.value);
                   setCash({
                     ...c,
                     [k]:
                       k === "expected" && e.target.value === ""
                         ? null
-                        : Math.min(
-                            maxVal,
-                            Math.max(0, Math.trunc(+e.target.value)),
-                          ),
-                  })
-                }
+                        : Number.isFinite(n)
+                          ? Math.min(maxVal, Math.max(0, Math.trunc(n)))
+                          : 0,
+                  });
+                }}
               />
             </label>
           );
@@ -406,12 +407,13 @@ export function Planner({
                 disabled={k === "tuition" && !p.weeks}
                 value={k === "tuition" ? base.tuition : p[k]}
                 onFocus={(e) => e.target.select()}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const n = Number(e.target.value);
                   change(
                     k,
-                    Math.min(limit, Math.max(0, Math.trunc(+e.target.value))),
-                  )
-                }
+                    Number.isFinite(n) ? Math.min(limit, Math.max(0, Math.trunc(n))) : 0,
+                  );
+                }}
               />
             </label>
           );
@@ -503,26 +505,9 @@ export function barriers(
   p: Params,
   c: Cash,
 ) {
-  const r = income(p, c, 100);
-  return (
-    [
-      !job.education_met && "Chưa đạt học vấn",
-      job.missing.length > 0 && "Cần bổ sung " + job.missing.join(", "),
-      !job.plan.feasible && "Lộ trình chưa đủ",
-      job.schedule_conflicts.length > 0 && "Xung đột lịch khóa học gốc",
-      job.missing_certificates.length > 0 && "Cần xác nhận chứng chỉ",
-      p.weeks > 0 && item.lesson.reason && "Lớp · " + item.lesson.reason,
-      item.work.reason && "Ca · " + item.work.reason,
-      r.gap > 0 && "Thiếu " + money(r.gap),
-      r.monthly === null ? "Chưa rõ thu nhập mới" : r.monthly <= 0 && "Thu nhập ròng chưa tăng",
-      r.afterLiving !== null && r.afterLiving < 0 && "Thu nhập mới không đủ vé và sinh hoạt",
-      p.weeks === 0 && job.plan.weeks > 0 && "Đang bỏ qua đào tạo trong mô phỏng, cần xác minh kỹ năng",
-      (!p.bus || (p.weeks > 0 && !p.seats) || !p.cap) && "Nguồn lực bằng 0",
-    ]
-      .filter(Boolean)
-      .join(" • ") ||
-    "Chưa thấy trở ngại trong các điều kiện đã thử. Cần xác minh chỗ trống."
-  );
+  const check = feasibility(item, job, p, income(p,c,100));
+  const group = !p.cap ? " Hạn mức vùng bằng 0, chưa bố trí được suất hỗ trợ nhóm." : "";
+  return (check.reasons.join(" • ") || "Chưa thấy trở ngại trong các điều kiện đã thử. Cần xác minh chỗ trống.") + group;
 }
 
 export function Passport({
@@ -565,6 +550,7 @@ export function Passport({
     },
   ];
   function trip(l: Leg) {
+    if (!p.bus) return "Hết ghế xe";
     return (
       clock(l.start) +
       " – " +
@@ -580,7 +566,7 @@ export function Passport({
     );
   }
   return (
-    <section className={s.side}>
+    <section className={s.side+" "+s.passportView}>
       <div className="between" style={{ gap: 16, alignItems: "flex-start", flexWrap: "wrap" }}>
         <div className="stack" style={{ flex: 1, minWidth: 240, gap: 8 }}>
           <h3>TerraWing Passport · Hồ sơ chuyển nghề cá nhân</h3>

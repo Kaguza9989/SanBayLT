@@ -1,5 +1,9 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { readPlan, setPlan } from "@/lib/active-plan";
+import { checkCases, revisedSchedule, sameRecord, scenario, type Snapshot } from "@/lib/decision";
+import { TrialPreview } from "./trial-preview";
 import { api } from "@/lib/client";
 import { type Profile, type Result, money } from "@/lib/types";
 import {
@@ -28,13 +32,12 @@ const beats = [
 ];
 const phases = ["Hồ sơ mô phỏng", "Kỹ năng có thể chuyển đổi", "Nghề và điều kiện", "Chi phí và thu nhập", "Thử đổi lịch", "Hỗ trợ cộng đồng", "Bước tiếp theo"];
 
-type Snapshot = { p: Params; c: Cash; revision?: Result; idx: number };
-
 type Props = {
   profile: Profile;
   result: Result;
   demo: boolean;
   step?: number;
+  summaryHost?: HTMLDivElement | null;
   rejected?: string[];
   onInteract?: () => void;
   onPending?: (pending: boolean) => void;
@@ -45,22 +48,27 @@ export function Transition({
   result,
   demo,
   step,
+  summaryHost,
   rejected = [],
   onInteract,
   onPending,
 }: Props) {
   const job = result.matches.find((j) => j.id === result.target)!;
+  const [saved]=useState(()=>{
+    const plan=readPlan();
+    return !demo && plan?.result===result ? plan.trial : undefined;
+  });
   const [initial] = useState(() => params(job));
   const [baselineP] = useState(() => ({...initial, delay: 0, shuttle: 0}));
   const [baselineC] = useState(() => defaults(job, profile.budget));
-  const [p, set] = useState(initial),
-    [cash, setCash] = useState<Cash>(baselineC),
-    [historyStack, setHistoryStack] = useState<Snapshot[]>([]);
+  const [p, set] = useState(saved?.current.p ?? initial),
+    [cash, setCash] = useState<Cash>(saved?.current.c ?? baselineC),
+    [historyStack, setHistoryStack] = useState<Snapshot[]>(saved?.history ?? []);
   const baselineRef = useRef<Schedule | undefined>(undefined);
   const skillRequest = useRef<AbortController | null>(null);
   const [data, receive] = useState<{ request: Params; cases: Schedule[]; baseline: Schedule }>(),
-    [idx, choose] = useState(3),
-    [tab, open] = useState(0);
+    [idx, choose] = useState(saved?.current.idx ?? (demo ? 3 : 0)),
+    [tab, open] = useState(saved?.tab ?? 0);
   useEffect(()=>{
     if(step!==undefined || location.pathname!=="/shiftway") return;
     const sync = () => {
@@ -73,10 +81,21 @@ export function Transition({
   },[step]);
   const [error, fail] = useState(""),
     [retry, again] = useState(0),
-    [revision, changeRevision] = useState<Result>(),
+    [revision, changeRevision] = useState<Result | undefined>(saved?.current.revision),
     [busy, wait] = useState(false),
     [matchError, setMatchError] = useState("");
 
+  useEffect(()=>{
+    const plan=readPlan();
+    if (demo || plan?.result!==result) return;
+    setPlan({...plan, fromQuick:false, trial:{current:{p,c:cash,idx,revision},history:historyStack,tab}});
+  },[demo,result,p,cash,idx,revision,historyStack,tab]);
+  useEffect(()=>{
+    if(!saved?.tab || location.pathname!=="/career")return;
+    const section=document.getElementById("shiftway");
+    section?.focus({preventScroll:true});
+    section?.scrollIntoView({block:"start",behavior:"instant"});
+  },[saved]);
   useEffect(() => {
     const c = new AbortController();
     const timer = setTimeout(() => {
@@ -84,10 +103,7 @@ export function Transition({
       // hours and capacity. Preserve A from the original input for What If.
       const calculate = async (input: Params) => {
         const cases = await api<Schedule[]>("shiftway", input, "POST", c.signal);
-        if (!Array.isArray(cases) || cases.length !== 4 ||
-          cases.some((x, i) => x.key !== "ABCD"[i] || !x.methods?.[2] || !x.work || !x.lesson))
-          throw Error("Thiếu kết quả lịch trình.");
-        return cases;
+        return checkCases(cases);
       };
       const now = calculate(p);
       const original = baselineRef.current ?? (p === initial ? now : calculate(initial)).then(rows => rows[0]);
@@ -118,11 +134,19 @@ export function Transition({
   const next = revision?.matches.find((j) => j.id === job.id);
   const active = next ?? job;
   const activeResult = revision ?? result;
-  const effective = {
-    ...p,
-    delay: current === 0 || current === 2 ? 0 : p.delay,
-    shuttle: current === 0 || current === 1 ? 0 : p.shuttle,
-  };
+  const effective=scenario(p,current);
+  const atBaseline =
+    idx === 0 &&
+    !revision &&
+    sameRecord(p, initial) &&
+    sameRecord(cash, baselineC);
+  const trialChanged =
+    idx !== 0 ||
+    !!revision ||
+    !sameRecord(cash, baselineC) ||
+    (Object.keys(baselineP) as (keyof Params)[]).some(
+      (k) => k !== "budget" && k !== "cap" && effective[k] !== baselineP[k],
+    );
   useEffect(() => { onPending?.(!ready || busy); }, [ready, busy, onPending]);
 
   function pushHistory() {
@@ -134,26 +158,30 @@ export function Transition({
   }
 
   function update(k: Exclude<keyof Params, "service" | "holiday" | "conflict">, value: number) {
-    pushHistory();
-    // Keep the fee while training is suspended. The income and allocation
-    // functions ignore training costs when weeks is zero.
-    if (["budget", "seats", "bus", "cap"].includes(k)) {
-      set({...p, [k]:value});
-    } else {
-      set({...effective, [k]:value});
-      choose(3);
-    }
+    patch({[k]:value});
+  }
+
+  function updatePolicy(k: Exclude<keyof Params, "service" | "holiday" | "conflict">, value: number) {
+    onInteract?.();
     fail("");
+    if (p[k] === value) return;
+    pushHistory();
+    set({ ...p, [k]: value });
   }
 
   function patch(changes: Partial<Params>) {
-    pushHistory();
-    set({...effective, ...changes});
-    choose(changes.delay === 0 && changes.shuttle === 0 ? 0 : 3);
+    onInteract?.();
     fail("");
+    const revised=revisedSchedule(p,idx,changes);
+    if (revised.idx === idx && sameRecord(revised.p, p)) return;
+    pushHistory();
+    set(revised.p);
+    choose(revised.idx);
   }
 
   function updateCash(nextCash: Cash) {
+    onInteract?.();
+    if (sameRecord(nextCash, cash)) return;
     pushHistory();
     setCash(nextCash);
   }
@@ -173,11 +201,13 @@ export function Transition({
   }
 
   function resetWhatIf() {
+    onInteract?.();
+    fail("");
+    if (atBaseline) return;
     pushHistory();
-    set(baselineP);
+    set(initial);
     setCash(baselineC);
     changeRevision(undefined);
-    fail("");
     choose(0);
   }
 
@@ -219,6 +249,7 @@ export function Transition({
       key={step}
       item={data.cases[current]}
       baseline={baseline}
+      baselineP={baselineP}
       p={effective}
       pending={!ready}
       update={update}
@@ -239,10 +270,10 @@ export function Transition({
       p={p}
       current={current}
       choose={(i) => {
-        onInteract?.();
+        if(i!==idx)pushHistory();
         choose(i);
       }}
-      update={update}
+      update={updatePolicy}
       compact={guided}
     />
   );
@@ -393,7 +424,7 @@ export function Transition({
           </div>
         ) : (
           <>
-            {status}
+            {(error || !data) && status}
             {step === 5 ? policy : step === 6 ? item && (
               <>
                 <div
@@ -403,6 +434,10 @@ export function Transition({
                 >
                   <div className="stack" style={{ gap: 4, flex: 1, minWidth: 220 }}>
                     <strong>TerraWing Passport · {job.title} (Kịch bản {item.key})</strong>
+                    <small>
+                      {baseline?.work.reason ? `Lịch gốc (${baseline.work.reason.toLowerCase()}) → ` : ""}
+                      Kịch bản {item.key}: {!effective.bus ? "hết ghế xe" : item.work.reason ? item.work.reason.toLowerCase() : "có xe hai chiều"} · {barriers(active, item, effective, cash)}
+                    </small>
                     <small>
                       Quét mã mẫu không chứa dữ liệu cá nhân để mở lại demo, hoặc xem bản in A4 30–60–90 ngày trong ShiftWay.
                     </small>
@@ -425,7 +460,18 @@ export function Transition({
     );
 
   return (
-    <section id="shiftway" className={"panel no-print " + s.workspace}>
+    <section id="shiftway" tabIndex={-1} className={"panel no-print " + s.workspace}>
+      {summaryHost && createPortal(<TrialPreview job={job} reserve={profile.budget} current={{p,c:cash,idx,revision}}
+        item={item} baseline={baseline} changed={trialChanged} canUndo={historyStack.length>0} busy={(!error && !ready)||busy} error={error}
+        onTry={shuttle=>patch({shuttle})} onRetry={()=>{fail("");again(n=>n+1);}}
+        onUndo={undo} onReset={resetWhatIf}
+        onMore={()=>{
+          open(4);
+          const section=document.getElementById("shiftway");
+          section?.focus({preventScroll:true});
+          section?.scrollIntoView({block:"start",behavior:"instant"});
+        }}
+      />,summaryHost)}
       <div>
         <small>Dữ liệu mô phỏng · Lịch và giá vé giả định</small>
         <h2>Khả năng tiếp cận việc làm theo ca</h2>

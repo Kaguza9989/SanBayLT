@@ -1,0 +1,40 @@
+.compare{container-type:inline-size;scroll-margin-top:80px}
+.compare summary{font-size:1.12rem}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));align-items:end}
+.form label{font-weight:600;display:grid;gap:6px;min-width:0}
+.form select{width:100%;font-weight:400;text-overflow:ellipsis;min-width:0}
+.form button{justify-self:start}
+.compare table{border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.compare th,.compare td{vertical-align:top;white-space:normal;padding:15px 11px}
+.compare thead th{background:var(--surface);font-weight:600;vertical-align:bottom;font-size:.88rem}
+.compare tbody th{font-size:1rem;color:var(--ink)}
+.compare td:nth-child(5),.compare td:nth-child(6),.compare td:nth-child(7){font-variant-numeric:tabular-nums;font-weight:600}
+@container(min-width:969px){
+ .compare tbody th{width:16%}
+ .compare td:nth-child(2){width:9%}
+ .compare td:nth-child(3){width:21%}
+ .compare td:nth-child(4){width:18%}
+ .compare td:nth-child(5),.compare td:nth-child(6),.compare td:nth-child(7){width:12%}
+}
+.compare small{display:block;color:var(--muted);font-size:.88rem;font-weight:400;line-height:1.55}
+.compare table small{margin-top:5px}
+.compare tbody tr:first-child{background:color-mix(in srgb,var(--mint) 50%,var(--paper))}
+.compare tbody tr:last-child th{border:0}
+.track,.track>span{display:block;height:6px;border-radius:3px}
+.track{margin-top:7px;background:var(--line)}
+.track>span{background:var(--blue);transform-origin:left}
+.compare tbody tr:first-child .track>span{background:var(--green)}
+@media(prefers-reduced-motion:no-preference){.track>span{animation:bar .35s var(--ease-arrive)}@keyframes bar{from{transform:scaleX(0)}}}
+@container(max-width:968px){
+ .compare table,.compare tbody{display:block}
+ .compare thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+ .compare tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;padding:15px 12px;border-top:1px solid var(--line)}
+ .compare tbody tr>th,.compare tbody tr>td{display:block;border:0;width:auto;padding:0;background:transparent}
+ .compare tbody th,.compare td:nth-child(2){align-self:center}
+ .compare td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.84rem;margin-bottom:3px;font-weight:500}
+}
+@container(max-width:500px){
+ .compare tbody tr{grid-template-columns:1fr;gap:12px}
+ .compare table small{margin-top:3px}
+ .compare tbody tr td:nth-child(n+5)::before{display:inline-block;min-width:55%;margin-right:8px}
+}

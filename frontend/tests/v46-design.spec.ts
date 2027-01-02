@@ -3,7 +3,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 
 test.use({ serviceWorkers: "block" });
 
-test("Homepage displays three concerns and five interactive profiles without overflow", async ({
+test("Homepage displays five journey steps and five interactive profiles without overflow", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -20,12 +20,12 @@ test("Homepage displays three concerns and five interactive profiles without ove
     page.locator(".hero").getByRole("link", { name: /Trải nghiệm 90 giây/ }),
   ).toBeVisible();
 
-  // Verify 3 interactive concerns + #journey handoff
-  for (let i = 1; i <= 3; i++) {
+  // Verify 5 interactive steps + #journey handoff
+  for (let i = 1; i <= 5; i++) {
     await expect(page.locator(`#story-0${i}`)).toBeVisible();
   }
   await expect(page.locator("#journey")).toBeVisible();
-  await expect(page.locator("#story [role=tab]")).toHaveCount(3);
+  await expect(page.locator("#story [role=tab]")).toHaveCount(5);
   await expect(page.locator("#journey [role=group] button")).toHaveCount(5);
 
   for (const width of [360, 390, 430, 768, 1024, 1366, 1440, 1920]) {

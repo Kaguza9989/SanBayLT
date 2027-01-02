@@ -1,7 +1,8 @@
+import type { Trial } from "./decision";
 import type { Profile, Result } from "./types";
 
 // Temporary transfer within client-side navigation only. Never persist CV data.
-export type Plan = { profile: Profile; result: Result; rejected: string[]; fromQuick?: boolean };
+export type Plan = { profile: Profile; result: Result; rejected: string[]; fromQuick?: boolean; trial?: Trial };
 let current: Plan | null = null;
 const listeners = new Set<() => void>();
 

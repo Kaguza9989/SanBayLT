@@ -119,6 +119,11 @@
 .scene {
   min-width: 0;
 }
+@media (min-width: 921px) {
+  .scene {
+    min-height: min(420px, 52svh);
+  }
+}
 .hint {
   align-items: baseline;
   justify-content: space-between;

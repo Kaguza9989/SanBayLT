@@ -28,7 +28,7 @@ export const params = (job: Recommendation) => ({
   seats: 8,
   bus: 5,
   cap: 6,
-  tuition: job.plan.weeks ? job.plan.cost : 0,
+  tuition: job.plan.weeks && Number.isFinite(job.plan.cost) ? Math.max(0, Math.trunc(job.plan.cost)) : 0,
   weeks: job.plan.weeks,
 });
 export type Params = ReturnType<typeof params>;

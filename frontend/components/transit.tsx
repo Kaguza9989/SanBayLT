@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Play, Pause, RotateCcw, Maximize, Sun, Moon, Map as MapIcon, Route } from "lucide-react";
 import { clock, type Leg, type Params, type Schedule } from "@/lib/shiftway";
 import { travelAt, schematicPoint } from "@/lib/travel";
+import { ShiftBar } from "./day-strip";
 import { money } from "@/lib/types";
 import s from "./transition.module.css";
 
@@ -29,6 +30,7 @@ function Range({
   max,
   step = 5,
   unit = " phút",
+  disabled = false,
 }: Controls & {
   k: Num;
   label: string;
@@ -36,6 +38,7 @@ function Range({
   max: number;
   step?: number;
   unit?: string;
+  disabled?: boolean;
 }) {
   const show = ["lesson", "start", "end"].includes(k)
     ? clock(p[k])
@@ -56,6 +59,7 @@ function Range({
         min={min}
         max={max}
         step={step}
+        disabled={disabled}
         value={p[k]}
         style={{ "--pct": `${Math.max(0, Math.min(100, pct))}%` } as React.CSSProperties}
         onChange={(e) => update(k, Number(e.target.value))}
@@ -74,6 +78,29 @@ export function Sliders({
         <>
           <Range
             {...c}
+            k="lesson"
+            min={0}
+            max={1435}
+            label="Bắt đầu lớp gốc"
+            disabled={!c.p.weeks}
+          />
+          <Range
+            {...c}
+            k="delay"
+            min={-60}
+            max={90}
+            label="Dời lớp cho B và D"
+            disabled={!c.p.weeks}
+          />
+          <Range
+            {...c}
+            k="shuttle"
+            min={-60}
+            max={120}
+            label="Dời xe về cho C và D"
+          />
+          <Range
+            {...c}
             k="budget"
             min={0}
             max={40000000}
@@ -88,6 +115,7 @@ export function Sliders({
             step={1}
             label="Chỗ học"
             unit=" chỗ"
+            disabled={!c.p.weeks}
           />
           <Range
             {...c}
@@ -110,7 +138,14 @@ export function Sliders({
         </>
       ) : (
         <>
-          <Range {...c} k="delay" min={-60} max={90} label="Dời giờ học" />
+          <Range
+            {...c}
+            k="delay"
+            min={-60}
+            max={90}
+            label="Dời giờ học"
+            disabled={!c.p.weeks}
+          />
           <Range
             {...c}
             k="shuttle"
@@ -120,67 +155,6 @@ export function Sliders({
           />
         </>
       )}
-    </div>
-  );
-}
-
-function ShiftBar({ leg, isSchool }: { leg: Leg; isSchool: boolean }) {
-  const outDur = leg.out ? Math.max(10, leg.start - leg.out[0]) : 55;
-  const mainDur = Math.max(0, leg.end - leg.start);
-  const backDur = leg.back ? Math.max(15, leg.back[5] - leg.end) : 65;
-  const total = outDur + mainDur + backDur;
-  const outPct = Math.max(16, Math.round((outDur / total) * 100));
-  const backPct = Math.max(18, Math.round((backDur / total) * 100));
-  const mainPct = Math.max(30, 100 - outPct - backPct);
-
-  return (
-    <div className={s.shiftStrip} aria-label="Biểu đồ dòng thời gian ca và hành trình">
-      <div className={s.stripHead}>
-        <span>
-          {leg.out ? `Rời nhà ${clock(leg.out[0])}` : "Thiếu lượt đi"}
-        </span>
-        <span>
-          {isSchool ? "Buổi học" : "Ca làm"} {clock(leg.start)} – {clock(leg.end)}
-        </span>
-        <span>
-          {leg.back ? `Về nhà ${clock(leg.back[5])}` : "Thiếu lượt về"}
-        </span>
-      </div>
-      <div className={s.stripTrack}>
-        <div
-          className={leg.out ? s.segOut : s.segMissing}
-          style={{ width: `${outPct}%` }}
-          title={
-            leg.out
-              ? `Lượt đi ${clock(leg.out[0])} – ${clock(leg.out[5])}`
-              : "Khoảng thời gian bị thiếu ở lượt đi"
-          }
-        >
-          <span>{leg.out ? `${outDur}p` : "Thiếu"}</span>
-        </div>
-        <div
-          className={s.segMain}
-          style={{ width: `${mainPct}%` }}
-          title={`${isSchool ? "Học" : "Ca"} ${clock(leg.start)} – ${clock(leg.end)} (${mainDur} phút)`}
-        >
-          <span>
-            {isSchool ? "Học" : "Ca"} · {Math.round(mainDur / 60 * 10) / 10}g
-          </span>
-        </div>
-        <div
-          className={leg.back ? s.segBack : s.segMissing}
-          style={{ width: `${backPct}%` }}
-          title={
-            leg.back
-              ? `Chờ ${leg.back[0] - leg.end}p · Về ${clock(leg.back[1])} – ${clock(leg.back[5])}`
-              : "Khoảng thời gian bị thiếu · Không có chuyến về phù hợp"
-          }
-        >
-          <span>
-            {leg.back ? `Chờ ${leg.back[0] - leg.end}p` : "Khoảng thiếu"}
-          </span>
-        </div>
-      </div>
     </div>
   );
 }
@@ -245,11 +219,12 @@ function Timeline({ leg }: { leg: Leg }) {
 }
 
 export function Transit({
-  item,
+  item: live,
   baseline,
-  p,
-  update,
-  patch,
+  baselineP,
+  p: settings,
+  update: change,
+  patch: apply,
   area,
   workArea,
   schoolArea,
@@ -258,6 +233,7 @@ export function Transit({
 }: Controls & {
   item: Schedule;
   baseline?: Schedule;
+  baselineP: Params;
   area: string;
   schoolArea: string;
   workArea: string;
@@ -270,8 +246,17 @@ export function Transit({
     [simMinute, setSimMinute] = useState(1320),
     [simPlaying, setSimPlaying] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const [original,inspect]=useState(false);
+  const item=original && baseline ? baseline : live;
+  const p=original ? baselineP : settings;
+  const update: Controls["update"]=(k,value)=>{
+    inspect(false);
+    change(k,value);
+  };
+  const patch=apply ? (values:Partial<Params>)=>{inspect(false);apply(values)} : undefined;
   const isSchool = school && !!p.weeks;
   const leg = isSchool ? item.lesson : item.work;
+  const unavailable=!p.bus?"Hết ghế xe":isSchool && !p.seats?"Hết chỗ học":"";
   const first = Math.min(0,leg.out?.[0] ?? leg.start);
   const last = leg.back?.[5] ?? leg.end;
   const maxMinute = last >= 1440 ? last + 30 : 1439;
@@ -312,12 +297,13 @@ export function Transit({
 
   const baseLeg = baseline ? (isSchool ? baseline.lesson : baseline.work) : undefined;
   const deltaSeats = baseline
-    ? item.methods[2].both - baseline.methods[2].both
+    ? live.methods[2].both - baseline.methods[2].both
     : 0;
   const baseBlocked = baseline ? baseline.blocked[0] + baseline.blocked[1] : 0;
-  const curBlocked = item.blocked[0] + item.blocked[1];
+  const curBlocked = live.blocked[0] + live.blocked[1];
+  const liveLeg = isSchool ? live.lesson : live.work;
 
-  const stopTimes = route
+  const stopTimes = !pending && route
     ? back
       ? {
           home: clock(route[5]),
@@ -337,8 +323,20 @@ export function Transit({
     <div ref={wrapRef} className={s.transitWrap} aria-busy={pending}>
       {compact && baseline && <div className={s.policyReadout}>
         <b>Lịch gốc · {baseline.work.reason || "Có cả hai chiều"}</b>
-        <p>Thử dời xe về {p.shuttle > 0 ? "+" : ""}{p.shuttle} phút · {pending ? "Đang tính lại…" : item.work.reason || "Kịp cả hai chiều"}.</p>
+        <p>
+          {baseline.min_shuttle !== null && baseline.work.reason
+            ? `Tối thiểu cần dời xe +${baseline.min_shuttle} phút để kịp về nhà · `
+            : ""}
+          Thử dời xe về {p.shuttle > 0 ? "+" : ""}{p.shuttle} phút · {pending ? "Đang tính lại…" : item.work.reason || "Kịp cả hai chiều"}.
+        </p>
         <Sliders p={p} update={update}/>
+      </div>}
+      {baseline && !compact && <div className={s.inspect}>
+        <div role="group" aria-label="Chuyển lịch để quan sát">
+          <button type="button" aria-pressed={original} onClick={()=>{setSimPlaying(false);inspect(true)}}>Xem lịch gốc</button>
+          <button type="button" aria-pressed={!original} onClick={()=>{setSimPlaying(false);inspect(false)}}>Lịch đang thử</button>
+        </div>
+        <small>{original?"Đang xem lịch gốc. Điều chỉnh bên dưới sẽ quay lại lịch đang thử.":"Tua theo giờ để xem từng chặng. Lịch học và ca làm ở hai giai đoạn riêng."}</small>
       </div>}
       {/* ShiftWay 24h Time Scrubber Bar (00:00 -> 23:59 / +1 overnight) */}
       <div
@@ -484,7 +482,7 @@ export function Transit({
                 aria-pressed={showCompare}
                 onClick={() => setShowCompare((v) => !v)}
               >
-                So sánh A ↔ {item.key}
+                So sánh A ↔ {live.key}
               </button>
             )}
           </div>
@@ -494,7 +492,7 @@ export function Transit({
               leg={leg}
               isSchool={isSchool}
               simMinute={shownMinute}
-              blockedCount={curBlocked}
+              blockedCount={item.blocked[0]+item.blocked[1]}
               available={!pending && !!p.bus && (!isSchool || !!p.seats)}
             />
           ) : (
@@ -746,8 +744,7 @@ export function Transit({
             Chấm cam chỉ vị trí trong mô phỏng. Sơ đồ không theo tỷ lệ. Điểm đón và tuyến
             giả định. Vùng tham chiếu Lộc An – Bình Sơn.
             <br />
-            Thiếu hành trình hai chiều · Vùng gần {item.blocked[0]}/6 · Vùng xa{" "}
-            {item.blocked[1]}/6.
+            {!pending && <>Thiếu hành trình hai chiều · Vùng gần {item.blocked[0]}/6 · Vùng xa {item.blocked[1]}/6.</>}
           </small>
         </div>
 
@@ -763,8 +760,9 @@ export function Transit({
           </div>
 
           {!p.bus && <p className={s.warn}>Không có ghế xe. Lịch chỉ để tham khảo, cần bổ sung sức chứa.</p>}
-          <ShiftBar leg={leg} isSchool={isSchool} />
-          <Timeline leg={leg} />
+          <ShiftBar leg={leg} isSchool={isSchool} minute={shownMinute} unavailable={unavailable} playing={simPlaying} pending={pending}/>
+          {!pending && <Timeline leg={leg}/>}
+          {original && <small>Thông số điều chỉnh bên dưới thuộc lịch đang thử.</small>}
 
           {patch && (
             <div className={s.presets} role="group" aria-label="Tình huống thử nhanh">
@@ -804,7 +802,7 @@ export function Transit({
                   <button
                     key={mins}
                     type="button"
-                    aria-pressed={p.shuttle === mins}
+                    aria-pressed={settings.shuttle === mins}
                     onClick={() => {
                       update("shuttle", mins);
                       setSimMinute(leg.end);
@@ -814,7 +812,7 @@ export function Transit({
                   </button>
                 ))}
               </div>
-              {!compact && <Sliders p={p} update={update} />}
+              {!compact && <Sliders p={settings} update={update} />}
             </>
 
           {!compact && (
@@ -822,7 +820,7 @@ export function Transit({
               <summary>Giờ gốc, đi bộ và dự phòng</summary>
               <div className={s.controls}>
                 <Range
-                  p={p}
+                  p={settings}
                   update={update}
                   k="lesson"
                   min={0}
@@ -830,7 +828,7 @@ export function Transit({
                   label="Bắt đầu học"
                 />
                 <Range
-                  p={p}
+                  p={settings}
                   update={update}
                   k="duration"
                   min={30}
@@ -838,7 +836,7 @@ export function Transit({
                   label="Độ dài buổi học"
                 />
                 <Range
-                  p={p}
+                  p={settings}
                   update={update}
                   k="start"
                   min={0}
@@ -846,7 +844,7 @@ export function Transit({
                   label="Vào ca"
                 />
                 <Range
-                  p={p}
+                  p={settings}
                   update={update}
                   k="end"
                   min={0}
@@ -854,7 +852,7 @@ export function Transit({
                   label="Tan ca"
                 />
                 <Range
-                  p={p}
+                  p={settings}
                   update={update}
                   k="walk"
                   min={0}
@@ -863,7 +861,7 @@ export function Transit({
                   label="Đi bộ đến điểm đón"
                 />
                 <Range
-                  p={p}
+                  p={settings}
                   update={update}
                   k="transfer"
                   min={0}
@@ -872,7 +870,7 @@ export function Transit({
                   label="Thời gian tối thiểu để đổi xe"
                 />
                 <Range
-                  p={p}
+                  p={settings}
                   update={update}
                   k="buffer"
                   min={0}
@@ -883,7 +881,7 @@ export function Transit({
             </details>
           )}
           <small>
-            Đi bộ {p.walk} phút · xe 10 phút · đổi xe 5 phút · xe 20 phút · đi bộ
+            Đi bộ {settings.walk} phút · xe 10 phút · đổi xe 5 phút · xe 20 phút · đi bộ
             5 phút. Chiều về theo thứ tự ngược. Chấp nhận đến sớm hoặc chờ xe về
             tối đa 90 phút. (+1) là hôm sau.
           </small>
@@ -891,7 +889,7 @@ export function Transit({
       </div>
 
       {/* Before vs After Comparison Strip (Scenario A vs Current Scenario) */}
-      {baseline && showCompare && !compact && (
+      {baseline && showCompare && !compact && !pending && (
         <div
           className={s.beforeAfter}
           aria-label="So sánh trước và sau điều chỉnh lịch"
@@ -915,16 +913,19 @@ export function Transit({
           <div className={s.baArrow} aria-hidden="true">
             →
           </div>
-          <div className={s.baCard} data-state={leg.reason || !p.bus || (isSchool && !p.seats) ? "bad" : "ok"}>
+          <div className={s.baCard} data-state={liveLeg.reason || !settings.bus || (isSchool && !settings.seats) ? "bad" : "ok"}>
             <span className={s.baTag}>
-              SAU · Kịch bản {item.key} (Học {p.delay >= 0 ? "+" : ""}
-              {p.delay}p · Xe {p.shuttle >= 0 ? "+" : ""}
-              {p.shuttle}p)
+              SAU · Kịch bản {live.key} (
+              {settings.weeks
+                ? `Học ${settings.delay >= 0 ? "+" : ""}${settings.delay}p`
+                : "Không học"}{" "}
+              · Xe {settings.shuttle >= 0 ? "+" : ""}
+              {settings.shuttle}p)
             </span>
             <strong>
-              {leg.reason
-                ? `Gián đoạn (${leg.reason.toLowerCase()})`
-                : !p.bus ? "Hết ghế xe" : isSchool && !p.seats ? "Hết chỗ học" : "Khả thi hai chiều"}
+              {liveLeg.reason
+                ? `Gián đoạn (${liveLeg.reason.toLowerCase()})`
+                : !settings.bus ? "Hết ghế xe" : isSchool && !settings.seats ? "Hết chỗ học" : "Khả thi hai chiều"}
             </strong>
             <div className={s.baStats}>
               <span>
@@ -938,7 +939,7 @@ export function Transit({
               <span>
                 Có thể hỗ trợ:{" "}
                 <b className={deltaSeats > 0 ? s.good : undefined}>
-                  {item.methods[2].both}/12 ({deltaSeats >= 0 ? "+" : ""}
+                  {live.methods[2].both}/12 ({deltaSeats >= 0 ? "+" : ""}
                   {deltaSeats})
                 </b>
               </span>
@@ -973,7 +974,12 @@ export function Policy({
   const labels = ["Giờ gốc", "Dời lớp", "Dời xe", "Phối hợp"];
   // Compare the selected option with its nearest tie, preferring the
   // joint schedule for C and the shuttle schedule for D.
-  const tie = [3,2,1,0].find(i => i !== current && cases[i].methods[2].both === opt.both);
+  const tie =
+    opt.both > 0
+      ? [3, 2, 1, 0].find(
+          (i) => i !== current && cases[i].methods[2].both === opt.both,
+        )
+      : undefined;
   const other = tie === undefined ? null : cases[tie];
   const peer = other?.methods[2];
   const changes = opt.support_groups?.flatMap(g => {
@@ -1007,17 +1013,26 @@ export function Policy({
                 </span>
                 <span className={s.track}>
                   <span
-                    style={{ transform: "scaleX(" + methods[2].both / 12 + ")" }}
+                    style={{
+                      transform:
+                        "scaleX(" + (pending ? 0 : methods[2].both / 12) + ")",
+                    }}
                   />
                 </span>
                 <strong>
-                  {methods[2].both} / 12
-                  {i > 0 && diff !== 0 && (
-                    <em className={diff > 0 ? s.good : s.warn}>
-                      {" "}
-                      ({diff > 0 ? "+" : ""}
-                      {diff})
-                    </em>
+                  {pending ? (
+                    "Đang tính…"
+                  ) : (
+                    <>
+                      {methods[2].both} / 12
+                      {i > 0 && diff !== 0 && (
+                        <em className={diff > 0 ? s.good : s.warn}>
+                          {" "}
+                          ({diff > 0 ? "+" : ""}
+                          {diff})
+                        </em>
+                      )}
+                    </>
                   )}
                 </strong>
               </button>
@@ -1027,14 +1042,58 @@ export function Policy({
       </div>
 
       {!compact && <Sliders group p={p} update={update} />}
+      {!compact && !p.weeks && (
+        <small>
+          Đang ở chế độ 0 tuần học (đi làm thẳng): các thanh giờ lớp và chỗ học
+          tạm khóa, chỉ điều phối giờ xe, ghế xe và trần vùng.
+        </small>
+      )}
       {!pending && (
-        <div className={s.policyReadout} aria-live="polite">
-          <p><b>{item.key} · {opt.both}/{opt.total} suất</b> trong {opt.eligible} hồ sơ đủ điều kiện đầu vào và lịch. Chi {money(opt.spent ?? p.budget - opt.remaining)}, còn {money(opt.remaining)}.</p>
-          {peer && other && <p>
-            {other.key} và {item.key} cùng số suất. {peer.spent === opt.spent ? "Tổng chi bằng nhau." : <>{item.key} chi {peer.spent > opt.spent ? "ít" : "nhiều"} hơn {other.key} <b>{money(Math.abs(peer.spent - opt.spent))}</b>.</>}{" "}
-            {changes.join(" ")}
-          </p>}
-          <small>Chưa tính chi phí vận hành khi đổi giờ học hoặc giờ xe. Ưu tiên số suất rồi giảm chi có thể bất lợi cho người cần hỗ trợ cao. Suất mô phỏng không xác nhận có việc làm.</small>
+        <div
+          className={s.policyReadout}
+          role="region"
+          aria-label="Kết quả bố trí nguồn lực"
+          aria-live="polite"
+        >
+          <p>
+            <b>
+              {item.key} · {opt.both}/{opt.total} suất
+            </b>{" "}
+            ({opt.eligible} đủ điều kiện · {opt.total - opt.both} chưa được bố
+            trí). Chi {money(opt.spent ?? p.budget - opt.remaining)}, còn{" "}
+            {money(opt.remaining)}.
+          </p>
+          {peer && other && (
+            <p>
+              {other.key} ({peer.eligible} đủ điều kiện) và {item.key} cùng{" "}
+              {opt.both} suất.{" "}
+              {peer.spent === opt.spent ? (
+                "Tổng chi bằng nhau."
+              ) : (
+                <>
+                  {item.key} chi {peer.spent > opt.spent ? "ít" : "nhiều"} hơn{" "}
+                  {other.key}{" "}
+                  <b>{money(Math.abs(peer.spent - opt.spent))}</b>.
+                </>
+              )}{" "}
+              {changes.join(" ")}
+            </p>
+          )}
+          <small>
+            Chưa tính chi phí vận hành khi đổi giờ học hoặc giờ xe. Ưu tiên số
+            suất rồi giảm chi có thể bất lợi cho người cần hỗ trợ cao. Suất mô
+            phỏng cho 12 hồ sơ riêng, không xác nhận có việc làm
+            {!compact && (
+              <>
+                {" "}
+                ·{" "}
+                <a className="link" href="/simulation">
+                  So sánh với mô phỏng 100–10.000 người →
+                </a>
+              </>
+            )}
+            .
+          </small>
         </div>
       )}
       {!compact && !pending && (

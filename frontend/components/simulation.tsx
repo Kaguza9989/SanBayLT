@@ -1027,8 +1027,15 @@ function Workspace({ demo, city }: { demo: boolean; city: boolean }) {
         {t("Giả định", "Assumes")}{" "}
         {snapshot?.settings.completion_pct ?? settings.completion_pct}%{" "}
         {t(
-          "người học hoàn thành lộ trình. Kết quả chỉ xét kỹ năng, chưa phản ánh khả năng trúng tuyển và không dùng để phân bổ trợ cấp.",
-          "of learners complete their training. Results cover skills only and do not predict hiring or award benefits.",
+          "người học hoàn thành lộ trình. Mô hình này xét ngân sách và nhu cầu theo ngành trên 100–10.000 hồ sơ giả lập độc lập, tách riêng khỏi ví dụ 12 hồ sơ theo ca và giờ xe tại ",
+          "of learners complete their training. This sector model runs on 100–10,000 independent synthetic learners, separate from the 12-profile shift and shuttle cohort in ",
+        )}
+        <a className="link" href="/shiftway#policy">
+          ShiftWay Policy Lab
+        </a>
+        {t(
+          ". Kết quả chỉ xét kỹ năng, chưa phản ánh khả năng trúng tuyển và không dùng để phân bổ trợ cấp.",
+          ". Results cover skills only and do not predict hiring or award benefits.",
         )}
       </small>
       {guide && (

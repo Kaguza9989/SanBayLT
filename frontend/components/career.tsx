@@ -103,13 +103,6 @@ export function Career({
 }) {
   const { data, error } = useCatalog(demo),
     { user, loading } = useApp();
-  const [transfer] = useState(() => {
-    const plan=readPlan();
-    return !demo && !target && plan?.fromQuick ? plan : undefined;
-  });
-  useEffect(()=>{
-    if(transfer && readPlan()===transfer) setPlan({...transfer,fromQuick:false});
-  },[transfer]);
   if (!data || (!demo && loading)) return <Loading error={error} />;
   return (
     <Advisor
@@ -119,7 +112,7 @@ export function Career({
       onManage={onManage}
       onExample={onExample}
       data={data}
-      transfer={transfer}
+      restore={!demo && !target}
       initial={
         demo
           ? { ...examples[0], target: "" }
@@ -136,7 +129,7 @@ function Advisor({
   demo,
   data,
   initial,
-  transfer,
+  restore,
   onStage,
   onManage,
   onExample,
@@ -144,12 +137,14 @@ function Advisor({
   demo: boolean;
   data: Catalog;
   initial: Profile;
-  transfer?:TransferPlan;
+  restore:boolean;
   onStage?: (stage: number) => void;
   onManage?: () => void;
   onExample?: (index: number) => void;
 }) {
   const { t, user, notice, setUser, login } = useApp();
+  const [transfer] = useState<TransferPlan | null>(()=>restore ? readPlan() : null);
+  const [summaryHost,setSummaryHost]=useState<HTMLDivElement|null>(null);
   const [p, set] = useState(transfer?.profile ?? initial),
     [hints, suggest] = useState<Hint[]>(),
     [rejected, reject] = useState<string[]>(transfer?.rejected ?? []),
@@ -159,14 +154,14 @@ function Advisor({
     [example, setExample] = useState(0);
   useEffect(()=>{
     if(transfer) {
-      const summary = document.getElementById("career-results");
+      const summary = document.getElementById(location.hash==="#training-plan"?"training-plan":"career-results");
       summary?.focus({preventScroll:true});
       summary?.scrollIntoView({block:"start",behavior:"instant"});
     }
   },[transfer]);
   const still = useStill();
   const routes = useRef(new Map<string, Plan["mode"]>());
-  const [mode, optimize] = useState<Plan["mode"]>("cost");
+  const [mode, optimize] = useState<Plan["mode"]>(()=>transfer?.result.matches.find(j=>j.id===transfer.result.target)?.plan.mode ?? "cost");
   const [free, write] = useState("");
   const [problem, fail] = useState("");
   const invalidMoney = [p.salary, p.budget].some(
@@ -175,7 +170,14 @@ function Advisor({
   const certificate = (v: string) => t("Chứng chỉ · ", "Credential · ") + v;
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
+  function cancelAnalysis(){
+    if(!pending.current)return;
+    pending.current.abort();
+    pending.current=null;
+    wait(false);
+  }
   const update = (v: Partial<Profile>) => {
+    cancelAnalysis();
     if (!demo) setPlan(null);
     fail("");
     if ("occupation" in v || "experience" in v) {
@@ -209,6 +211,7 @@ function Advisor({
     reuse: t("Tận dụng kỹ năng", "Reuse skills"),
   };
   const pick = (i: number) => {
+    cancelAnalysis();
     reject([]);
     if (!demo) setPlan(null);
     routes.current.clear();
@@ -237,6 +240,7 @@ function Advisor({
   }
   async function analyze() {
     const controller = new AbortController();
+    pending.current?.abort();
     pending.current = controller;
     wait(true);
     fail("");
@@ -276,7 +280,7 @@ function Advisor({
         );
       }
     } finally {
-      wait(false);
+      if (pending.current===controller) {pending.current=null; wait(false);}
     }
   }
   async function match(
@@ -284,6 +288,7 @@ function Advisor({
     m = routes.current.get(profile.target) ?? mode,
   ) {
     const controller = new AbortController();
+    pending.current?.abort();
     pending.current = controller;
     wait(true);
     fail("");
@@ -325,7 +330,7 @@ function Advisor({
     } catch (e) {
       if (!controller.signal.aborted) fail((e as Error).message);
     } finally {
-      wait(false);
+      if (pending.current===controller) {pending.current=null; wait(false);}
     }
   }
   const active = result?.matches.find((j) => j.id === result.target);
@@ -375,12 +380,13 @@ function Advisor({
             )}
           </p>
         </div>
-        <div className="between no-print" id="career-results" tabIndex={-1}>
-          {transfer && <strong>Hồ sơ mẫu · {active.title}</strong>}
+        <div className={"between no-print "+styles.toolbar} id="career-results" tabIndex={-1}>
+          {transfer?.result === result && <strong>{transfer.fromQuick?"Hồ sơ mẫu":"Hồ sơ đang xem"} · {active.title}</strong>}
           <Button
             variant="outline"
             disabled={busy}
             onClick={() => {
+              if(!demo)setPlan(null);
               show(undefined);
               fail("");
               onStage?.(hints ? 1 : 0);
@@ -412,7 +418,7 @@ function Advisor({
           </p>
         )}
         <div className="split">
-          <div className="panel stack no-print">
+          <div className={"panel stack no-print "+styles.list}>
             <h2>{t("Nghề gợi ý", "Suggested careers")}</h2>
             <small>
               {t(
@@ -455,33 +461,85 @@ function Advisor({
                     {index + 1}. {j.title}
                   </strong>
                   <small>{j.sector}</small>
-                  <b>{number(j.score)} / 100</b>
+                  <b>{Number.isFinite(j.score) ? number(j.score) : "—"} / 100</b>
                   <span className={styles.gauge} aria-hidden="true">
                     <span
-                      style={{ transform: "scaleX(" + j.score / 100 + ")" }}
+                      style={{ transform: "scaleX(" + (Number.isFinite(j.score) ? Math.max(0, Math.min(100, j.score)) / 100 : 0) + ")" }}
                     />
                   </span>
                 </motion.button>
               ))}
             </motion.div>
           </div>
-          <div className="panel stack">
-            <div className="between">
-              <span className="tag">{active.source}</span>
-              <span className={styles.rank}>
-                {p.target === active.id
-                  ? t("Mục tiêu đã chọn", "Selected target")
-                  : t("Theo điểm", "By score")}{" "}
-                · {t("Hạng", "Rank")} {rank}/{result.matches.length} ·{" "}
-                <b>{number(active.score)} / 100</b>
-              </span>
+          <div className={"panel stack "+styles.recommendation} aria-busy={busy}>
+            <div key={"role-"+active.id} className={styles.role}>
+              <div className={styles.rank}>
+                <span>{active.source}</span>
+                <span>{p.target === active.id ? t("Mục tiêu đã chọn","Selected target"):t("Theo điểm","By score")} · {t("Hạng","Rank")} {rank}/{result.matches.length}</span>
+              </div>
+              <div className={styles.title}>
+                <h1>{active.title}</h1>
+                <strong>{Number.isFinite(active.score) ? number(active.score) : "—"}<small> / 100</small></strong>
+              </div>
+              <p>
+                {active.company} · {active.area}{" "}
+                {Number.isFinite(active.distance) && Number.isFinite(active.commute_cost) && <>
+                  · {number(active.distance as number)} km · ≈ {money(active.commute_cost as number)}/{t("lượt theo khoảng cách","trip by distance")}
+                </>}
+              </p>
+            </div>
+            {p.target && p.target !== active.id && (
+              <p className="alert">
+                {t(
+                  "Nghề mục tiêu không còn trong danh mục. Đang hiển thị nghề xếp đầu.",
+                  "Your target is unavailable. Showing the highest ranked role.",
+                )}
+              </p>
+            )}
+            <div className={"metrics "+styles.keyStats}>
+              <Metric
+                label={t("Học phí dự kiến", "Tuition estimate")}
+                value={plan.feasible && Number.isFinite(plan.cost) ? money(plan.cost) : "—"}
+              />
+              <Metric
+                label={t("Thời gian học", "Training time")}
+                value={
+                  plan.feasible ? plan.weeks + " " + t("tuần", "weeks") : "—"
+                }
+              />
+              <Metric
+                label={t("Kỹ năng còn thiếu", "Skill gaps")}
+                value={active.missing.length}
+              />
+              <Metric label={t("Thu nhập giả định/tháng","Illustrative pay/month")} value={Number.isFinite(active.salary)?money(active.salary):"—"}/>
+            </div>
+            <div key={active.id} className={styles.why} aria-live="polite">
+              <h3>{t("Vì sao gợi ý nghề này?", "Why this role?")}</h3>
+              <p>
+                {t("Bạn đã xác nhận", "You confirmed")}{" "}
+                <b>
+                  {active.matched.length}/{active.required.length}
+                </b>{" "}
+                {t("kỹ năng bắt buộc", "required skills")}
+                {active.matched.length ? " · " + active.matched.join(", ") : ""}
+                .
+              </p>
+              {active.missing.length>0 && <p>{t("Cần học thêm","Missing skills")} · {active.missing.join(", ")}</p>}
+              {active.score === 0 && (
+                <p>
+                  {t(
+                    "Chưa đủ thông tin để phân hạng. Hãy bổ sung kỹ năng.",
+                    "Insufficient evidence to rank. Add skills first.",
+                  )}
+                </p>
+              )}
             </div>
             {(!active.education_met || active.missing_certificates.length > 0) && (
               <div className="alert" role="status">
                 <strong>
                   {t(
-                    "Điều kiện bắt buộc cần lưu ý (tách riêng với điểm AI):",
-                    "Mandatory requirement notice (separate from AI fit score):",
+                    "Cần xác minh ·",
+                    "Please check ·",
                   )}
                 </strong>{" "}
                 {!active.education_met &&
@@ -491,12 +549,22 @@ function Advisor({
                   )}
                 {active.missing_certificates.length > 0 &&
                   t(
-                    `Chưa có chứng chỉ bắt buộc: ${active.missing_certificates.join(", ")}.`,
+                    `Thiếu chứng chỉ ${active.missing_certificates.join(", ")}.`,
                     `Missing required credentials: ${active.missing_certificates.join(", ")}.`,
                   )}
               </div>
             )}
-            <h1>{active.title}</h1>
+            <div id="career-trial" ref={setSummaryHost} className={"no-print "+styles.preview}/>
+            <div className="row no-print">
+              {result.matches.length > 1 && <button type="button" className="link" onClick={()=>{
+                const details=document.querySelector<HTMLDetailsElement>("#career-compare");
+                if(!details)return;
+                details.open=true;
+                details.querySelector("summary")?.focus({preventScroll:true});
+                details.scrollIntoView({block:"start",behavior:"instant"});
+              }}>{t("So sánh tối đa 3 nghề","Compare up to three roles")} <ArrowRight size={16}/></button>}
+              <a className="link" href="#training-plan">{t("Xem kế hoạch học","Review training")} <ArrowRight size={16}/></a>
+            </div>
             {["J01", "J06", "J20"].includes(active.id) && (
               <a
                 className="link"
@@ -510,17 +578,7 @@ function Advisor({
                 )}
               </a>
             )}
-            <div key={active.id} className={styles.why} aria-live="polite">
-              <h3>{t("Vì sao gợi ý nghề này?", "Why this role?")}</h3>
-              <p>
-                {t("Bạn đã xác nhận", "You confirmed")}{" "}
-                <b>
-                  {active.matched.length}/{active.required.length}
-                </b>{" "}
-                {t("kỹ năng bắt buộc", "required skills")}
-                {active.matched.length ? " · " + active.matched.join(", ") : ""}
-                .
-              </p>
+            <div className={styles.extraReasons}>
               {active.preferred_matched.length > 0 && (
                 <p>
                   {t("Lợi thế bổ sung", "Additional strengths")} ·{" "}
@@ -544,7 +602,7 @@ function Advisor({
                   · {active.transfer_candidates.join(", ")}
                 </small>
               )}
-              {rank === 1 && active.score > 0 && result.matches.length > 1 && (
+              {rank === 1 && Number.isFinite(active.score) && active.score > 0 && result.matches.length > 1 && Number.isFinite(result.matches[1].score) && (
                 <small>
                   {t("Chênh với nghề thứ hai", "Gap to second place")} ·{" "}
                   {result.matches[1].title} ·{" "}
@@ -559,47 +617,6 @@ function Advisor({
                   )}
                 </small>
               )}
-              {active.score === 0 && (
-                <p>
-                  {t(
-                    "Chưa đủ thông tin để phân hạng. Hãy bổ sung kỹ năng.",
-                    "Insufficient evidence to rank. Add skills first.",
-                  )}
-                </p>
-              )}
-            </div>
-            {p.target && p.target !== active.id && (
-              <p className="alert">
-                {t(
-                  "Nghề mục tiêu không còn trong danh mục. Đang hiển thị nghề xếp đầu.",
-                  "Your target is unavailable. Showing the highest ranked role.",
-                )}
-              </p>
-            )}
-            <p>
-              {active.company} · {active.area}{" "}
-              {active.distance != null && (
-                <>
-                  · {number(active.distance)} km · ≈{" "}
-                  {money(active.commute_cost || 0)}/{t("lượt", "trip")}
-                </>
-              )}
-            </p>
-            <div className="metrics">
-              <Metric
-                label={t("Học phí dự kiến", "Tuition estimate")}
-                value={plan.feasible ? money(plan.cost) : "—"}
-              />
-              <Metric
-                label={t("Thời gian học", "Training time")}
-                value={
-                  plan.feasible ? plan.weeks + " " + t("tuần", "weeks") : "—"
-                }
-              />
-              <Metric
-                label={t("Kỹ năng còn thiếu", "Skill gaps")}
-                value={active.missing.length}
-              />
             </div>
             <div className={styles.scoreViz}>
               <div className="between">
@@ -610,7 +627,7 @@ function Advisor({
                   )}
                 </h3>
                 <small>
-                  {t("Tổng", "Total")} {number(active.score)} / 100
+                  {t("Tổng", "Total")} {Number.isFinite(active.score) ? number(active.score) : "—"} / 100
                 </small>
               </div>
               <div className={styles.scoreBars}>
@@ -623,7 +640,6 @@ function Advisor({
                   }))
                   .filter((x) => x.maxPoints > 0)
                   .sort((a, b) => b.maxPoints - a.maxPoints)
-                  .slice(0, 6)
                   .map((item) => (
                     <div key={item.key} className={styles.scoreRow}>
                       <span>{item.label}</span>
@@ -635,7 +651,7 @@ function Advisor({
                         />
                       </span>
                       <b>
-                        {item.points.toFixed(1)}/{item.maxPoints.toFixed(0)}
+                        {number(Math.round(item.points*10)/10)}/{number(item.maxPoints)}
                       </b>
                     </div>
                   ))}
@@ -689,11 +705,11 @@ function Advisor({
                 (s) => (active.preferred_matched.includes(s) ? "✓ " : "") + s,
               )}
             />
-            {((p.budget > 0 && plan.cost > p.budget) ||
+            {((p.budget > 0 && Number.isFinite(plan.cost) && plan.cost > p.budget) ||
               active.schedule_conflicts.length > 0 ||
               plan.truncated) && (
               <div className="alert">
-                {p.budget > 0 && plan.cost > p.budget && (
+                {p.budget > 0 && Number.isFinite(plan.cost) && plan.cost > p.budget && (
                   <p>
                     {t("Vượt ngân sách học", "Over budget by")}{" "}
                     {money(plan.cost - p.budget)}.
@@ -816,6 +832,7 @@ function Advisor({
           </div>
         </div>
         <CareerCompare
+          budget={p.budget}
           active={active}
           jobs={result.matches}
           busy={busy}
@@ -830,7 +847,7 @@ function Advisor({
           </div>
           <SkillGraph graph={result.graph} />
         </section>
-        <section id="training-plan" className="panel stack">
+        <section id="training-plan" tabIndex={-1} className="panel stack">
           <h2>{t("So sánh lộ trình", "Compare roadmaps")}</h2>
           <small>
             {t(
@@ -850,7 +867,7 @@ function Advisor({
                 <strong>{names[x.mode]}</strong>
                 <span>
                   {x.feasible
-                    ? money(x.cost) + " · " + x.weeks + " " + t("tuần", "weeks")
+                    ? (Number.isFinite(x.cost) ? money(x.cost) : "—") + " · " + x.weeks + " " + t("tuần", "weeks")
                     : t("Chưa đủ khóa học", "Incomplete coverage")}
                 </span>
                 <small>
@@ -881,7 +898,7 @@ function Advisor({
               <span>{i + 1}</span>
               <details className={styles.course} open>
                 <summary>
-                  {c.title} · {money(c.cost)}
+                  {c.title} · {Number.isFinite(c.cost) ? money(c.cost) : "—"}
                 </summary>
                 <p>
                   {c.provider} · {c.area} · {c.weeks} {t("tuần", "weeks")} ·{" "}
@@ -962,6 +979,7 @@ function Advisor({
           </div>
         </section>
         <Transition
+          summaryHost={summaryHost}
           key={JSON.stringify([active.id, mode, p.completed, result.skills, p.budget, p.availability, p.certificates, p.area, active.plan.cost, active.plan.weeks])}
           result={result}
           demo={demo}
