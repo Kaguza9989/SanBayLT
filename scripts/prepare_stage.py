@@ -117,7 +117,7 @@ def stamp(root: Path) -> str:
         if path.is_file():
             key = path.relative_to(root).as_posix().encode()
             state.update(key + b"\0" + hashlib.sha256(path.read_bytes()).digest())
-    version = "tw10.1-" + state.hexdigest()[:16]
+    version = "tw13-" + state.hexdigest()[:16]
     for name, marker in (
         ("service/api/index.py", 'PUBLIC_VERSION = "local"'),
         ("frontend/public/sw.js", 'const VERSION = "terrawing-local"'),
